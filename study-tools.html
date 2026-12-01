@@ -4,7 +4,6 @@
   <script>
     (function () {
       try {
-        if (!localStorage.getItem('ui-theme')) localStorage.setItem('ui-theme', 'palette-light');
         if (location.search.indexOf('nosplash') === -1) {
           document.documentElement.classList.add('ce-entry-pending');
           setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 9000);
@@ -15,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Study Tools – IUG Computer Engineering</title>
-  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <style>
@@ -76,7 +75,6 @@
     .study-top-nav::-webkit-scrollbar { display: none; }
     .nav-left-box { display: flex; align-items: center; gap: clamp(6px, 2vw, 12px); flex-shrink: 0; }
     .nav-brand-group { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
-    .brand-emblem-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #fff; padding: 1.5px; border: 1.5px solid rgba(56, 189, 248, 0.45); flex-shrink: 0; }
     .nav-brand-title { font-family: var(--font-mono); font-size: clamp(11px, 2.5vw, 13px); font-weight: 700; color: var(--cyan); letter-spacing: 0.5px; white-space: nowrap; }
     .nav-brand-sub { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
     
@@ -389,8 +387,10 @@
   <link rel="stylesheet" href="assets/px-loader.css">
   <link rel="stylesheet" href="assets/px-theme.css">
   <meta name="theme-color" content="#f3eee3">
+  <link rel="stylesheet" href="assets/px-chrome.css">
 </head>
 <body>
+  <script src="assets/px-chrome.js"></script>
 <script>
   (function () {
     const themes = ['palette-dark','palette-light','palette-aurora','palette-pearl','palette-nebula','palette-olive','palette-silver','palette-sunset','palette-lavender','palette-ocean'];
@@ -408,7 +408,7 @@
     });
   })();
 </script>
-<!-- Top Navigation Bar -->
+  <!-- Top Navigation Bar -->
   <nav class="study-top-nav" dir="rtl">
     <div class="nav-left-box">
       <a href="index.html" class="nav-home-btn" target="_self" title="العودة للصفحة الرئيسية">
@@ -416,7 +416,11 @@
         <span>العودة للرئيسية</span>
       </a>
       <div class="nav-brand-group">
-        <img src="engineering-logo.png" alt="شعار كلية الهندسة" class="brand-emblem-img brand-emblem-sm" width="32" height="32" />
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#1B2A4A"/>
+          <rect x="11" y="11" width="18" height="18" rx="4" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="20" cy="20" r="4" fill="#F59E0B"/>
+        </svg>
         <div>
           <div class="nav-brand-title">COMPUTER ENG — IUG</div>
           <div class="nav-brand-sub">أدوات الدراسة والملاحظات والسبورة 🎓</div>
@@ -960,10 +964,9 @@ createApp({
   }
 }).mount('#app');
 </script>
-<script type="module" src="/src/entries/studyTools.jsx"></script>
   <script src="site-language.js"></script>
-  <div class="px-credit"><a href="index.html" aria-label="كلية الهندسة — هندسة الحاسوب"><img src="engineering-logo.png" alt="شعار كلية الهندسة" width="26" height="26"><small>هندسة الحاسوب ·</small> <b>م. مصعب الأسود وم. عز المجدلاوي</b></a></div>
   <script src="assets/px-media.js"></script>
+  <script src="assets/px-motion.js"></script>
   <script src="assets/px-loader.js"></script>
 </body>
 </html>

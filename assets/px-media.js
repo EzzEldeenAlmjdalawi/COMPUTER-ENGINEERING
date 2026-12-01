@@ -128,7 +128,31 @@
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var YEARS = { 'firstyear.html': ['atom-symbol', 'books', 'triangular-ruler'], 'secndyear.html': ['high-voltage', 'electric-plug', 'laptop'], 'thirdyear.html': ['desktop-computer', 'control-knobs', 'card-file-box'], 'fourthyear.html': ['globe-with-meridians', 'gear', 'satellite-antenna'], 'fifthyear.html': ['graduation-cap', 'robot', 'trophy'] };
   var TOOLS = { 'gpa-calculator.html': 'abacus', 'final-calculator.html': 'bullseye', 'schedule-builder.html': 'spiral-calendar', 'degree-tracker.html': 'deciduous-tree', 'search.html': 'magnifying-glass-tilted-left', 'quran-wird.html': 'open-book', 'university-requirements.html': 'classical-building' };
+  /* v8: illustrated banners for tool pages (2x WebP with SVG fallback) */
+  var BANNERS = {
+    'gpa-calculator.html': ['tool-gpa', 'main.gpa-main-content', 'prepend'],
+    'final-calculator.html': ['tool-final', '.final-calc-container', 'prepend'],
+    'schedule-builder.html': ['tool-schedule', '.schedule-container', 'prepend'],
+    'degree-tracker.html': ['tool-degree', '.tracker-container', 'prepend'],
+    'search.html': ['tool-search', '.search-hero-section .container', 'prepend'],
+    'quran-wird.html': ['tool-quran', '.quran-announcement-card', 'before'],
+    'university-requirements.html': ['tool-requirements', 'header h1', 'parent-prepend'],
+    'study-tools.html': ['tool-study', '#app', 'before']
+  };
+  function banner() {
+    var cfg = BANNERS[file]; if (!cfg || document.querySelector('.px-tban')) return;
+    var target = document.querySelector(cfg[1]); if (!target) return;
+    var fig = document.createElement('figure'); fig.className = 'px-tban'; fig.setAttribute('aria-hidden', 'true');
+    var im = new Image(); im.alt = ''; im.decoding = 'async'; im.width = 1600; im.height = 560;
+    im.onerror = function () { im.onerror = null; im.src = 'assets/img/art/' + cfg[0] + '.svg'; };
+    im.src = 'assets/img/art/' + cfg[0] + '.webp';
+    fig.appendChild(im);
+    if (cfg[2] === 'prepend') target.insertBefore(fig, target.firstChild);
+    else if (cfg[2] === 'before') target.parentNode.insertBefore(fig, target);
+    else if (cfg[2] === 'parent-prepend') target.parentNode.insertBefore(fig, target.parentNode.firstChild);
+  }
   function heroes() {
+    try { banner(); } catch (e) {}
     var yh = document.querySelector('.year-header-hero');
     if (yh && YEARS[file] && !yh.querySelector('.px-yart')) {
       var a = document.createElement('div'); a.className = 'px-yart'; a.setAttribute('aria-hidden', 'true');

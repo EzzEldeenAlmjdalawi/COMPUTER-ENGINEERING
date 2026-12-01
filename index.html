@@ -4,10 +4,8 @@
   <script>
     (function () {
       try {
-        if (!localStorage.getItem('ui-theme')) localStorage.setItem('ui-theme', 'palette-light');
         if (location.search.indexOf('nosplash') === -1) {
           document.documentElement.classList.add('ce-entry-pending');
-          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 9000);
         }
       } catch (_) {}
     })();
@@ -174,13 +172,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="هندسة الحاسوب">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="stylesheet" href="assets/px-chrome.css">
 </head>
 <body class="home-page sx px">
+  <script src="assets/px-chrome.js"></script>
   <!-- HEADER (floating capsule) -->
   <header class="sx-header" id="sxHeader">
     <div class="sx-header__cap">
       <a href="index.html" class="sx-brand" aria-label="هندسة الحاسوب — الرئيسية">
-        <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async">
+        <span class="sx-logo"><svg viewBox="0 0 48 48"><path d="M10 34V14l14-8 14 8v20l-14 8z"/><path d="M24 6v36M10 14l28 20M38 14L10 34"/></svg></span>
         <span class="sx-brand__t"><b>هندسة الحاسوب</b><small>الجامعة الإسلامية بغزة</small></span>
       </a>
       <nav class="sx-nav" aria-label="التنقل الرئيسي">
@@ -214,10 +214,10 @@
           <p class="sx-hero__p sx-in" style="--d:3">محاضرات، سلايدات، بنك امتحانات سابقة، حاسبة المعدل وشجرة الخطة. منصة واحدة مرتّبة لطلبة قسم هندسة الحاسوب في الجامعة الإسلامية بغزة.</p>
           <div class="sx-search sx-in" style="--d:4" role="search">
             <span class="sx-search__ic"><svg class="ic ic-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="11" cy="11" r="8" /> <path pathLength="1" d="m21 21-4.3-4.3" /></svg></span>
-            <input type="text" id="globalSearchInput" class="global-search-input" autocomplete="off" aria-label="ابحث عن مادة" placeholder="ابحث عن مادة…">
+            <input type="text" id="pxHeroSearch" class="global-search-input" autocomplete="off" aria-label="ابحث عن مادة" placeholder="ابحث عن مادة…">
             <span class="sx-search__type" id="sxType" aria-hidden="true"></span>
             <a href="search.html" class="sx-search__go" aria-label="البحث الشامل"><svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></a>
-            <div id="headerSearchResults" class="search-results-dropdown"></div>
+            
           </div>
           <div class="sx-chips sx-in" style="--d:5">
             <a href="firstYear.html"><i>01</i>الأولى</a>
@@ -228,18 +228,9 @@
           </div>
         </div>
 
-        <figure class="px-tile px-tile--photo px-pop" id="pxCampusTile" style="--d:2">
-          <img class="px-campus-slide is-on" src="iug-engineering.png" data-label="كلية الهندسة · الجامعة الإسلامية" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" fetchpriority="high">
-          <img class="px-campus-slide" src="iug-main-building.jpg" data-label="المبنى الرئيسي · الجامعة الإسلامية" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="lazy">
-          <img class="px-campus-slide" src="iug-gate.jpg" data-label="البوابة الرئيسية · IUG" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="lazy">
-          <img class="px-campus-slide" src="iug-courtyard.jpg" data-label="ساحة الحرم الجامعي · غزة" alt="ساحة مباني الجامعة الإسلامية بغزة" loading="lazy">
-          <figcaption class="px-sticker"><span><svg class="ic ic-cpu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect pathLength="1" width="16" height="16" x="4" y="4" rx="2" /> <rect pathLength="1" width="6" height="6" x="9" y="9" rx="1" /> <path pathLength="1" d="M15 2v2" /> <path pathLength="1" d="M15 20v2" /> <path pathLength="1" d="M2 15h2" /> <path pathLength="1" d="M2 9h2" /> <path pathLength="1" d="M20 15h2" /> <path pathLength="1" d="M20 9h2" /> <path pathLength="1" d="M9 2v2" /> <path pathLength="1" d="M9 20v2" /></svg></span><em id="pxCampusLabel" style="font-style:normal;">كلية الهندسة · الجامعة الإسلامية</em></figcaption>
-          <div class="px-campus-dots" role="tablist" aria-label="صور الحرم الجامعي">
-            <button type="button" class="is-on" aria-label="كلية الهندسة"></button>
-            <button type="button" aria-label="المبنى الرئيسي"></button>
-            <button type="button" aria-label="البوابة الرئيسية"></button>
-            <button type="button" aria-label="الساحة الجامعية"></button>
-          </div>
+        <figure class="px-tile px-tile--photo px-pop" style="--d:2">
+          <img src="assets/img/art/hero.webp" onerror="this.onerror=null;this.src='assets/img/art/hero.svg'" alt="رسم توضيحي: معالج ودوائر وأدوات برمجة لطلبة هندسة الحاسوب" fetchpriority="high">
+          <figcaption class="px-sticker"><span><svg class="ic ic-cpu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect pathLength="1" width="16" height="16" x="4" y="4" rx="2" /> <rect pathLength="1" width="6" height="6" x="9" y="9" rx="1" /> <path pathLength="1" d="M15 2v2" /> <path pathLength="1" d="M15 20v2" /> <path pathLength="1" d="M2 15h2" /> <path pathLength="1" d="M2 9h2" /> <path pathLength="1" d="M20 15h2" /> <path pathLength="1" d="M20 9h2" /> <path pathLength="1" d="M9 2v2" /> <path pathLength="1" d="M9 20v2" /></svg></span>مختبرات · محاضرات · امتحانات</figcaption>
           <svg class="px-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pxCirc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#pxCirc">COMPUTER ENGINEERING · IUG · COMPUTER ENGINEERING · IUG ·</textPath></text></svg>
         </figure>
 
@@ -412,12 +403,12 @@
             <button type="button" role="tab" data-i="5"><span class="sx-dom__n">06</span><span><b>نظم التشغيل والتحكم الرقمي</b><small>Linux · RTOS · Control · Signals</small></span><i class="sx-dom__p"></i></button>
           </div>
           <div class="sx-dom__stage">
-            <figure class="is-on"><img src="assets/img/art/domain-architecture.svg" alt="رسم توضيحي لمسار معمارية الحاسوب والأنظمة المدمجة" loading="lazy"><figcaption>تصميم المعالجات، المتحكمات الدقيقة، لغات توصيف العتاد VHDL، رقاقات FPGA، ولغة التجميع.</figcaption></figure>
-            <figure><img src="assets/img/art/domain-software.svg" alt="رسم توضيحي لمسار البرمجة وهندسة البرمجيات" loading="lazy"><figcaption>البرمجة الكائنية OOP، هياكل البيانات، تحليل وتصميم الخوارزميات، وقواعد البيانات العلائقية.</figcaption></figure>
-            <figure><img src="assets/img/art/domain-networking.svg" alt="رسم توضيحي لمسار شبكات الحاسوب وإنترنت الأشياء" loading="lazy"><figcaption>بروتوكولات TCP/IP، التوجيه والتبديل، شبكات الحساسات اللاسلكية، وتطبيقات إنترنت الأشياء.</figcaption></figure>
-            <figure><img src="assets/img/art/domain-ai.svg" alt="رسم توضيحي لمسار الذكاء الاصطناعي وتعلم الآلة" loading="lazy"><figcaption>الشبكات العصبية، التعلم العميق، معالجة الصور الرقمية، والرؤية الحاسوبية.</figcaption></figure>
-            <figure><img src="assets/img/art/domain-cybersecurity.svg" alt="رسم توضيحي لمسار أمن المعلومات والسيبرانية" loading="lazy"><figcaption>علم التشفير، حماية الشبكات والخوادم، تحليل الثغرات، والمصادقة الرقمية.</figcaption></figure>
-            <figure><img src="assets/img/art/domain-os.svg" alt="رسم توضيحي لمسار نظم التشغيل والتحكم الرقمي" loading="lazy"><figcaption>بنية أنظمة التشغيل وإدارة العمليات والذاكرة، أنظمة الزمن الحقيقي، والتحكم والإشارات.</figcaption></figure>
+            <figure class="is-on"><img src="assets/img/art/domain-architecture.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-architecture.svg'" alt="رسم توضيحي لمسار معمارية الحاسوب والأنظمة المدمجة" loading="lazy"><figcaption>تصميم المعالجات، المتحكمات الدقيقة، لغات توصيف العتاد VHDL، رقاقات FPGA، ولغة التجميع.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-software.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-software.svg'" alt="رسم توضيحي لمسار البرمجة وهندسة البرمجيات" loading="lazy"><figcaption>البرمجة الكائنية OOP، هياكل البيانات، تحليل وتصميم الخوارزميات، وقواعد البيانات العلائقية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-networking.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-networking.svg'" alt="رسم توضيحي لمسار شبكات الحاسوب وإنترنت الأشياء" loading="lazy"><figcaption>بروتوكولات TCP/IP، التوجيه والتبديل، شبكات الحساسات اللاسلكية، وتطبيقات إنترنت الأشياء.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-ai.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-ai.svg'" alt="رسم توضيحي لمسار الذكاء الاصطناعي وتعلم الآلة" loading="lazy"><figcaption>الشبكات العصبية، التعلم العميق، معالجة الصور الرقمية، والرؤية الحاسوبية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-cybersecurity.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-cybersecurity.svg'" alt="رسم توضيحي لمسار أمن المعلومات والسيبرانية" loading="lazy"><figcaption>علم التشفير، حماية الشبكات والخوادم، تحليل الثغرات، والمصادقة الرقمية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-os.webp" onerror="this.onerror=null;this.src='assets/img/art/domain-os.svg'" alt="رسم توضيحي لمسار نظم التشغيل والتحكم الرقمي" loading="lazy"><figcaption>بنية أنظمة التشغيل وإدارة العمليات والذاكرة، أنظمة الزمن الحقيقي، والتحكم والإشارات.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -446,7 +437,7 @@
     <div class="sx-wrap">
       <div class="sx-foot__grid">
         <div class="sx-foot__brand">
-          <a href="index.html" class="sx-brand"><img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async"><span class="sx-brand__t"><b>هندسة الحاسوب</b><small>الجامعة الإسلامية بغزة</small></span></a>
+          <a href="index.html" class="sx-brand"><span class="sx-logo"><svg viewBox="0 0 48 48"><path d="M10 34V14l14-8 14 8v20l-14 8z"/><path d="M24 6v36M10 14l28 20M38 14L10 34"/></svg></span><span class="sx-brand__t"><b>هندسة الحاسوب</b><small>الجامعة الإسلامية بغزة</small></span></a>
           <p>المنصة الأكاديمية لطلبة هندسة الحاسوب بالجامعة الإسلامية بغزة. بيئة دراسية متكاملة تدعم التميّز والابتكار لمهندسي المستقبل.</p>
         </div>
         <nav aria-label="السنوات"><h4>السنوات</h4><a href="firstYear.html">السنة الأولى</a><a href="secndYear.html">السنة الثانية</a><a href="thirdYear.html">السنة الثالثة</a><a href="fourthYear.html">السنة الرابعة</a><a href="fifthYear.html" class="year-card-fifth-year">السنة الخامسة</a></nav>
@@ -456,7 +447,6 @@
       <div class="sx-foot__bottom">
         <span>جميع الحقوق محفوظة © <span id="currentYear">2026</span> · كلية الهندسة — الجامعة الإسلامية بغزة</span>
         <span>تطوير وبرمجة: <b>م. مصعب موسى الأسود</b> و<b>م. عز الدين بسام المجدلاوي</b></span>
-        <a class="px-sig" href="https://musabest.github.io/portofilo/" target="_blank" rel="noopener noreferrer" aria-label="كلية الهندسة — هندسة الحاسوب IUG"><img src="engineering-logo.png" alt="شعار كلية الهندسة" width="24" height="24"><span>كلية الهندسة ·</span><b>IUG CE</b></a>
       </div>
     </div>
   </footer>
@@ -475,7 +465,7 @@
     <div class="sidebar-inner">
       <div class="sidebar-header">
         <div class="sx-brand">
-          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async">
+          <span class="sx-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 34V14l14-8 14 8v20l-14 8z"/><path d="M24 6v36M10 14l28 20M38 14L10 34"/></svg></span>
           <span class="sx-brand__t"><b>هندسة الحاسوب</b><small>القائمة الأكاديمية الشاملة</small></span>
         </div>
         <button type="button" class="sidebar-close-btn" onclick="window.closeSidebar()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
@@ -560,6 +550,8 @@
   <script id="ui-theme-default">try{if(!localStorage.getItem('ui-theme'))localStorage.setItem('ui-theme','palette-light')}catch(e){}</script>
   <script src="subjects-data.js"></script>
   <script src="main.js"></script>
+  <script src="assets/px-media.js"></script>
+  <script src="assets/px-motion.js"></script>
   <script src="assets/px-loader.js"></script>
   <script src="site-language.js"></script>
   <script src="assets/sx.js?v3"></script>

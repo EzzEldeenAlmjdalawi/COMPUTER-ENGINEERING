@@ -104,10 +104,14 @@
   }
 
   // typewriter placeholder for search
-  const type = $('#sxType'); const input = $('#globalSearchInput');
+  const type = $('#sxType'); const input = $('#pxHeroSearch');
   if (type && input) {
     input.setAttribute('placeholder', ' ');
-    const words = ['ابحث عن مادة… Data Structures', 'ECOM 2401', 'شبكات الحاسوب', 'Operating Systems', 'امتحانات سابقة', 'Digital Design'];
+    const WORDS = { ar: ['ابحث عن مادة… Data Structures', 'ECOM 2401', 'شبكات الحاسوب', 'Operating Systems', 'امتحانات سابقة', 'Digital Design'],
+      en: ['Search a course… Data Structures', 'ECOM 2401', 'Computer Networks', 'Operating Systems', 'Past exams', 'Digital Design'] };
+    type.setAttribute('data-language-ignore', '');
+    const isEn = () => document.documentElement.lang === 'en';
+    const words = new Proxy([], { get: (t, k) => (WORDS[isEn() ? 'en' : 'ar'])[k] });
     if (reduce) type.textContent = words[0];
     else {
       let w = 0, c = 0, del = false;
@@ -171,25 +175,6 @@
         ctx.globalAlpha = .7; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, 7); ctx.fill();
       }
       ctx.globalAlpha = 1; requestAnimationFrame(draw);
-    }
-  }
-
-  // campus photo cycler (4 real IUG campus photos)
-  const campusTile = $('#pxCampusTile');
-  if (campusTile) {
-    const slides = $$('.px-campus-slide', campusTile);
-    const dots = $$('.px-campus-dots button', campusTile);
-    const label = $('#pxCampusLabel', campusTile);
-    if (slides.length > 1) {
-      let idx = 0, cTimer = null;
-      const goSlide = (n) => {
-        idx = (n + slides.length) % slides.length;
-        slides.forEach((s, k) => s.classList.toggle('is-on', k === idx));
-        dots.forEach((d, k) => d.classList.toggle('is-on', k === idx));
-        if (label && slides[idx].dataset.label) label.textContent = slides[idx].dataset.label;
-      };
-      dots.forEach((d, k) => d.addEventListener('click', () => { goSlide(k); clearInterval(cTimer); cTimer = setInterval(() => goSlide(idx + 1), 4500); }));
-      if (!reduce) cTimer = setInterval(() => goSlide(idx + 1), 4500);
     }
   }
 

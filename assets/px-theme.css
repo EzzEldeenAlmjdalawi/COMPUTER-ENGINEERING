@@ -34,14 +34,6 @@ html body.dark-mode:not(#x) {
   --theme-highlight: #e0693f;
   --shadow-lg: 3px 3px 0 rgba(0,0,0,.6); --shadow-xl: 5px 5px 0 rgba(0,0,0,.6);
 }
-html body.palette-aurora:not(#x), html body.palette-nebula:not(#x), html body.palette-lavender:not(#x) { --px-terra: #b0527a; --accent-amber: #b0527a; --theme-highlight: #b0527a; --ce-teal: #b0527a; }
-html body.palette-ocean:not(#x), html body.palette-silver:not(#x) { --px-terra: #2f7d8c; --accent-amber: #2f7d8c; --theme-highlight: #2f7d8c; --ce-teal: #2f7d8c; }
-html body.palette-sunset:not(#x), html body.palette-pearl:not(#x) { --px-terra: #d9643a; --accent-amber: #d9643a; --theme-highlight: #d9643a; --ce-teal: #d9643a; }
-html body.palette-olive:not(#x) { --px-terra: #7d8a3a; --accent-amber: #7d8a3a; --theme-highlight: #7d8a3a; --ce-teal: #7d8a3a; }
-html body:not(#x) .brand-emblem-img { border-radius: 50%; object-fit: contain; background: #fff; border: 1.5px solid var(--px-ink); padding: 1px; }
-html.site-language-en body:not(#x) .subpage-back-nav i { transform: rotate(180deg); }
-html body:not(#x) .subpage-header-actions { display: inline-flex; align-items: center; gap: .5rem; }
-html body:not(#x) .site-language-toggle--subpage { background: var(--px-mustard) !important; color: #1c1f1b !important; border: 1.5px solid #1c1f1b !important; font-weight: 700; }
 html body:not(#x)::selection, html body:not(#x) ::selection { background: #e8ad35; color: #1c1f1b; }
 html body:not(#x) * { font-family: inherit; }
 html body:not(#x) :is(i.fa-solid, i.fa-regular, i.fa-brands, i.fas, i.far, i.fab, .fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab) { font-family: "Font Awesome 6 Free"; }
@@ -94,8 +86,9 @@ html body:not(#x) .semester-title-bar * { color: #1c1f1b !important; }
 html body:not(#x) .semester-block:nth-of-type(even) .semester-title-bar { background: var(--px-terra) !important; }
 html body:not(#x) .semester-block:nth-of-type(even) .semester-title-bar * { color: #fff !important; }
 html body:not(#x) .semester-title-bar :is(h2, h3) { font-family: var(--px-head) !important; font-size: 1.5rem !important; }
-html body:not(#x) .subject-card { background: var(--bg-surface) !important; border: 1px solid var(--border-default) !important; border-radius: 16px !important; box-shadow: none !important; transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s, border-color .3s !important; }
-html body:not(#x) .subject-card:hover, html body:not(#x) .subject-card.is-open, html body:not(#x) .subject-card.open { border-color: var(--px-ink) !important; box-shadow: var(--px-hard) !important; transform: translate(2px, -2px); }
+html body:not(#x) .subject-card { background: var(--bg-surface) !important; border: 1px solid var(--border-default) !important; border-radius: 16px !important; box-shadow: none !important; transition: transform .38s cubic-bezier(.22,1,.36,1), box-shadow .38s cubic-bezier(.22,1,.36,1), border-color .3s !important; }
+html body:not(#x) .subject-card:hover { border-color: var(--px-mustard) !important; box-shadow: 0 14px 28px -16px rgba(28,31,27,.28), 0 0 0 3px rgba(232,173,53,.14) !important; transform: translateY(-2px); }
+html body:not(#x) .subject-card.is-open, html body:not(#x) .subject-card.open { border-color: var(--px-mustard) !important; box-shadow: 0 14px 28px -18px rgba(28,31,27,.22) !important; transform: none; }
 html body:not(#x) .subject-name { font-weight: 700; color: var(--text-main) !important; }
 html body:not(#x) .subject-code-badge { background: var(--px-inkc) !important; color: var(--px-mustard) !important; border: 0 !important; border-radius: 8px !important; }
 html body.dark-mode:not(#x) .subject-code-badge { background: #f1ebdd !important; color: #1c1f1b !important; }
@@ -104,10 +97,11 @@ html body.dark-mode:not(#x) .subject-cat-badge { color: #6fbf98 !important; }
 html body:not(#x) .badge-lab { background: var(--px-terra) !important; color: #fff !important; border: 0 !important; }
 html body:not(#x) .subject-tool-btn { background: var(--bg-surface-subtle) !important; border: 1px solid var(--border-default) !important; color: var(--text-muted) !important; border-radius: 10px !important; }
 html body:not(#x) .subject-tool-btn:hover, html body:not(#x) .subject-tool-btn.active, html body:not(#x) .star-btn.is-fav { background: var(--px-mustard) !important; color: #1c1f1b !important; }
-html body:not(#x) .resource-chip-link { background: var(--bg-surface-subtle) !important; border: 1px solid var(--border-default) !important; border-radius: 12px !important; color: var(--text-main) !important; box-shadow: none !important; transition: transform .3s, background-color .3s !important; }
-html body:not(#x) .resource-chip-link:hover { background: var(--px-forest) !important; color: #f3eee3 !important; border-color: var(--px-forest) !important; transform: translateY(-2px); }
-html body:not(#x) .resource-chip-link:hover * { color: #f3eee3 !important; }
+html body:not(#x) .resource-chip-link { background: var(--bg-surface-subtle) !important; border: 1.5px solid var(--border-default) !important; border-radius: 12px !important; color: var(--text-main) !important; box-shadow: none !important; transition: transform .32s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s, box-shadow .32s !important; }
+html body:not(#x) .resource-chip-link:hover { background: var(--px-mustard) !important; color: #1c1f1b !important; border-color: var(--px-ink) !important; box-shadow: var(--px-hard) !important; transform: translate(2px, -3px) !important; }
+html body:not(#x) .resource-chip-link:hover * { color: #1c1f1b !important; }
 html body:not(#x) .resource-chip-link i { color: var(--px-terra) !important; }
+html body:not(#x) .resource-chip-link:hover i { color: #1c1f1b !important; }
 
 /* ---------- course pages (subpage hero + list) ---------- */
 html body:not(#x) .subpage-hero-banner { background: var(--px-forest) !important; color: #f3eee3 !important; border: 0 !important; border-bottom: 1.5px solid var(--px-ink) !important; border-radius: 0 0 34px 34px !important; box-shadow: none !important; position: relative; overflow: hidden; }
@@ -117,9 +111,10 @@ html body:not(#x) .subpage-title { color: #f3eee3 !important; font-size: clamp(2
 html body:not(#x) .subpage-desc { color: rgba(243,238,227,.8) !important; position: relative; z-index: 1; }
 html body:not(#x) .subpage-back-nav { background: var(--px-mustard) !important; color: #1c1f1b !important; border: 1.5px solid #1c1f1b !important; box-shadow: none !important; position: relative; z-index: 2; }
 html body:not(#x) :is(.containar, .main-container) { border-top: 0 !important; background: transparent !important; box-shadow: none !important; }
-html body:not(#x) :is(.containar, .myList) a, html body:not(#x) .containar div:has(> a) { background: var(--bg-surface) !important; border: 1.5px solid var(--px-ink) !important; border-radius: 16px !important; color: var(--text-main) !important; box-shadow: none !important; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, background-color .3s !important; }
-html body:not(#x) :is(.containar, .myList) a:hover, html body:not(#x) .containar div:has(> a):hover { transform: translate(2px, -3px); box-shadow: var(--px-hard) !important; background: var(--px-mustard) !important; color: #1c1f1b !important; }
-html body:not(#x) .containar div:has(> a) a { border: 0 !important; box-shadow: none !important; background: transparent !important; transform: none !important; }
+html body:not(#x) .containar div:has(> a) { background: transparent !important; border: 0 !important; box-shadow: none !important; transform: none !important; overflow: visible !important; }
+html body:not(#x) :is(.containar, .myList) a { background: var(--bg-surface) !important; border: 1.5px solid var(--px-ink) !important; border-radius: 18px !important; color: var(--text-main) !important; box-shadow: none !important; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, background-color .3s, color .25s !important; }
+html body:not(#x) :is(.containar, .myList) a:hover { transform: translate(2px, -3px) !important; box-shadow: var(--px-hard) !important; background: var(--px-mustard) !important; border-color: var(--px-ink) !important; color: #1c1f1b !important; }
+html body:not(#x) .containar div:has(> a) a { transform: none !important; }
 html body:not(#x) .toggle-btn { background: var(--bg-surface) !important; color: var(--text-main) !important; border: 1.5px solid var(--px-ink) !important; border-radius: 12px !important; }
 
 /* ---------- generic cards / tools pages ---------- */
@@ -163,7 +158,7 @@ html body:not(#x) .engineering-footer i { color: var(--px-mustard) !important; }
 
 /* scrollbar */
 html body:not(#x) { scrollbar-color: var(--px-terra) transparent; }
-.px-credit img { width: 26px; height: 26px; padding: 1px; border-radius: 50%; background: #fff; border: 1px solid var(--border-default, rgba(0,0,0,.15)); object-fit: contain; }
+.px-credit img { width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: #fff; border: 1px solid var(--border-default, rgba(0,0,0,.15)); object-fit: contain; }
 .px-credit small { opacity: .75; }
 /* Code Nexus credit on index footer */
 .px-sig img { width: 24px; height: 24px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; }

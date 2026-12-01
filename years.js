@@ -871,16 +871,16 @@ async function getPrayerTimes() {
 
         // تلوين اسم الصلاة حسب نوعها
         const prayerNameEl = document.getElementById("nextPrayerName");
-        prayerNameEl.innerText = nextPrayer.name;
+        if (prayerNameEl) prayerNameEl.innerText = nextPrayer.name;
         prayerNameEl.className = nextPrayer.key;
 
-        document.getElementById("nextPrayerTime").innerText = formattedTime;
+        (document.getElementById("nextPrayerTime") || {}).innerText = formattedTime;
 
         startCountdown(nextPrayer.prayerTime);
 
     } catch (error) {
         console.log("Error:", error);
-        document.getElementById("nextPrayerName").innerText = "تعذر تحميل المواقيت";
+        (document.getElementById("nextPrayerName") || {}).innerText = "تعذر تحميل المواقيت";
     }
 }
 
@@ -895,7 +895,7 @@ function startCountdown(prayerTime) {
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-        document.getElementById("countdown").innerText =
+        (document.getElementById("countdown") || {}).innerText =
             `⏳ متبقي ${hours}س ${minutes}د ${seconds}ث`;
     }, 1000);
 }
@@ -958,6 +958,7 @@ function showReminder() {
     const randomIndex = Math.floor(Math.random() * reminders.length);
     const reminderEl = document.getElementById("reminderText");
 
+    if (!reminderEl) return;
     reminderEl.innerText = reminders[randomIndex];
 
     const box = reminderEl.parentElement;
