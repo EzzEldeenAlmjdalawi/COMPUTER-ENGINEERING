@@ -4,8 +4,10 @@
   <script>
     (function () {
       try {
-        if (!sessionStorage.getItem('ce-entry-splash-shown')) {
+        if (!localStorage.getItem('ui-theme')) localStorage.setItem('ui-theme', 'palette-light');
+        if (location.search.indexOf('nosplash') === -1) {
           document.documentElement.classList.add('ce-entry-pending');
+          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 9000);
         }
       } catch (_) {}
     })();
@@ -160,1205 +162,406 @@
 
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css">
-  <link rel="stylesheet" href="themes.css">
-  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="preload" href="assets/fonts/Zain-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-300-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/px.css">
+  <link rel="stylesheet" href="assets/px-loader.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#081220">
+  <meta name="theme-color" content="#f3eee3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="هندسة الحاسوب">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-  <link rel="apple-touch-startup-image" href="iug-gate.jpg">
 </head>
-<body class="home-page">
-  <div id="ceEntrySplash" class="ce-entry-splash" role="dialog" aria-modal="true" aria-label="مرحباً بك في منصتك الأكاديمية" aria-hidden="true">
-    <div class="ce-entry-content" dir="rtl">
-      <div class="ce-entry-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="14" width="36" height="36" rx="10" fill="rgba(36,173,194,.12)" stroke="currentColor" stroke-width="2"/>
-          <rect x="23" y="23" width="18" height="18" rx="4" fill="#0c2137" stroke="#54dce8" stroke-width="1.6"/>
-          <circle cx="32" cy="32" r="4" fill="#52dce4"/>
-          <path d="M7 22h7m-7 10h7m-7 10h7m36-20h7m-7 10h7m-7 10h7M22 7v7m10-7v7m10-7v7m-20 36v7m10-7v7m10-7v7" stroke="#38b9df" stroke-width="2.3" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <p class="ce-entry-eyebrow">الجامعة الإسلامية بغزة · كلية الهندسة</p>
-      <h1 class="ce-entry-title">هندسة الحاسوب</h1>
-      <p class="ce-entry-subtitle">كل ما تحتاجه في رحلتك الهندسية في مساحة واحدة</p>
-      <div class="ce-entry-progress-wrap">
-        <div class="ce-entry-progress-meta" dir="ltr">
-          <span class="ce-entry-percent">0%</span>
-          <span class="ce-entry-status" aria-live="polite">تهيئة المنصة الأكاديمية</span>
-        </div>
-        <div class="ce-entry-progress" role="progressbar" aria-label="تجهيز المنصة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="ce-entry-progress-fill"></span>
-        </div>
-      </div>
-      <div class="ce-entry-pulse" aria-hidden="true">
-        <svg viewBox="0 0 960 62" preserveAspectRatio="none"><path d="M0 32h190l27-1 22-16 20 34 19-18 27 2h151l26-1 20-17 21 35 20-18 30 1h155l25-1 21-14 18 31 21-16 30 1h156"/></svg>
-      </div>
-      <span class="ce-entry-footer">COMPUTER ENGINEERING · IUG</span>
-    </div>
-  </div>
-
-  <!-- Unified Glassmorphic Navbar -->
-  <header class="unified-navbar">
-    <div class="navbar-container">
-      <div class="navbar-left-group">
-        <button type="button" class="sidebar-trigger-btn" onclick="window.openSidebar()" title="فتح القائمة الجانبية" aria-label="القائمة الجانبية">
-          <i class="fa-solid fa-bars-staggered"></i>
-        </button>
-        <a href="index.html" class="brand-logo-link">
-          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="brand-emblem-img" width="38" height="38" />
-          <div class="brand-text-group">
-            <span class="brand-title">COMPUTER ENGINEERING</span>
-            <span class="brand-sub">IUG <span class="brand-dot"></span> الجامعة الإسلامية</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Spacious High-Tech Global Search Area -->
-      <div class="navbar-search-area">
-        <div class="search-input-wrapper">
-          <i class="fa-solid fa-magnifying-glass search-icon-inside"></i>
-          <input type="text" id="globalSearchInput" class="global-search-input" placeholder="ابحث عن مادة، كود، أو سلايدات (مثال: ECOM 2401)..." autocomplete="off" />
-          <div id="headerSearchResults" class="search-results-dropdown" style="display:none;"></div>
-        </div>
-      </div>
-
-      <div class="navbar-actions">
-        <a href="#contact" class="action-icon-pill contact-navbar-link" title="بيانات التواصل والدعم" aria-label="بيانات التواصل والدعم">
-          <i class="fa-solid fa-headset"></i><span>تواصل</span>
-        </a>
-        <!-- Prominent Dark/Light Theme Toggle Button -->
-        <button type="button" onclick="window.toggleDarkMode()" class="theme-toggle-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-
-        <!-- Glowing Ruby CTA Pill (Matching Reference Design) -->
-        <a href="degree-tracker.html" class="nav-cta-ruby-btn" title="عرض شجرة الخطة الدراسية">
-          <i class="fa-solid fa-network-wired"></i>
-          <span>شجرة الخطة 🌳</span>
-        </a>
-
-        <button type="button" onclick="window.triggerPwaInstall()" class="action-icon-pill pwa-navbar-btn" title="تثبيت التطبيق على الجوال 📲">
-          <i class="fa-solid fa-mobile-screen-button" style="color:#00FF9D;"></i>
-          <span>تثبيت التطبيق</span>
-        </button>
-
-        <a href="search.html" class="action-icon-pill mobile-search-btn" title="البحث عن مادة">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </a>
-
-        <button type="button" class="action-icon-pill favorite-navbar-link" onclick="window.openFavoritesModal()" title="المواد المفضلة والمحفوظة" aria-label="المواد المفضلة والمحفوظة">
-          <i class="fa-solid fa-star" style="color:var(--accent-amber);"></i>
-          <span>المفضلة</span>
-          <span class="count-tag fav-count-badge" style="display:none;">0</span>
-        </button>
-
-        <button type="button" class="action-icon-pill" onclick="window.openPomodoroModal()" title="مؤقت بومودورو الدراسي">
-          <i class="fa-solid fa-stopwatch" style="color:var(--accent-teal);"></i>
-          <span>بومودورو</span>
-        </button>
-
-        <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="action-btn tg-btn" title="قناة التليجرام الرسمية" aria-label="قناة التليجرام الرسمية">
-          <i class="fa-brands fa-telegram"></i>
-          <span>القناة</span>
-        </a>
-
-        <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="action-btn bot-btn" title="بوت الملفات والبرامج" aria-label="بوت الملفات والبرامج">
-          <i class="fa-solid fa-robot"></i>
-          <span>بوت الملفات</span>
-        </a>
+<body class="home-page sx px">
+  <!-- HEADER (floating capsule) -->
+  <header class="sx-header" id="sxHeader">
+    <div class="sx-header__cap">
+      <a href="index.html" class="sx-brand" aria-label="هندسة الحاسوب — الرئيسية">
+        <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async">
+        <span class="sx-brand__t"><b>هندسة الحاسوب</b><small>الجامعة الإسلامية بغزة</small></span>
+      </a>
+      <nav class="sx-nav" aria-label="التنقل الرئيسي">
+        <span class="sx-nav__pill" aria-hidden="true"></span>
+        <a href="#years">السنوات</a>
+        <a href="#tools">الأدوات</a>
+        <a href="#domains">المسارات</a>
+        <a href="university-requirements.html">متطلبات الجامعة</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <div class="sx-actions navbar-actions">
+        <a href="search.html" class="sx-ib sx-m" aria-label="البحث"><svg class="ic ic-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="11" cy="11" r="8" /> <path pathLength="1" d="m21 21-4.3-4.3" /></svg></a>
+        <button type="button" class="sx-ib favorite-navbar-link" onclick="window.openFavoritesModal()" aria-label="المفضلة" title="المفضلة"><svg class="ic ic-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><span class="sx-badge fav-count-badge">0</span></button>
+        <button type="button" class="sx-ib sx-d" onclick="window.openPomodoroModal()" aria-label="مؤقت بومودورو" title="مؤقت بومودورو"><svg class="ic ic-timer" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line pathLength="1" x1="10" x2="14" y1="2" y2="2" /> <line pathLength="1" x1="12" x2="15" y1="14" y2="11" /> <circle pathLength="1" cx="12" cy="14" r="8" /></svg></button>
+        <button type="button" class="sx-ib sx-theme" onclick="window.toggleDarkMode()" aria-label="تبديل الوضع الليلي" title="الوضع الليلي والنهاري"><span class="s"><svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="12" cy="12" r="4" /> <path pathLength="1" d="M12 2v2" /> <path pathLength="1" d="M12 20v2" /> <path pathLength="1" d="m4.93 4.93 1.41 1.41" /> <path pathLength="1" d="m17.66 17.66 1.41 1.41" /> <path pathLength="1" d="M2 12h2" /> <path pathLength="1" d="M20 12h2" /> <path pathLength="1" d="m6.34 17.66-1.41 1.41" /> <path pathLength="1" d="m19.07 4.93-1.41 1.41" /></svg></span><span class="m"><svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></span></button>
+        <button type="button" class="sx-ib" onclick="window.openSidebar()" aria-label="القائمة الجانبية" title="القائمة"><svg class="ic ic-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line pathLength="1" x1="4" x2="20" y1="12" y2="12" /> <line pathLength="1" x1="4" x2="20" y1="6" y2="6" /> <line pathLength="1" x1="4" x2="20" y1="18" y2="18" /></svg></button>
       </div>
     </div>
-
-    <!-- Desktop Subnav -->
-    <nav class="desktop-subnav">
-      <div class="subnav-container">
-        <a href="index.html" class="subnav-link active"><i class="fa-solid fa-house"></i> الرئيسية</a>
-        <a href="quran-wird.html" class="subnav-link"><i class="fa-solid fa-book-quran" style="color:#FFB800;"></i> الورد اليومي 📖</a>
-        <a href="firstYear.html" class="subnav-link"><i class="fa-solid fa-cubes" style="color:#00D2FF;"></i> السنة الأولى</a>
-        <a href="secndYear.html" class="subnav-link"><i class="fa-solid fa-microchip" style="color:#00FF9D;"></i> السنة الثانية</a>
-        <a href="thirdYear.html" class="subnav-link"><i class="fa-solid fa-network-wired" style="color:#9D4EDD;"></i> السنة الثالثة</a>
-        <a href="fourthYear.html" class="subnav-link"><i class="fa-solid fa-laptop-code" style="color:#FFB800;"></i> السنة الرابعة</a>
-        <a href="fifthYear.html" class="subnav-link"><i class="fa-solid fa-award" style="color:#FF2E93;"></i> السنة الخامسة</a>
-        <a href="university-requirements.html" class="subnav-link"><i class="fa-solid fa-graduation-cap" style="color:#00D2FF;"></i> متطلبات الجامعة</a>
-        <a href="gpa-calculator.html" class="subnav-link"><i class="fa-solid fa-calculator" style="color:#FFB800;"></i> حاسبة المعدل</a>
-        <a href="final-calculator.html" class="subnav-link"><i class="fa-solid fa-bullseye" style="color:#FF1E56;"></i> حاسبة الفاينل 🎯</a>
-        <a href="schedule-builder.html" class="subnav-link"><i class="fa-solid fa-calendar-days" style="color:#00D2FF;"></i> صانع الجدول 📅</a>
-        <a href="degree-tracker.html" class="subnav-link highlight-btn"><i class="fa-solid fa-network-wired" style="color:#00FF9D;"></i> شجرة الخطة 🌳</a>
-        <a href="study-tools.html" class="subnav-link"><i class="fa-solid fa-brain" style="color:#00FF9D;"></i> ادرس من هان 🎓</a>
-      </div>
-    </nav>
   </header>
 
-  <!-- Public Editorial Hero & 3D Fanned Card Deck (Inspired by Surmount & Melius) -->
-  <section class="portal-welcome-section ce-hero-stage" aria-labelledby="portalWelcomeTitle">
-    <div class="ce-hero-horizon-glow" aria-hidden="true"></div>
-    <div class="ce-hero-dot-grid" aria-hidden="true"></div>
-
-    <div class="container ce-hero-shell">
-      <!-- Top Identity & Overlapping Cluster Pill -->
-      <div class="ce-hero-pill-row">
-        <div class="ce-hero-badge">
-          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="ce-hero-badge-logo" />
-          <span class="ce-hero-badge-cluster" aria-hidden="true">
-            <i class="fa-solid fa-microchip"></i>
-            <i class="fa-solid fa-code"></i>
-            <i class="fa-solid fa-graduation-cap"></i>
-          </span>
-          <span class="ce-hero-badge-text">كلية الهندسة · قسم هندسة الحاسوب · الجامعة الإسلامية بغزة</span>
-          <span class="portal-status-dot" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <!-- Giant Centered Kinetic Display Headline -->
-      <header class="ce-hero-header">
-        <h1 id="portalWelcomeTitle" class="ce-hero-title">
-          <span class="ce-hero-title-kicker">منصة هندسة الحاسوب الشاملة</span>
-          <span class="ce-hero-title-main">
-            كل <span class="ce-matrix-word" id="ceKineticWord" data-words-ar="المحاضرات|المختبرات|السلايدات|الامتحانات|أدوات الخطة" data-words-en="Lectures|Labs|Slides|Exams|Plan Tools">المحاضرات</span> والمصادر في مساحة واحدة
-          </span>
-        </h1>
-        <p class="ce-hero-subtitle">
-          من المحاضرات والمختبرات إلى حاسبة المعدل وشجرة الخطة والورد اليومي — مواردك الأكاديمية مفتوحة للطلبة دون تسجيل دخول.
-        </p>
-
-        <!-- Centered Dual Hero CTAs (Video 2 Composition) -->
-        <div class="ce-hero-cta-row">
-          <a class="ce-btn-primary" href="firstYear.html">
-            <span>ابدأ تصفّح المساقات</span>
-            <i class="fa-solid fa-arrow-left"></i>
-          </a>
-          <a class="ce-btn-glass" href="search.html">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>البحث الشامل في المواد</span>
-          </a>
-        </div>
-      </header>
-
-      <!-- Full-Width 3D Fanned Campus & Academic Card Deck (Aperture + Deal Fan + Scroll 3D) -->
-      <div class="ce-fanned-stage" aria-label="جولة تفاعلية في مرافق المنصة والجامعة">
-        <div class="ce-fanned-deck is-dealing" id="ceFannedDeck">
-          <a href="firstYear.html" class="ce-fan-card">
-            <img src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-            <div class="ce-fan-scrim" aria-hidden="true"></div>
-            <div class="ce-fan-top">
-              <span class="ce-fan-cluster" aria-hidden="true">
-                <span><i class="fa-solid fa-cubes"></i></span>
-                <span><i class="fa-solid fa-microchip"></i></span>
-                <span><i class="fa-solid fa-laptop-code"></i></span>
-              </span>
-              <span class="ce-fan-tag">Y1–Y5</span>
-            </div>
-            <div class="ce-fan-body">
-              <strong>السنوات الدراسية</strong>
-              <small>المساقات من الأولى للخامسة</small>
-              <span class="ce-fan-action">تصفح المواد <i class="fa-solid fa-arrow-left"></i></span>
-            </div>
-          </a>
-
-          <a href="degree-tracker.html" class="ce-fan-card">
-            <img src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-            <div class="ce-fan-scrim" aria-hidden="true"></div>
-            <div class="ce-fan-top">
-              <span class="ce-fan-cluster" aria-hidden="true">
-                <span><i class="fa-solid fa-diagram-project"></i></span>
-                <span><i class="fa-solid fa-check"></i></span>
-              </span>
-              <span class="ce-fan-tag">167 / 136</span>
-            </div>
-            <div class="ce-fan-body">
-              <strong>شجرة الخطة</strong>
-              <small>متابعة الساعات والتخرج</small>
-              <span class="ce-fan-action">عرض الشجرة <i class="fa-solid fa-arrow-left"></i></span>
-            </div>
-          </a>
-
-          <a href="search.html" class="ce-fan-card is-focused">
-            <img src="iug-gate.jpg" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-            <div class="ce-fan-scrim" aria-hidden="true"></div>
-            <div class="ce-fan-top">
-              <span class="ce-fan-cluster" aria-hidden="true">
-                <img src="engineering-logo.png" alt="" />
-                <span><i class="fa-solid fa-magnifying-glass"></i></span>
-                <span><i class="fa-solid fa-bolt"></i></span>
-              </span>
-              <span class="ce-fan-tag">IUG · CE</span>
-            </div>
-            <div class="ce-fan-body">
-              <strong>البحث الشامل</strong>
-              <small>سلايدات، كتب، واختبارات</small>
-              <span class="ce-fan-action">ابحث الآن <i class="fa-solid fa-arrow-left"></i></span>
-            </div>
-          </a>
-
-          <a href="university-requirements.html" class="ce-fan-card">
-            <img src="iug-courtyard.jpg" alt="ساحات ومباني الجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-            <div class="ce-fan-scrim" aria-hidden="true"></div>
-            <div class="ce-fan-top">
-              <span class="ce-fan-cluster" aria-hidden="true">
-                <span><i class="fa-solid fa-graduation-cap"></i></span>
-                <span><i class="fa-solid fa-book"></i></span>
-              </span>
-              <span class="ce-fan-tag">UNIV</span>
-            </div>
-            <div class="ce-fan-body">
-              <strong>متطلبات الجامعة</strong>
-              <small>الإجبارية والاختيارية</small>
-              <span class="ce-fan-action">استكشف <i class="fa-solid fa-arrow-left"></i></span>
-            </div>
-          </a>
-
-          <a href="study-tools.html" class="ce-fan-card">
-            <img src="iug-main-building.jpg" alt="كلية الهندسة والعمل الطلابي" loading="eager" decoding="async" />
-            <div class="ce-fan-scrim" aria-hidden="true"></div>
-            <div class="ce-fan-top">
-              <span class="ce-fan-cluster" aria-hidden="true">
-                <span><i class="fa-solid fa-brain"></i></span>
-                <span><i class="fa-solid fa-stopwatch"></i></span>
-                <span><i class="fa-solid fa-book-quran"></i></span>
-              </span>
-              <span class="ce-fan-tag">TOOLS</span>
-            </div>
-            <div class="ce-fan-body">
-              <strong>أدوات الدراسة</strong>
-              <small>بومودورو، سبورة، وملاحظات</small>
-              <span class="ce-fan-action">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Architectural 3D Perspective Quick-Access Strip -->
-      <nav class="portal-destination-grid ce-perspective-dock" aria-label="أقسام المنصة">
-        <a class="portal-destination-card" href="firstYear.html"><i class="fa-solid fa-cubes"></i><span><b>السنوات الدراسية</b><small>المساقات من الأولى إلى الخامسة</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        <a class="portal-destination-card" href="search.html"><i class="fa-solid fa-magnifying-glass"></i><span><b>البحث عن المواد</b><small>اعثر على المحاضرات والملفات</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        <a class="portal-destination-card" href="degree-tracker.html"><i class="fa-solid fa-diagram-project"></i><span><b>الخطة الدراسية</b><small>تابع المتطلبات والتخرج</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        <a class="portal-destination-card" href="study-tools.html"><i class="fa-solid fa-brain"></i><span><b>أدوات الدراسة</b><small>ملاحظات وتركيز وتنظيم</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        <a class="portal-destination-card" href="schedule-builder.html"><i class="fa-solid fa-calendar-days"></i><span><b>صانع الجدول</b><small>نظّم محاضراتك ومختبراتك</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        <a class="portal-destination-card" href="quran-wird.html"><i class="fa-solid fa-book-quran"></i><span><b>الورد القرآني</b><small>قراءة يومية وتدبر</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-      </nav>
-
-      <!-- Bottom Telemetry Strip + Compact 10-Theme Studio Bar -->
-      <div class="ce-hero-bottom-bar">
-        <div class="portal-stats-row">
-          <span><b class="plan-hours-val-5year">5</b><b class="plan-hours-val-4year">4</b> سنوات دراسية</span>
-          <span><b class="plan-hours-val-5year">167</b><b class="plan-hours-val-4year">136</b> ساعة معتمدة</span>
-          <span><b>50+</b> مساق ومختبر</span>
-          <a href="#platform-home-hero">استكشف المنصة <i class="fa-solid fa-arrow-down"></i></a>
-        </div>
-
-        <div class="ce-theme-bar" aria-label="تخصيص العرض وألوان الواجهة">
-          <span class="ce-theme-bar-label"><i class="fa-solid fa-palette"></i> تخصيص العرض:</span>
-          <div class="portal-swatches" aria-label="ألوان الواجهة">
-            <button type="button" class="portal-theme-btn" data-theme="palette-dark" onclick="window.applyColorTheme('palette-dark')" aria-label="داكن" title="داكن"><span class="theme-preview-dots"><i style="background:#08101c"></i><i style="background:#3aa8e0"></i><i style="background:#2fc4a4"></i></span><small>داكن</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-light" onclick="window.applyColorTheme('palette-light')" aria-label="فاتح" title="فاتح"><span class="theme-preview-dots"><i style="background:#eef3f9"></i><i style="background:#0068a9"></i><i style="background:#0e9384"></i></span><small>فاتح</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-aurora" onclick="window.applyColorTheme('palette-aurora')" aria-label="الشفق" title="الشفق"><span class="theme-preview-dots"><i style="background:#0a0620"></i><i style="background:#b18cff"></i><i style="background:#3cf2c8"></i></span><small>الشفق</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-pearl" onclick="window.applyColorTheme('palette-pearl')" aria-label="اللؤلؤ" title="اللؤلؤ"><span class="theme-preview-dots"><i style="background:#f7f1ed"></i><i style="background:#b4536b"></i><i style="background:#c9965f"></i></span><small>اللؤلؤ</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-nebula" onclick="window.applyColorTheme('palette-nebula')" aria-label="السديم" title="السديم"><span class="theme-preview-dots"><i style="background:#120a1e"></i><i style="background:#d77bff"></i><i style="background:#ff8fa8"></i></span><small>السديم</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-olive" onclick="window.applyColorTheme('palette-olive')" aria-label="الزيتون" title="الزيتون"><span class="theme-preview-dots"><i style="background:#06110d"></i><i style="background:#9ccc65"></i><i style="background:#e2b866"></i></span><small>الزيتون</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-silver" onclick="window.applyColorTheme('palette-silver')" aria-label="الفضة" title="الفضة"><span class="theme-preview-dots"><i style="background:#d8dfe7"></i><i style="background:#0b9be0"></i><i style="background:#7b8ea6"></i></span><small>الفضة</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-sunset" onclick="window.applyColorTheme('palette-sunset')" aria-label="الغروب" title="الغروب"><span class="theme-preview-dots"><i style="background:#150c0a"></i><i style="background:#ff8a4c"></i><i style="background:#ffd166"></i></span><small>الغروب</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-lavender" onclick="window.applyColorTheme('palette-lavender')" aria-label="الخزامى" title="الخزامى"><span class="theme-preview-dots"><i style="background:#f3f0fb"></i><i style="background:#7c5cff"></i><i style="background:#e879a8"></i></span><small>الخزامى</small></button>
-            <button type="button" class="portal-theme-btn" data-theme="palette-ocean" onclick="window.applyColorTheme('palette-ocean')" aria-label="المحيط" title="المحيط"><span class="theme-preview-dots"><i style="background:#031a1f"></i><i style="background:#2dd4bf"></i><i style="background:#7dd3fc"></i></span><small>المحيط</small></button>
+  <main>
+    <!-- HERO: poster grid -->
+    <section class="sx-hero px-hero" id="platform-home-hero">
+      <div class="sx-wrap px-grid">
+        <div class="px-tile px-tile--main">
+          <a href="#years" class="sx-pill sx-in" style="--d:0"><span class="sx-pill__dot"></span><span>مفتوحة لكل الطلبة · بدون تسجيل دخول</span><svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></a>
+          <h1 class="sx-hero__h">
+            <span class="sx-w sx-in" style="--d:1">كل ما تحتاجه في</span>
+            <span class="sx-w sx-in" style="--d:2"><mark class="px-mark">هندسة الحاسوب</mark></span>
+          </h1>
+          <p class="sx-hero__p sx-in" style="--d:3">محاضرات، سلايدات، بنك امتحانات سابقة، حاسبة المعدل وشجرة الخطة. منصة واحدة مرتّبة لطلبة قسم هندسة الحاسوب في الجامعة الإسلامية بغزة.</p>
+          <div class="sx-search sx-in" style="--d:4" role="search">
+            <span class="sx-search__ic"><svg class="ic ic-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="11" cy="11" r="8" /> <path pathLength="1" d="m21 21-4.3-4.3" /></svg></span>
+            <input type="text" id="globalSearchInput" class="global-search-input" autocomplete="off" aria-label="ابحث عن مادة" placeholder="ابحث عن مادة…">
+            <span class="sx-search__type" id="sxType" aria-hidden="true"></span>
+            <a href="search.html" class="sx-search__go" aria-label="البحث الشامل"><svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></a>
+            <div id="headerSearchResults" class="search-results-dropdown"></div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Epic Hero Section (High-Tech Cyber Engineering with Silicon Heart & Branching Circuit Trees) -->
-  <section class="hero-epic-section" id="platform-home-hero">
-    <div class="hero-grid-bg-overlay"></div>
-    <div class="container hero-epic-content-grid">
-      
-      <!-- Text & CTA Column -->
-      <div class="hero-text-col reveal-on-scroll">
-        <div class="hero-status-pill">
-          <span class="status-live-dot"></span>
-          <span>المنصة الهندسية الرسمية لطلبة هندسة الحاسوب • IUG</span>
-        </div>
-        <h1 class="hero-epic-title">
-          هندسة الحاسوب — <span class="hero-title-highlight">الجامعة الإسلامية</span>
-        </h1>
-        <p class="hero-epic-lead">
-          منصتك الأكاديمية الشاملة للوصول إلى كافة المقررات، السلايدات، المحاضرات، بنك الامتحانات السابقة، حاسبة المعدل التراكمي الرسمية (167 ساعة معتمدة)، وأدوات التميز الهندسي.
-        </p>
-
-        <div class="hero-cta-button-group">
-          <a href="search.html" class="hero-primary-glow-btn">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>البحث عن المواد</span>
-          </a>
-          <a href="firstYear.html" class="hero-secondary-glass-btn">
-            <i class="fa-solid fa-book-open-reader"></i>
-            <span>تصفح المقررات الدراسية</span>
-          </a>
-          <a href="gpa-calculator.html" class="hero-secondary-glass-btn">
-            <i class="fa-solid fa-calculator" style="color:var(--accent-amber);"></i>
-            <span>حاسبة المعدل (167 ساعة)</span>
-          </a>
-        </div>
-
-        <div class="hero-quick-metrics-row">
-          <div class="hero-metric-item">
-            <span class="hero-metric-number" style="color:var(--accent-amber);">5</span>
-            <span class="hero-metric-label">سنوات دراسية</span>
-          </div>
-          <div class="hero-metric-item">
-            <span class="hero-metric-number" style="color:var(--accent-emerald);">167</span>
-            <span class="hero-metric-label">ساعة معتمدة</span>
-          </div>
-          <div class="hero-metric-item">
-            <span class="hero-metric-number" style="color:var(--accent-teal);">50+</span>
-            <span class="hero-metric-label">مساقاً ومختبراً</span>
-          </div>
-          <div class="hero-metric-item">
-            <span class="hero-metric-number" style="color:var(--accent-ruby);">100%</span>
-            <span class="hero-metric-label">محتوى مفتوح</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Computer engineer hero photo with animated technical overlays -->
-      <div class="hero-centerpiece-visual reveal-on-scroll">
-        
-        <!-- Floating HUD Badges -->
-        <div class="floating-hud-badge hud-top-left">
-          <i class="fa-solid fa-microchip" style="color:#00D2FF;"></i>
-          <span>Architecture: RISC-V 64b</span>
-        </div>
-
-        <div class="floating-hud-badge hud-bottom-right">
-          <i class="fa-solid fa-brain" style="color:#FF1E56;"></i>
-          <span>Neural Engine: 64 TOPS</span>
-        </div>
-
-        <div class="floating-hud-badge hud-bottom-left">
-          <i class="fa-solid fa-bolt" style="color:#FFB800;"></i>
-          <span>Real-Time I/O: 1.2 TB/s</span>
-        </div>
-
-        <!-- Authentic IUG main building visual frame -->
-        <img class="hero-engineer-photo" src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" fetchpriority="high" decoding="async" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Future Engineer & AI Excellence Interactive 3-Image Showcase Section -->
-  <section class="engineer-ai-showcase-section">
-    <div class="container">
-      <div class="engineer-ai-grid">
-        
-        <!-- Text, Heading, Tabs & Metric Cards -->
-        <div class="reveal-on-scroll">
-          <div class="section-eyebrow-badge">
-            <i class="fa-solid fa-brain"></i>
-            <span>الريادة الهندسية والذكاء الاصطناعي</span>
-          </div>
-          <h2 class="section-main-heading">
-            صناعة مهندس المستقبل — <span class="hero-title-highlight">خبرة برمجية وعتادية فائقة</span>
-          </h2>
-          <p class="section-lead-p" style="margin-bottom:1.25rem;">
-            في قسم هندسة الحاسوب بالجامعة الإسلامية بغزة، لا نقتصر على تدريس النظريات فحسب، بل نبني معك مسيرة هندسية تطبيقية متكاملة تجمع بين معمارية المعالجات، هندسة البرمجيات، الأنظمة الذكية المدمجة، والذكاء الاصطناعي لتأهيلك لأقوى الفرص المهنية العالمية.
-          </p>
-
-          <!-- Interactive 3-Track Showcase Tabs -->
-          <div class="showcase-tabs-nav">
-            <button type="button" class="showcase-tab-btn active" onclick="window.switchShowcaseGallery(0)">
-              <i class="fa-solid fa-brain" style="color:#00D2FF;"></i>
-              <span>الذكاء الاصطناعي</span>
-            </button>
-            <button type="button" class="showcase-tab-btn" onclick="window.switchShowcaseGallery(1)">
-              <i class="fa-solid fa-robot" style="color:#00FF9D;"></i>
-              <span>الأنظمة المدمجة والروبوتات</span>
-            </button>
-            <button type="button" class="showcase-tab-btn" onclick="window.switchShowcaseGallery(2)">
-              <i class="fa-solid fa-microchip" style="color:#FFB800;"></i>
-              <span>معمارية المعالجات الكمية</span>
-            </button>
-          </div>
-
-          <div class="showcase-stat-pill-row">
-            <div class="showcase-stat-card">
-              <span class="showcase-stat-val" style="color:var(--accent-amber);">167</span>
-              <span class="showcase-stat-lbl">ساعة معتمدة بالخطة</span>
-            </div>
-            <div class="showcase-stat-card">
-              <span class="showcase-stat-val" style="color:var(--accent-teal);">+50</span>
-              <span class="showcase-stat-lbl">مساقاً ومختبراً هندسياً</span>
-            </div>
-            <div class="showcase-stat-card">
-              <span class="showcase-stat-val" style="color:var(--accent-ruby);">24/7</span>
-              <span class="showcase-stat-lbl">محتوى متاح ومستمر</span>
-            </div>
-          </div>
-
-          <div class="hero-cta-button-group" style="margin-top:1.5rem;">
-            <a href="university-requirements.html" class="hero-primary-glow-btn">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <span>استكشاف مواد المتطلبات</span>
-            </a>
-            <a href="study-tools.html" class="hero-secondary-glass-btn">
-              <i class="fa-solid fa-brain" style="color:var(--accent-teal);"></i>
-              <span>أدوات الدراسة والتركيز</span>
-            </a>
+          <div class="sx-chips sx-in" style="--d:5">
+            <a href="firstYear.html"><i>01</i>الأولى</a>
+            <a href="secndYear.html"><i>02</i>الثانية</a>
+            <a href="thirdYear.html"><i>03</i>الثالثة</a>
+            <a href="fourthYear.html"><i>04</i>الرابعة</a>
+            <a href="fifthYear.html" class="year-card-fifth-year"><i>05</i>الخامسة</a>
           </div>
         </div>
 
-        <!-- Visual Interactive Image Showcase Frame with 3D Parallax Tilt -->
-        <div class="reveal-on-scroll" style="position:relative;">
-          <div class="engineer-showcase-visual-frame" id="showcaseVisualContainer">
-            <img id="showcaseMainImg" src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" class="engineer-showcase-img" />
-            
-            <!-- Floating Holographic Overlay Badges -->
-            <div id="showcaseHudTop" class="floating-hud-badge" style="top:14px; left:14px; border-color:rgba(0, 210, 255, 0.45);">
-              <i class="fa-solid fa-microchip" style="color:#00D2FF;"></i>
-              <span>AI Neural Interface</span>
-            </div>
-            <div id="showcaseHudBottom" class="floating-hud-badge" style="bottom:14px; right:14px; border-color:rgba(255, 184, 0, 0.45);">
-              <i class="fa-solid fa-bolt" style="color:#FFB800;"></i>
-              <span>Real-Time Quantum Bus</span>
-            </div>
+        <figure class="px-tile px-tile--photo px-pop" id="pxCampusTile" style="--d:2">
+          <img class="px-campus-slide is-on" src="iug-engineering.png" data-label="كلية الهندسة · الجامعة الإسلامية" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" fetchpriority="high">
+          <img class="px-campus-slide" src="iug-main-building.jpg" data-label="المبنى الرئيسي · الجامعة الإسلامية" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="lazy">
+          <img class="px-campus-slide" src="iug-gate.jpg" data-label="البوابة الرئيسية · IUG" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="lazy">
+          <img class="px-campus-slide" src="iug-courtyard.jpg" data-label="ساحة الحرم الجامعي · غزة" alt="ساحة مباني الجامعة الإسلامية بغزة" loading="lazy">
+          <figcaption class="px-sticker"><span><svg class="ic ic-cpu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect pathLength="1" width="16" height="16" x="4" y="4" rx="2" /> <rect pathLength="1" width="6" height="6" x="9" y="9" rx="1" /> <path pathLength="1" d="M15 2v2" /> <path pathLength="1" d="M15 20v2" /> <path pathLength="1" d="M2 15h2" /> <path pathLength="1" d="M2 9h2" /> <path pathLength="1" d="M20 15h2" /> <path pathLength="1" d="M20 9h2" /> <path pathLength="1" d="M9 2v2" /> <path pathLength="1" d="M9 20v2" /></svg></span><em id="pxCampusLabel" style="font-style:normal;">كلية الهندسة · الجامعة الإسلامية</em></figcaption>
+          <div class="px-campus-dots" role="tablist" aria-label="صور الحرم الجامعي">
+            <button type="button" class="is-on" aria-label="كلية الهندسة"></button>
+            <button type="button" aria-label="المبنى الرئيسي"></button>
+            <button type="button" aria-label="البوابة الرئيسية"></button>
+            <button type="button" aria-label="الساحة الجامعية"></button>
           </div>
-        </div>
+          <svg class="px-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pxCirc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#pxCirc">COMPUTER ENGINEERING · IUG · COMPUTER ENGINEERING · IUG ·</textPath></text></svg>
+        </figure>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Stats Bar -->
-  <section class="stats-section">
-    <div class="container stats-grid-layout reveal-on-scroll">
-      <div>
-        <span class="stat-number" style="color:var(--accent-amber);">5</span>
-        <span class="stat-label">سنوات دراسية كاملة</span>
-      </div>
-      <div>
-        <span class="stat-number" style="color:var(--accent-emerald);">167</span>
-        <span class="stat-label">ساعة معتمدة بالخطة</span>
-      </div>
-      <div>
-        <span class="stat-number" style="color:var(--accent-teal);">50+</span>
-        <span class="stat-label">مساقاً ومختبراً هندسياً</span>
-      </div>
-      <div>
-        <span class="stat-number" style="color:var(--accent-ruby);">100%</span>
-        <span class="stat-label">مجاني ومتاح لكافة الطلبة</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Academic Years Grid -->
-  <main class="container" style="padding-top:clamp(2.5rem, 5vw, 4rem); padding-bottom:clamp(2.5rem, 5vw, 4rem);">
-    <div class="section-title-wrap reveal-on-scroll">
-      <div class="section-eyebrow-badge">
-        <i class="fa-solid fa-graduation-cap"></i>
-        <span>الخطة الأكاديمية الشاملة</span>
-      </div>
-      <h2 class="section-main-heading">السنوات والمقررات الدراسية</h2>
-      <p class="section-lead-p">اختر سنتك الدراسية للوصول إلى كافة المواد والمختبرات والمراجع والامتحانات السابقة</p>
-    </div>
-
-    
-    <!-- Multi-Curriculum Degree Plan Switcher -->
-    <div class="degree-plan-switcher-wrap" style="margin-bottom:2rem;">
-      <div class="degree-plan-switcher" role="radiogroup" aria-label="اختيار نظام الخطة الدراسية">
-        <button type="button" class="plan-pill-btn active" data-plan="5year" onclick="window.switchDegreePlan('5year')" aria-pressed="true">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <span>خطة هندسة الحاسوب (5 سنين)</span>
-          <span class="plan-badge-tag">الافتراضية</span>
-        </button>
-        <button type="button" class="plan-pill-btn" data-plan="4year" onclick="window.switchDegreePlan('4year')" aria-pressed="false">
-          <i class="fa-solid fa-bolt"></i>
-          <span>خطة هندسة الحاسوب (4 سنين)</span>
-          <span class="plan-badge-tag plan-badge-new">جديد</span>
-        </button>
-      </div>
-    </div>
-    <div class="academic-years-grid">
-      <!-- Year 1 -->
-      <a href="firstYear.html" class="subject-card reveal-on-scroll">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(0, 210, 255, 0.15); color:#00D2FF; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-cubes"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#00D2FF;">1st Year</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">السنة الأولى</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">المقررات التأسيسية للهندسة، الرياضيات، الفيزياء، ومقدمات البرمجة والرسم الهندسي.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#00D2FF; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>13 مساقاً ومختبراً</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-
-      <!-- Year 2 -->
-      <a href="secndYear.html" class="subject-card reveal-on-scroll">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(0, 255, 157, 0.15); color:#00FF9D; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-microchip"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#00FF9D;">2nd Year</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">السنة الثانية</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">أساسيات البرمجة الكائنية، الدوائر الكهربائية، التصميم المنطقي، والإلكترونيات.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#00FF9D; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>14 مساقاً ومختبراً</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-
-      <!-- Year 3 -->
-      <a href="thirdYear.html" class="subject-card reveal-on-scroll">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(157, 78, 221, 0.15); color:#9D4EDD; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-network-wired"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#9D4EDD;">3rd Year</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">السنة الثالثة</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">معمارية الحاسوب، هياكل البيانات، قواعد البيانات، الإشارات والأنظمة، والتحكم الخطي.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#9D4EDD; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>15 مساقاً ومختبراً</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-
-      <!-- Year 4 -->
-      <a href="fourthYear.html" class="subject-card reveal-on-scroll">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(255, 184, 0, 0.15); color:#FFB800; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#FFB800;">4th Year</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">السنة الرابعة</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">نظم التشغيل، شبكات الحاسوب، الأنظمة المدمجة، لغة التجميع، ولغات توصيف العتاد VHDL.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#FFB800; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>13 مساقاً ومختبراً</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-
-      <!-- Year 5 -->
-      <a href="fifthYear.html" class="subject-card reveal-on-scroll year-card-fifth-year">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(255, 46, 147, 0.15); color:#FF2E93; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#FF2E93;">5th Year</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">السنة الخامسة</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">الذكاء الاصطناعي، أمن المعلومات والشبكات، معالجة الصور الرقمية، ومشاريع التخرج.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#FF2E93; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>10 مساقات تخصصية</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-
-      <!-- University Requirements Card -->
-      <a href="university-requirements.html" class="subject-card reveal-on-scroll">
-        <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-            <div style="width:48px; height:48px; border-radius:var(--radius-md); background:rgba(0, 210, 255, 0.15); color:#00D2FF; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <span style="font-size:0.75rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:var(--radius-sm); background:var(--bg-surface-subtle); color:#00D2FF;">متطلبات عامة</span>
-          </div>
-          <h3 style="font-size:1.35rem; font-weight:900; color:var(--text-main); margin-bottom:0.4rem;">متطلبات الجامعة</h3>
-          <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6;">كافة المتطلبات الإجبارية والاختيارية للجامعة الإسلامية بغزة وسلايداتها وملخصاتها.</p>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#00D2FF; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-          <span>المتطلبات الإجبارية والاختيارية</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-      </a>
-    </div>
-
-    <!-- GPA Calculator Highlight Banner -->
-    <div class="gpa-index-banner reveal-on-scroll">
-      <div>
-        <div style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.25rem 0.75rem; border-radius:var(--radius-full); background:rgba(255, 184, 0, 0.2); color:var(--accent-amber); font-size:0.8rem; font-weight:800; margin-bottom:0.85rem;">
-          <i class="fa-solid fa-calculator"></i> الخطة الرسمية 167 ساعة معتمدة
-        </div>
-        <h3 style="font-size:clamp(1.4rem, 3vw, 1.85rem); font-weight:900; margin-bottom:0.5rem;">حاسبة المعدل الجامعي التراكمي (0–100)</h3>
-        <p style="font-size:clamp(0.85rem, 2vw, 0.95rem); color:#CBD5E1; line-height:1.6; margin-bottom:1.5rem;">
-          احسب معدلك التراكمي والفصلي بدقة، وتوقع معدل الفصل القادم (What-If)، وحوّل درجات أعمال الفصل، مع إمكانية طباعة وتصدير كشف العلامات PDF.
-        </p>
-        <a href="gpa-calculator.html" class="gpa-btn-solid" style="padding:0.75rem 1.4rem; display:inline-flex; min-height:44px; align-items:center;">
-          <i class="fa-solid fa-play"></i> فتح حاسبة المعدل الآن
+        <a href="degree-tracker.html" class="px-tile px-tile--forest px-pop" style="--d:3">
+          <span class="px-tile__ic"><img class="px-fx" src="assets/img/fx/deciduous-tree.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+          <b><span class="plan-hours-val-5year" data-count="167">167</span><span class="plan-hours-val-4year">136</span></b>
+          <span>ساعة معتمدة بالخطة</span>
+        </a>
+        <a href="search.html" class="px-tile px-tile--terra px-pop" style="--d:4">
+          <span class="px-tile__ic"><img class="px-fx" src="assets/img/fx/books.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+          <b><span data-count="50">50</span>+</b>
+          <span>مساق ومختبر</span>
+        </a>
+        <a href="gpa-calculator.html" class="px-tile px-tile--mustard px-pop" style="--d:5">
+          <span class="px-tile__ic"><img class="px-fx" src="assets/img/fx/abacus.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+          <b>حاسبة المعدل</b>
+          <span>احسب وتوقّع معدلك</span>
+          <i class="px-tile__go"><svg class="ic ic-arrow-up-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7 17V7h10" /> <path pathLength="1" d="M17 17 7 7" /></svg></i>
         </a>
       </div>
-      <div style="text-align:center;">
-        <span style="font-family:var(--font-mono); font-size:clamp(2.8rem, 6vw, 3.8rem); font-weight:900; color:var(--accent-amber); line-height:1; display:block;">100%</span>
-        <span style="font-size:clamp(0.75rem, 2vw, 0.9rem); color:#94A3B8; font-weight:700;">دقة متناهية وفق لائحة الجامعة الرسمية</span>
-      </div>
+    </section>
+
+    <!-- TICKER TAPES -->
+    <div class="px-tapes" aria-hidden="true">
+      <div class="px-tape px-tape--a"><div class="sx-marquee__t" id="sxMarq"><span>ECOM 2401 Digital Design</span></div></div>
+      <div class="px-tape px-tape--b"><div class="sx-marquee__t px-rev"><span>سلايدات</span><span>محاضرات</span><span>امتحانات سابقة</span><span>مختبرات</span><span>كتب ومراجع</span><span>فيديوهات مسجلة</span><span>حاسبة المعدل</span><span>شجرة الخطة</span><span>سلايدات</span><span>محاضرات</span><span>امتحانات سابقة</span><span>مختبرات</span><span>كتب ومراجع</span><span>فيديوهات مسجلة</span><span>حاسبة المعدل</span><span>شجرة الخطة</span></div></div>
     </div>
+
+    <!-- YEARS: stacking cards -->
+    <section class="sx-sec" id="years">
+      <div class="sx-wrap">
+        <div class="sx-title rv">
+          <span class="sx-eyebrow"><svg class="ic ic-graduation-cap" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path pathLength="1" d="M22 10v6" /> <path pathLength="1" d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg> الخطة الأكاديمية</span>
+          <h2>اختر سنتك الدراسية</h2>
+          <p>كل سنة فيها موادها ومختبراتها ومراجعها وامتحاناتها السابقة، مرتبة حسب الفصل.</p>
+          <div class="sx-seg degree-plan-switcher" role="radiogroup" aria-label="اختيار نظام الخطة الدراسية">
+            <span class="sx-seg__k" aria-hidden="true"></span>
+            <button type="button" class="plan-pill-btn active" data-plan="5year" onclick="window.switchDegreePlan('5year')" aria-pressed="true">خطة 5 سنين</button>
+            <button type="button" class="plan-pill-btn" data-plan="4year" onclick="window.switchDegreePlan('4year')" aria-pressed="false">خطة 4 سنين <em>جديد</em></button>
+          </div>
+        </div>
+
+        <div class="sx-stack">
+          <a href="firstYear.html" class="sx-card" style="--n:0;--h1:222;--h2:190" data-year="firstYear">
+            <div class="sx-card__txt">
+              <span class="sx-card__k">السنة 01</span>
+              <h3>السنة الأولى</h3>
+              <p>المقررات التأسيسية للهندسة، الرياضيات، الفيزياء، ومقدمات البرمجة والرسم الهندسي.</p>
+              <ul class="sx-card__list"></ul>
+              <span class="sx-card__cta">تصفّح المواد <svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></span>
+            </div>
+            <div class="sx-card__art"><span class="sx-card__num">01</span><span class="sx-card__ic"><img class="px-fx" src="assets/img/fx/atom-symbol.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sx-card__meta"><b>13</b> مساقاً ومختبراً</span></div>
+          </a>
+          <a href="secndYear.html" class="sx-card" style="--n:1;--h1:200;--h2:170" data-year="secndYear">
+            <div class="sx-card__txt">
+              <span class="sx-card__k">السنة 02</span>
+              <h3>السنة الثانية</h3>
+              <p>أساسيات البرمجة الكائنية، الدوائر الكهربائية، التصميم المنطقي، والإلكترونيات.</p>
+              <ul class="sx-card__list"></ul>
+              <span class="sx-card__cta">تصفّح المواد <svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></span>
+            </div>
+            <div class="sx-card__art"><span class="sx-card__num">02</span><span class="sx-card__ic"><img class="px-fx" src="assets/img/fx/high-voltage.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sx-card__meta"><b>14</b> مساقاً ومختبراً</span></div>
+          </a>
+          <a href="thirdYear.html" class="sx-card" style="--n:2;--h1:175;--h2:150" data-year="thirdYear">
+            <div class="sx-card__txt">
+              <span class="sx-card__k">السنة 03</span>
+              <h3>السنة الثالثة</h3>
+              <p>معمارية الحاسوب، هياكل البيانات، قواعد البيانات، الإشارات والأنظمة، والتحكم الخطي.</p>
+              <ul class="sx-card__list"></ul>
+              <span class="sx-card__cta">تصفّح المواد <svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></span>
+            </div>
+            <div class="sx-card__art"><span class="sx-card__num">03</span><span class="sx-card__ic"><img class="px-fx" src="assets/img/fx/desktop-computer.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sx-card__meta"><b>15</b> مساقاً ومختبراً</span></div>
+          </a>
+          <a href="fourthYear.html" class="sx-card" style="--n:3;--h1:240;--h2:205" data-year="fourthYear">
+            <div class="sx-card__txt">
+              <span class="sx-card__k">السنة 04</span>
+              <h3>السنة الرابعة</h3>
+              <p>نظم التشغيل، شبكات الحاسوب، الأنظمة المدمجة، لغة التجميع، ولغات توصيف العتاد VHDL.</p>
+              <ul class="sx-card__list"></ul>
+              <span class="sx-card__cta">تصفّح المواد <svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></span>
+            </div>
+            <div class="sx-card__art"><span class="sx-card__num">04</span><span class="sx-card__ic"><img class="px-fx" src="assets/img/fx/globe-with-meridians.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sx-card__meta"><b>13</b> مساقاً ومختبراً</span></div>
+          </a>
+          <a href="fifthYear.html" class="sx-card year-card-fifth-year" style="--n:4;--h1:262;--h2:228" data-year="fifthYear">
+            <div class="sx-card__txt">
+              <span class="sx-card__k">السنة 05</span>
+              <h3>السنة الخامسة</h3>
+              <p>الذكاء الاصطناعي، أمن المعلومات والشبكات، معالجة الصور الرقمية، ومشاريع التخرج.</p>
+              <ul class="sx-card__list"></ul>
+              <span class="sx-card__cta">تصفّح المواد <svg class="ic ic-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12 19-7-7 7-7" /> <path pathLength="1" d="M19 12H5" /></svg></span>
+            </div>
+            <div class="sx-card__art"><span class="sx-card__num">05</span><span class="sx-card__ic"><img class="px-fx" src="assets/img/fx/graduation-cap.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="sx-card__meta"><b>10</b> مساقات تخصصية</span></div>
+          </a>
+        </div>
+
+        <a href="university-requirements.html" class="sx-req rv has-ic">
+          <span class="sx-req__ic"><img class="px-fx" src="assets/img/fx/classical-building.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+          <span><b>متطلبات الجامعة</b><small>كل المتطلبات الإجبارية والاختيارية مع سلايداتها وملخصاتها</small></span>
+          <span class="sx-req__go"><svg class="ic ic-arrow-up-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7 17V7h10" /> <path pathLength="1" d="M17 17 7 7" /></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TOOLS: bento with live mini UIs -->
+    <section class="sx-sec" id="tools">
+      <div class="sx-wrap">
+        <div class="sx-title rv">
+          <span class="sx-eyebrow"><svg class="ic ic-sliders-horizontal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line pathLength="1" x1="21" x2="14" y1="4" y2="4" /> <line pathLength="1" x1="10" x2="3" y1="4" y2="4" /> <line pathLength="1" x1="21" x2="12" y1="12" y2="12" /> <line pathLength="1" x1="8" x2="3" y1="12" y2="12" /> <line pathLength="1" x1="21" x2="16" y1="20" y2="20" /> <line pathLength="1" x1="12" x2="3" y1="20" y2="20" /> <line pathLength="1" x1="14" x2="14" y1="2" y2="6" /> <line pathLength="1" x1="8" x2="8" y1="10" y2="14" /> <line pathLength="1" x1="16" x2="16" y1="18" y2="22" /></svg> الأدوات الأكاديمية</span>
+          <h2>أدوات بتوفّر عليك وقتك</h2>
+          <p>حسابات المعدل والفاينل، الجدول الأسبوعي، والخطة الدراسية. كلها شغالة على جهازك مباشرة.</p>
+        </div>
+        <div class="sx-bento">
+          <a href="gpa-calculator.html" class="sx-tool sx-tool--gpa rv">
+            <div class="sx-tool__ui">
+              <div class="sx-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="v" pathLength="100"/></svg><b data-count="87.4" data-dec="1">87.4</b><small>تراكمي</small></div>
+              <div class="sx-bars"><i style="--h:62%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:81%"></i><i style="--h:86%"></i><i style="--h:91%"></i></div>
+            </div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/abacus.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>حاسبة المعدل التراكمي</h3><p>المعدل الفصلي والتراكمي، سيناريوهات What‑If، وتصدير كشف العلامات PDF.</p></div>
+          </a>
+          <a href="schedule-builder.html" class="sx-tool sx-tool--sch rv">
+            <div class="sx-tool__ui">
+              <div class="sx-week">
+                <span>سبت</span><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span>
+                <i style="--c:1;--r:2/4;--hue:225">DS</i><i style="--c:2;--r:3/5;--hue:175">OS</i><i style="--c:3;--r:2/3;--hue:260">AI</i><i style="--c:4;--r:4/6;--hue:200">NET</i><i style="--c:5;--r:2/4;--hue:150">LAB</i><i style="--c:3;--r:4/6;--hue:225">DB</i>
+              </div>
+            </div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/spiral-calendar.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>صانع الجدول الأسبوعي</h3><p>رتّب محاضراتك واكشف التعارضات وصدّر جدولك كصورة.</p></div>
+          </a>
+          <a href="degree-tracker.html" class="sx-tool sx-tool--tree rv">
+            <div class="sx-tool__ui">
+              <svg class="sx-tree" viewBox="0 0 260 120"><path pathLength="1" d="M20 60h40l20-34h50M60 60l20 34h50M130 26h40l20-14h50M130 26h40l20 14h50M130 94h110"/><circle cx="20" cy="60" r="6"/><circle cx="60" cy="60" r="6"/><circle cx="130" cy="26" r="6"/><circle cx="130" cy="94" r="6"/><circle cx="240" cy="12" r="6"/><circle cx="240" cy="40" r="6"/><circle cx="240" cy="94" r="6"/></svg>
+            </div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/deciduous-tree.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>شجرة الخطة</h3><p>المتطلبات السابقة ونسبة إنجاز ساعاتك.</p></div>
+          </a>
+          <a href="final-calculator.html" class="sx-tool sx-tool--fin rv">
+            <div class="sx-tool__ui">
+              <div class="sx-gauge2"><span>تحتاج في الفاينل</span><b><span data-count="34">34</span><small>/50</small></b><div class="sx-bar sx-bar--lg"><span style="--w:68%"></span></div><em>للوصول لتقدير جيد جداً</em></div>
+            </div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/bullseye.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>حاسبة الفاينل</h3><p>أقل علامة بتحتاجها للتقدير اللي بدك إياه.</p></div>
+          </a>
+          <a href="study-tools.html" class="sx-tool sx-tool--study rv">
+            <div class="sx-tool__ui">
+              <svg class="sx-board" viewBox="0 0 260 110"><path pathLength="1" d="M18 70c20-40 40-40 56 0s36 40 56 0 36-40 56 0 30 30 56 0"/><path pathLength="1" class="b" d="M20 96h220M20 14v82"/><text x="200" y="36">f(x)</text></svg>
+            </div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/brain.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>أدوات الدراسة والوايت بورد</h3><p>لوح رسم لحل المسائل، مؤقتات تركيز، وقوائم مهام.</p></div>
+          </a>
+          <a href="quran-wird.html" class="sx-tool sx-tool--quran rv">
+            <div class="sx-tool__ui"><p class="sx-ayah" id="sxAyah" data-language-ignore>وَقُل رَّبِّ زِدْنِي عِلْمًا</p><small class="sx-ayah-ref" id="sxAyahRef" data-language-ignore>طه · ١١٤</small></div>
+            <div class="sx-tool__txt"><span class="sx-tool__ic"><img class="px-fx" src="assets/img/fx/open-book.svg" alt="" width="64" height="64" loading="lazy" decoding="async"></span><h3>الورد القرآني والتفسير</h3><p>ورد يومي مع التفسير الميسر وتلاوات صوتية.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAINS: auto-advancing tabs -->
+    <section class="sx-sec" id="domains">
+      <div class="sx-wrap">
+        <div class="sx-title rv">
+          <span class="sx-eyebrow"><svg class="ic ic-waypoints" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="12" cy="4.5" r="2.5" /> <path pathLength="1" d="m10.2 6.3-3.9 3.9" /> <circle pathLength="1" cx="4.5" cy="12" r="2.5" /> <path pathLength="1" d="M7 12h10" /> <circle pathLength="1" cx="19.5" cy="12" r="2.5" /> <path pathLength="1" d="m13.8 17.7 3.9-3.9" /> <circle pathLength="1" cx="12" cy="19.5" r="2.5" /></svg> مسارات التخصص</span>
+          <h2>ستة مسارات تبني مستقبلك</h2>
+          <p>من تصميم المعالجات للذكاء الاصطناعي، المنصة بتغطي كل مسار بمواده ومراجعه.</p>
+        </div>
+        <div class="sx-dom rv" id="sxDom">
+          <div class="sx-dom__tabs" role="tablist">
+            <button type="button" role="tab" class="is-on" data-i="0"><span class="sx-dom__n">01</span><span><b>معمارية الحاسوب والأنظمة المدمجة</b><small>RISC‑V · ARM · VHDL / FPGA · MCU</small></span><i class="sx-dom__p"></i></button>
+            <button type="button" role="tab" data-i="1"><span class="sx-dom__n">02</span><span><b>البرمجة وهندسة البرمجيات</b><small>C++ / Java · Data Structures · SQL</small></span><i class="sx-dom__p"></i></button>
+            <button type="button" role="tab" data-i="2"><span class="sx-dom__n">03</span><span><b>شبكات الحاسوب وإنترنت الأشياء</b><small>TCP/IP · Routing · IoT · Wireless</small></span><i class="sx-dom__p"></i></button>
+            <button type="button" role="tab" data-i="3"><span class="sx-dom__n">04</span><span><b>الذكاء الاصطناعي وتعلّم الآلة</b><small>Neural Nets · Deep Learning · Vision</small></span><i class="sx-dom__p"></i></button>
+            <button type="button" role="tab" data-i="4"><span class="sx-dom__n">05</span><span><b>أمن المعلومات والسيبرانية</b><small>Cryptography · Defense · Auth</small></span><i class="sx-dom__p"></i></button>
+            <button type="button" role="tab" data-i="5"><span class="sx-dom__n">06</span><span><b>نظم التشغيل والتحكم الرقمي</b><small>Linux · RTOS · Control · Signals</small></span><i class="sx-dom__p"></i></button>
+          </div>
+          <div class="sx-dom__stage">
+            <figure class="is-on"><img src="assets/img/art/domain-architecture.svg" alt="رسم توضيحي لمسار معمارية الحاسوب والأنظمة المدمجة" loading="lazy"><figcaption>تصميم المعالجات، المتحكمات الدقيقة، لغات توصيف العتاد VHDL، رقاقات FPGA، ولغة التجميع.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-software.svg" alt="رسم توضيحي لمسار البرمجة وهندسة البرمجيات" loading="lazy"><figcaption>البرمجة الكائنية OOP، هياكل البيانات، تحليل وتصميم الخوارزميات، وقواعد البيانات العلائقية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-networking.svg" alt="رسم توضيحي لمسار شبكات الحاسوب وإنترنت الأشياء" loading="lazy"><figcaption>بروتوكولات TCP/IP، التوجيه والتبديل، شبكات الحساسات اللاسلكية، وتطبيقات إنترنت الأشياء.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-ai.svg" alt="رسم توضيحي لمسار الذكاء الاصطناعي وتعلم الآلة" loading="lazy"><figcaption>الشبكات العصبية، التعلم العميق، معالجة الصور الرقمية، والرؤية الحاسوبية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-cybersecurity.svg" alt="رسم توضيحي لمسار أمن المعلومات والسيبرانية" loading="lazy"><figcaption>علم التشفير، حماية الشبكات والخوادم، تحليل الثغرات، والمصادقة الرقمية.</figcaption></figure>
+            <figure><img src="assets/img/art/domain-os.svg" alt="رسم توضيحي لمسار نظم التشغيل والتحكم الرقمي" loading="lazy"><figcaption>بنية أنظمة التشغيل وإدارة العمليات والذاكرة، أنظمة الزمن الحقيقي، والتحكم والإشارات.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY CTA -->
+    <section class="sx-sec sx-sec--cta" id="community">
+      <div class="sx-wrap">
+        <div class="sx-cta rv">
+          <div class="sx-cta__glow" aria-hidden="true"></div>
+          <span class="sx-eyebrow"><svg class="ic ic-send" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path pathLength="1" d="m21.854 2.147-10.94 10.939" /></svg> مجتمع القسم</span>
+          <h2>خليك قريب من زملائك<br>وأول من يعرف بالتحديثات</h2>
+          <p>إعلانات القسم والملفات الجديدة على التليجرام، وبوت بيوصلك أي ملف بثواني.</p>
+          <div class="sx-cta__btns">
+            <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="sx-btn sx-btn--light"><svg class="ic ic-send" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path pathLength="1" d="m21.854 2.147-10.94 10.939" /></svg><span>قناة التليجرام</span></a>
+            <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="sx-btn sx-btn--glass"><svg class="ic ic-bot" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 8V4H8" /> <rect pathLength="1" width="16" height="12" x="4" y="8" rx="2" /> <path pathLength="1" d="M2 14h2" /> <path pathLength="1" d="M20 14h2" /> <path pathLength="1" d="M15 13v2" /> <path pathLength="1" d="M9 13v2" /></svg><span>بوت الملفات</span></a>
+            <a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer" class="sx-btn sx-btn--glass"><svg class="ic ic-headset" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path pathLength="1" d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg><span>واتساب</span></a>
+            <button type="button" onclick="window.triggerPwaInstall()" class="sx-btn sx-btn--glass"><svg class="ic ic-smartphone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect pathLength="1" width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path pathLength="1" d="M12 18h.01" /></svg><span>ثبّت التطبيق</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Core Computer Engineering Fields & Domains Showcase -->
-  <section class="engineering-domains-section">
-    <div class="container">
-      <div class="section-title-wrap reveal-on-scroll">
-        <div class="section-eyebrow-badge">
-          <i class="fa-solid fa-microchip"></i>
-          <span>مسارات وهندسة المستقبل</span>
+  <footer class="sx-foot" id="contact">
+    <div class="sx-wrap">
+      <div class="sx-foot__grid">
+        <div class="sx-foot__brand">
+          <a href="index.html" class="sx-brand"><img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async"><span class="sx-brand__t"><b>هندسة الحاسوب</b><small>الجامعة الإسلامية بغزة</small></span></a>
+          <p>المنصة الأكاديمية لطلبة هندسة الحاسوب بالجامعة الإسلامية بغزة. بيئة دراسية متكاملة تدعم التميّز والابتكار لمهندسي المستقبل.</p>
         </div>
-        <h2 class="section-main-heading">مجالات وهندسة الحاسوب بالجامعة الإسلامية</h2>
-        <p class="section-lead-p">نغطي في المنصة كافة المعارف العلمية والعملية عبر 6 مسارات تقنية متقدمة تدمج العتاد بالبرمجيات الحديثة:</p>
+        <nav aria-label="السنوات"><h4>السنوات</h4><a href="firstYear.html">السنة الأولى</a><a href="secndYear.html">السنة الثانية</a><a href="thirdYear.html">السنة الثالثة</a><a href="fourthYear.html">السنة الرابعة</a><a href="fifthYear.html" class="year-card-fifth-year">السنة الخامسة</a></nav>
+        <nav aria-label="الأدوات"><h4>الأدوات</h4><a href="gpa-calculator.html">حاسبة المعدل</a><a href="final-calculator.html">حاسبة الفاينل</a><a href="schedule-builder.html">صانع الجدول</a><a href="degree-tracker.html">شجرة الخطة</a><a href="search.html">البحث الشامل</a></nav>
+        <div><h4>التواصل</h4><a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer">قناة التليجرام</a><a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer">بوت الملفات</a><a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer"><span dir="ltr">+972 59-534-6617</span></a><a href="mailto:mnmaassddll@gmail.com">راسلني عبر الإيميل</a></div>
       </div>
-
-      <div class="engineering-domains-grid">
-        
-        <!-- Domain 1: Embedded Systems & Architecture -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#00D2FF; --icon-bg:rgba(0, 210, 255, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_architecture.jpg" alt="مهندس حاسوب يعمل على دوائر إلكترونية ومعالجات" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-microchip"></i>
-            </div>
-            <h3 class="domain-card-title">معمارية الحاسوب والأنظمة المدمجة</h3>
-            <p class="domain-card-desc">دراسة تصميم المعالجات، المتحكمات الدقيقة (Microcontrollers)، لغات توصيف العتاد VHDL، ورقاقات FPGA، ولغة التجميع Assembly.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">RISC-V</span>
-            <span class="domain-chip-tag">ARM</span>
-            <span class="domain-chip-tag">VHDL / FPGA</span>
-            <span class="domain-chip-tag">Microcontrollers</span>
-          </div>
-        </div>
-
-        <!-- Domain 2: Software Engineering & Algorithms -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#00FF9D; --icon-bg:rgba(0, 255, 157, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_software.jpg" alt="مبرمج يكتب كود على شاشات متعددة" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-code"></i>
-            </div>
-            <h3 class="domain-card-title">البرمجة وهندسة البرمجيات</h3>
-            <p class="domain-card-desc">البرمجة الكائنية المتقدمة OOP، هياكل البيانات المعقدة، تحليل وتصميم الخوارزميات، وهندسة النظم وقواعد البيانات العلائقية.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">C++ / Java</span>
-            <span class="domain-chip-tag">Data Structures</span>
-            <span class="domain-chip-tag">Algorithms</span>
-            <span class="domain-chip-tag">SQL & DB</span>
-          </div>
-        </div>
-
-        <!-- Domain 3: Computer Networks & IoT -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#9D4EDD; --icon-bg:rgba(157, 78, 221, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_networking.jpg" alt="مهندس شبكات في غرفة سيرفرات مع كابلات ألياف ضوئية" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-network-wired"></i>
-            </div>
-            <h3 class="domain-card-title">شبكات الحاسوب وإنترنت الأشياء</h3>
-            <p class="domain-card-desc">بروتوكولات الإنترنت TCP/IP، توجيه البيانات Routing & Switching، شبكات الحساسات اللاسلكية، وتطبيقات إنترنت الأشياء الذكية IoT.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">TCP/IP</span>
-            <span class="domain-chip-tag">Cisco Routing</span>
-            <span class="domain-chip-tag">IoT Protocols</span>
-            <span class="domain-chip-tag">Wireless Sensors</span>
-          </div>
-        </div>
-
-        <!-- Domain 4: AI & Deep Learning -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#FFB800; --icon-bg:rgba(255, 184, 0, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_ai.jpg" alt="مهندس ذكاء اصطناعي يتفاعل مع شبكات عصبية هولوغرامية" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <h3 class="domain-card-title">الذكاء الاصطناعي وتعلم الآلة</h3>
-            <p class="domain-card-desc">الشبكات العصبية الاصطناعية، التعلم العميق Deep Learning، معالجة الصور الرقمية، وخوارزميات الرؤية الحاسوبية ومعالجة اللغات الطبيعية.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">Neural Networks</span>
-            <span class="domain-chip-tag">Deep Learning</span>
-            <span class="domain-chip-tag">Computer Vision</span>
-            <span class="domain-chip-tag">Image Processing</span>
-          </div>
-        </div>
-
-        <!-- Domain 5: Cybersecurity & Cryptography -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#FF1E56; --icon-bg:rgba(255, 30, 86, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_cybersecurity.jpg" alt="خبير أمن سيبراني في مركز عمليات أمنية مع شاشات حماية" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <h3 class="domain-card-title">أمن المعلومات والسيبرانية</h3>
-            <p class="domain-card-desc">علم التشفير Cryptography، حماية الشبكات والخوادم، تحليل الثغرات الأمنية، والمصادقة الرقمية وحماية البيانات من الهجمات السيبرانية.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">Cryptography</span>
-            <span class="domain-chip-tag">Network Defense</span>
-            <span class="domain-chip-tag">Authentication</span>
-            <span class="domain-chip-tag">Ethical Hacking</span>
-          </div>
-        </div>
-
-        <!-- Domain 6: Operating Systems & Digital Control -->
-        <div class="domain-interactive-card reveal-on-scroll" style="--card-accent:#00D2FF; --icon-bg:rgba(0, 210, 255, 0.12);">
-          <figure class="domain-card-visual">
-            <img src="domain_os.jpg" alt="مهندس نظم يعمل على Linux وأجهزة تحكم ومتحكمات دقيقة" loading="lazy" decoding="async" />
-          </figure>
-          <div class="domain-card-content">
-            <div class="domain-icon-box">
-              <i class="fa-solid fa-sliders"></i>
-            </div>
-            <h3 class="domain-card-title">نظم التشغيل والتحكم الرقمي</h3>
-            <p class="domain-card-desc">بنية أنظمة التشغيل وإدارة العمليات والذاكرة (Linux/Unix)، أنظمة الزمن الحقيقي RTOS، ونظم التحكم الآلي والإشارات الرقمية DSP.</p>
-          </div>
-          <div class="domain-tags-row">
-            <span class="domain-chip-tag">Linux / Unix Kernel</span>
-            <span class="domain-chip-tag">RTOS</span>
-            <span class="domain-chip-tag">Linear Control</span>
-            <span class="domain-chip-tag">Signals & Systems</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Academic Tools Suite -->
-  <section class="academic-tools-section">
-    <div class="container">
-      <div class="section-title-wrap reveal-on-scroll">
-        <div class="section-eyebrow-badge">
-          <i class="fa-solid fa-toolbox"></i>
-          <span>حزمة الأدوات الذكية</span>
-        </div>
-        <h2 class="section-main-heading">أدوات هندسية صُممت لتسهيل مسيرتك الجامعية</h2>
-        <p class="section-lead-p">مجموعة متكاملة من الآلات الحاسبة التفاعلية وأدوات تنظيم الوقت المخصصة لطلبة كلية الهندسة:</p>
-      </div>
-
-      <div class="tools-suite-grid">
-        
-        <!-- Tool 1: GPA Calculator -->
-        <a href="gpa-calculator.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(255, 184, 0, 0.15); color:var(--accent-amber); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-calculator"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">حاسبة المعدل التراكمي</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">حساب المعدل التراكمي والفصلي وفق لائحة 167 ساعة، سيناريوهات التوقع (What-If)، وتصدير النتائج.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">افتح الحاسبة</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-        <!-- Tool 2: Final Calculator -->
-        <a href="final-calculator.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(255, 30, 86, 0.15); color:var(--accent-ruby); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-bullseye"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">حاسبة علامة الفاينل 🎯</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">احسب العلامة الأدنى المطلوبة في الاختبار النهائي لتحقيق الدرجة أو التقدير المستهدف في أي مساق.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-ruby);">احسب علامتك</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-        <!-- Tool 3: Schedule Builder -->
-        <a href="schedule-builder.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(0, 210, 255, 0.15); color:var(--accent-teal); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-calendar-days"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">صانع الجدول الأسبوعي 📅</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">نظّم جدول محاضراتك الأسبوعي والمختبرات بتصميم تفاعلي جذاب وكاشف للتعارضات وتصدير صورة.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-teal);">ابنِ جدولك</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-        <!-- Tool 4: Degree Tracker -->
-        <a href="degree-tracker.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(0, 255, 157, 0.15); color:var(--accent-emerald); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-network-wired"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">شجرة الخطة والتخصص 🌳</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">خريطة شجرية بصرية لكافة المساقات والمتطلبات السابقة وتتبع نسبة إنجاز ساعات الخطة الـ 167.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-emerald);">استعرض الشجرة</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-        <!-- Tool 5: Quran Wird Reader -->
-        <a href="quran-wird.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(255, 184, 0, 0.15); color:var(--accent-amber); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-book-quran"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">الورد القرآني والتفسير 📖</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">مصحف رقمي تفاعلي، قراءة الورد اليومي مع التفسير الميسر لكل آية، تلاوات صوتية، وحفظ موضع القراءة.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">اقرأ الورد</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-        <!-- Tool 6: Study Hub & Whiteboard -->
-        <a href="study-tools.html" class="tool-suite-card reveal-on-scroll">
-          <div>
-            <div style="width:44px; height:44px; border-radius:var(--radius-md); background:rgba(157, 78, 221, 0.15); color:var(--accent-purple); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:1rem;">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">أدوات الدراسة والوايت بورد 🎓</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">لوح رسم تفاعلي لحل المسائل الهندسية، مؤقتات جلسات التركيز المتقدمة، وقوائم مهام المذاكرة.</p>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-purple);">ابدأ المذاكرة</span>
-            <i class="fa-solid fa-arrow-left tool-card-arrow"></i>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Community & Student Hub -->
-  <section class="community-hub-section">
-    <div class="container">
-      <div class="section-title-wrap reveal-on-scroll">
-        <div class="section-eyebrow-badge">
-          <i class="fa-solid fa-users"></i>
-          <span>مجتمع مهندسي الحاسوب</span>
-        </div>
-        <h2 class="section-main-heading">انضم إلى قنواتنا وتواصل مع زملائك</h2>
-        <p class="section-lead-p">قنوات التليجرام الرسمية، بوت الملفات الأكاديمي، وروابط الدعم المباشر لخدمة طلبة القسم:</p>
-      </div>
-
-      <div class="community-grid-container">
-        
-        <!-- Community 1: Telegram Channel -->
-        <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="community-card-item reveal-on-scroll" style="--card-hover-border:#00D2FF;">
-          <div class="comm-icon-box comm-tg-icon">
-            <i class="fa-brands fa-telegram"></i>
-          </div>
-          <div>
-            <strong style="font-size:1.05rem; color:var(--text-main); display:block; margin-bottom:0.25rem;">قناة التليجرام الرسمية</strong>
-            <span style="font-size:0.825rem; color:var(--text-muted); line-height:1.5; display:block;">إعلانات القسم، التحديثات الأكاديمية، والملفات المحدثة أولاً بأول.</span>
-          </div>
-        </a>
-
-        <!-- Community 2: Telegram Bot -->
-        <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="community-card-item reveal-on-scroll" style="--card-hover-border:#FFB800;">
-          <div class="comm-icon-box comm-bot-icon">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <div>
-            <strong style="font-size:1.05rem; color:var(--text-main); display:block; margin-bottom:0.25rem;">بوت الملفات والبرامج</strong>
-            <span style="font-size:0.825rem; color:var(--text-muted); line-height:1.5; display:block;">تحميل فوري للسلايدات، بيئات التطوير، الامتحانات، والتلاخيص.</span>
-          </div>
-        </a>
-
-        <!-- Community 3: WhatsApp Direct -->
-        <a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer" class="community-card-item reveal-on-scroll" style="--card-hover-border:#00FF9D;">
-          <div class="comm-icon-box comm-wa-icon">
-            <i class="fa-brands fa-whatsapp"></i>
-          </div>
-          <div>
-            <strong style="font-size:1.05rem; color:var(--text-main); display:block; margin-bottom:0.25rem;">التواصل المباشر عبر واتساب</strong>
-            <span style="font-size:0.825rem; color:var(--text-muted); line-height:1.5; display:block;">للاستفسارات الهندسية، الدعم الفني، والملاحظات الأكاديمية.</span>
-          </div>
-        </a>
-
-        <!-- Community 4: PWA Install -->
-        <div onclick="window.triggerPwaInstall()" class="community-card-item reveal-on-scroll" style="--card-hover-border:#FF1E56; cursor:pointer;">
-          <div class="comm-icon-box comm-pwa-icon" style="background:rgba(255, 30, 86, 0.15); color:#FF1E56;">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-          </div>
-          <div>
-            <strong style="font-size:1.05rem; color:var(--text-main); display:block; margin-bottom:0.25rem;">تثبيت التطبيق على جهازك 📲</strong>
-            <span style="font-size:0.825rem; color:var(--text-muted); line-height:1.5; display:block;">تطبيق PWA سريع وخفيف يعمل على الجوال والحاسوب بدون استهلاك بيانات.</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- Universal High-Tech Footer -->
-  <footer class="engineering-footer" id="contact">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 class="footer-brand-title">COMPUTER ENGINEERING — IUG</h4>
-          <p class="footer-brand-desc">
-            المنصة الأكاديمية الأولى لطلبة هندسة الحاسوب بالجامعة الإسلامية بغزة. نسعى لتوفير بيئة دراسية متكاملة تدعم التميز والابتكار لمهندسي المستقبل.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-col-heading"><i class="fa-solid fa-compass"></i> روابط سريعة</h4>
-          <ul class="footer-links-list">
-            <li><a href="firstYear.html"><i class="fa-solid fa-cubes"></i> السنة الأولى</a></li>
-            <li><a href="secndYear.html"><i class="fa-solid fa-microchip"></i> السنة الثانية</a></li>
-            <li><a href="thirdYear.html"><i class="fa-solid fa-network-wired"></i> السنة الثالثة</a></li>
-            <li><a href="fourthYear.html"><i class="fa-solid fa-laptop-code"></i> السنة الرابعة</a></li>
-            <li><a href="fifthYear.html"><i class="fa-solid fa-award"></i> السنة الخامسة</a></li>
-            <li><a href="gpa-calculator.html"><i class="fa-solid fa-calculator"></i> حاسبة المعدل</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-heading"><i class="fa-solid fa-headset"></i> التواصل والدعم الفني</h4>
-          <div class="contact-items-list">
-            <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="contact-link-item" title="قناة التليجرام الرسمية">
-              <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(0, 210, 255, 0.15); color:var(--accent-teal); display:flex; align-items:center; justify-content:center;">
-                <i class="fa-brands fa-telegram"></i>
-              </div>
-              <div>
-                <span style="font-size:0.725rem; color:var(--text-subtle); display:block;">قناة التليجرام الرسمية:</span>
-                <strong style="font-size:0.875rem; color:var(--accent-teal);">قناة هندسة الحاسوب</strong>
-              </div>
-            </a>
-
-            <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="contact-link-item" title="بوت الملفات والبرامج">
-              <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(255, 184, 0, 0.15); color:var(--accent-amber); display:flex; align-items:center; justify-content:center;">
-                <i class="fa-solid fa-robot"></i>
-              </div>
-              <div>
-                <span style="font-size:0.725rem; color:var(--text-subtle); display:block;">بوت الملفات التفاعلي:</span>
-                <strong style="font-size:0.875rem; color:var(--accent-amber);">بوت الملفات والبرامج</strong>
-              </div>
-            </a>
-
-            <a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer" class="contact-link-item contact-link-item--whatsapp" title="تواصل عبر واتساب">
-              <div class="contact-link-icon contact-link-icon--whatsapp">
-                <i class="fa-brands fa-whatsapp"></i>
-              </div>
-              <div>
-                <span style="font-size:0.725rem; color:var(--text-subtle); display:block;">واتساب / اتصال:</span>
-                <strong style="font-size:0.9rem; font-family:var(--font-mono);" dir="ltr">+972 59-534-6617</strong>
-              </div>
-            </a>
-
-            <a href="mailto:mnmaassddll@gmail.com" class="contact-link-item email-action-item" title="راسلني عبر الإيميل">
-              <div style="width:36px; height:36px; border-radius:var(--radius-sm); background:rgba(0, 210, 255, 0.15); color:var(--accent-teal); display:flex; align-items:center; justify-content:center;">
-                <i class="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <span style="font-size:0.725rem; color:var(--text-subtle); display:block;">البريد الإلكتروني:</span>
-                <span class="contact-action-badge"><span>راسلني عبر الإيميل</span> <i class="fa-solid fa-paper-plane"></i></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>جميع الحقوق محفوظة © <span id="currentYear">2026</span> • كلية الهندسة — الجامعة الإسلامية بغزة</div>
-        <div>تطوير وبرمجة: <strong>م. مصعب موسى الأسود</strong> & <strong>م. عز الدين بسام المجدلاوي</strong></div>
+      <div class="sx-foot__bottom">
+        <span>جميع الحقوق محفوظة © <span id="currentYear">2026</span> · كلية الهندسة — الجامعة الإسلامية بغزة</span>
+        <span>تطوير وبرمجة: <b>م. مصعب موسى الأسود</b> و<b>م. عز الدين بسام المجدلاوي</b></span>
+        <a class="px-sig" href="https://musabest.github.io/portofilo/" target="_blank" rel="noopener noreferrer" aria-label="كلية الهندسة — هندسة الحاسوب IUG"><img src="engineering-logo.png" alt="شعار كلية الهندسة" width="24" height="24"><span>كلية الهندسة ·</span><b>IUG CE</b></a>
       </div>
     </div>
   </footer>
 
-  <!-- Global Collapsible Sidebar -->
-  <div id="sidebarBackdrop" class="sidebar-backdrop" style="display:none;" onclick="window.closeSidebar()"></div>
+  <nav class="sx-tabbar" aria-label="تنقل الجوال">
+    <a href="index.html" class="is-active"><svg class="ic ic-house" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path pathLength="1" d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>الرئيسية</span></a>
+    <a href="#years"><svg class="ic ic-layers" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path pathLength="1" d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path pathLength="1" d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg><span>السنوات</span></a>
+    <a href="search.html" class="sx-tabbar__fab"><svg class="ic ic-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle pathLength="1" cx="11" cy="11" r="8" /> <path pathLength="1" d="m21 21-4.3-4.3" /></svg><span>بحث</span></a>
+    <a href="#tools"><svg class="ic ic-sliders-horizontal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line pathLength="1" x1="21" x2="14" y1="4" y2="4" /> <line pathLength="1" x1="10" x2="3" y1="4" y2="4" /> <line pathLength="1" x1="21" x2="12" y1="12" y2="12" /> <line pathLength="1" x1="8" x2="3" y1="12" y2="12" /> <line pathLength="1" x1="21" x2="16" y1="20" y2="20" /> <line pathLength="1" x1="12" x2="3" y1="20" y2="20" /> <line pathLength="1" x1="14" x2="14" y1="2" y2="6" /> <line pathLength="1" x1="8" x2="8" y1="10" y2="14" /> <line pathLength="1" x1="16" x2="16" y1="18" y2="22" /></svg><span>الأدوات</span></a>
+    <button type="button" onclick="window.openSidebar()"><svg class="ic ic-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line pathLength="1" x1="4" x2="20" y1="12" y2="12" /> <line pathLength="1" x1="4" x2="20" y1="6" y2="6" /> <line pathLength="1" x1="4" x2="20" y1="18" y2="18" /></svg><span>القائمة</span></button>
+  </nav>
+
+  <!-- ============ SIDEBAR (functional, from original) ============ -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="window.closeSidebar()"></div>
   <aside id="globalSidebar" class="collapsible-sidebar" dir="rtl">
     <div class="sidebar-inner">
       <div class="sidebar-header">
-        <div style="display:flex; align-items:center; gap:0.65rem;">
-          <img src="engineering-logo.png" alt="شعار كلية الهندسة" class="brand-emblem-img brand-emblem-sm" width="32" height="32" />
-          <div>
-            <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:-.035em; font-weight:900; color:var(--text-main); display:block;">COMPUTER ENGINEERING</span>
-            <span style="font-size:0.7rem; color:var(--text-subtle);">IUG القائمة الأكاديمية الشاملة</span>
-          </div>
+        <div class="sx-brand">
+          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="px-brand-img" width="40" height="40" decoding="async">
+          <span class="sx-brand__t"><b>هندسة الحاسوب</b><small>القائمة الأكاديمية الشاملة</small></span>
         </div>
-        <button type="button" class="sidebar-close-btn" onclick="window.closeSidebar()" aria-label="إغلاق">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" class="sidebar-close-btn" onclick="window.closeSidebar()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
-      
-            <!-- Degree Plan Selector in Sidebar -->
       <div class="sidebar-plan-section">
         <span class="sidebar-section-label">نظام الخطة الدراسية</span>
         <div class="sb-plan-options" role="radiogroup" aria-label="اختيار نظام الخطة الدراسية">
           <button type="button" class="sb-plan-btn active" data-plan="5year" onclick="window.switchDegreePlan('5year')" aria-pressed="true">
-            <div class="sb-plan-btn-start">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <div class="sb-plan-btn-text">
-                <strong>خطة هندسة الحاسوب (5 سنين)</strong>
-                <small>167 ساعة معتمدة • الافتراضية</small>
-              </div>
-            </div>
+            <div class="sb-plan-btn-start"><i class="fa-solid fa-graduation-cap"></i><div class="sb-plan-btn-text"><strong>خطة هندسة الحاسوب (5 سنين)</strong><small>167 ساعة معتمدة • الافتراضية</small></div></div>
             <i class="fa-solid fa-circle-check sb-plan-check"></i>
           </button>
-
           <button type="button" class="sb-plan-btn" data-plan="4year" onclick="window.switchDegreePlan('4year')" aria-pressed="false">
-            <div class="sb-plan-btn-start">
-              <i class="fa-solid fa-bolt"></i>
-              <div class="sb-plan-btn-text">
-                <strong>خطة هندسة الحاسوب (4 سنين)</strong>
-                <small>136 ساعة معتمدة • الخطة الحديثة</small>
-              </div>
-            </div>
+            <div class="sb-plan-btn-start"><i class="fa-solid fa-bolt"></i><div class="sb-plan-btn-text"><strong>خطة هندسة الحاسوب (4 سنين)</strong><small>136 ساعة معتمدة • الخطة الحديثة</small></div></div>
             <i class="fa-solid fa-circle-check sb-plan-check"></i>
           </button>
         </div>
       </div>
-
       <div class="sb-pwa-card" onclick="window.triggerPwaInstall()">
-        <div class="sb-pwa-icon">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-        </div>
-        <div class="sb-pwa-text">
-          <strong>تثبيت التطبيق على هاتفك 📲</strong>
-          <span>وصول فوري للمساقات بدون إنترنت</span>
-        </div>
+        <div class="sb-pwa-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <div class="sb-pwa-text"><strong>تثبيت التطبيق على هاتفك</strong><span>وصول فوري للمساقات بدون إنترنت</span></div>
       </div>
-
-      <nav class="sidebar-nav">
-        <span class="sidebar-section-label">التنقل والأدوات الأكاديمية</span>
-        <div class="sidebar-links-list">
-          <a href="index.html" class="sidebar-nav-item active"><i class="fa-solid fa-house"></i> <span>الرئيسية</span></a>
-          <a href="quran-wird.html" class="sidebar-nav-item"><i class="fa-solid fa-book-quran" style="color:#FFB800;"></i> <span>الورد اليومي 📖</span></a>
-          <a href="firstYear.html" class="sidebar-nav-item"><i class="fa-solid fa-cubes" style="color:#00D2FF;"></i> <span>السنة الأولى</span></a>
-          <a href="secndYear.html" class="sidebar-nav-item"><i class="fa-solid fa-microchip" style="color:#00FF9D;"></i> <span>السنة الثانية</span></a>
-          <a href="thirdYear.html" class="sidebar-nav-item"><i class="fa-solid fa-network-wired" style="color:#9D4EDD;"></i> <span>السنة الثالثة</span></a>
-          <a href="fourthYear.html" class="sidebar-nav-item"><i class="fa-solid fa-laptop-code" style="color:#FFB800;"></i> <span>السنة الرابعة</span></a>
-          <a href="fifthYear.html" class="sidebar-nav-item year-card-fifth-year"><i class="fa-solid fa-award" style="color:#FF2E93;"></i> <span>السنة الخامسة</span></a>
-          <a href="university-requirements.html" class="sidebar-nav-item"><i class="fa-solid fa-graduation-cap" style="color:#00D2FF;"></i> <span>متطلبات الجامعة</span></a>
-          <a href="gpa-calculator.html" class="sidebar-nav-item"><i class="fa-solid fa-calculator" style="color:#FFB800;"></i> <span>حاسبة المعدل التراكمي</span></a>
-          <a href="final-calculator.html" class="sidebar-nav-item"><i class="fa-solid fa-bullseye" style="color:#FF1E56;"></i> <span>حاسبة علامة الفاينل 🎯</span></a>
-          <a href="schedule-builder.html" class="sidebar-nav-item"><i class="fa-solid fa-calendar-days" style="color:#00D2FF;"></i> <span>صانع الجدول الأسبوعي 📅</span></a>
-          <a href="degree-tracker.html" class="sidebar-nav-item highlight-item"><i class="fa-solid fa-network-wired" style="color:#00FF9D;"></i> <span>شجرة المتطلبات والخطة 🌳</span></a>
-          <a href="study-tools.html" class="sidebar-nav-item"><i class="fa-solid fa-brain" style="color:#00FF9D;"></i> <span>أدوات الدراسة والوايت بورد</span></a>
-          <a href="search.html" class="sidebar-nav-item"><i class="fa-solid fa-magnifying-glass"></i> <span>البحث الشامل في المواد</span></a>
-        </div>
-      </nav>
-
+      <nav class="sidebar-nav"></nav>
       <div class="sidebar-theme-section">
-        <div class="sb-theme-head">
-          <span class="sidebar-section-label">تخصيص لون السمة</span>
-          <button type="button" class="sb-theme-reset" onclick="window.applyColorTheme('')">الافتراضي</button>
-        </div>
+        <div class="sb-theme-head"><span class="sidebar-section-label">تخصيص لون السمة</span><button type="button" class="sb-theme-reset" onclick="window.applyColorTheme('')">الافتراضي</button></div>
         <div class="sb-swatches-grid" aria-label="الوضعيات العشر"></div>
       </div>
-
       <div class="sidebar-footer">
         <span class="sidebar-section-label">قنوات ومجتمع القسم</span>
         <div class="sb-channels-grid">
-          <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="sb-channel-btn tg" title="قناة التليجرام الرسمية">
-            <i class="fa-brands fa-telegram"></i> <span>قناة التليجرام</span>
-          </a>
-          <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="sb-channel-btn bot" title="بوت الملفات والبرامج">
-            <i class="fa-solid fa-robot"></i> <span>بوت الملفات</span>
-          </a>
+          <a href="https://t.me/+lUyeZmUh7KpjM2Fi" target="_blank" rel="noopener noreferrer" class="sb-channel-btn tg"><i class="fa-brands fa-telegram"></i> <span>قناة التليجرام</span></a>
+          <a href="http://t.me/iug_computer_Enfuneering_bot" target="_blank" rel="noopener noreferrer" class="sb-channel-btn bot"><i class="fa-solid fa-robot"></i> <span>بوت الملفات</span></a>
         </div>
-
-        <span class="sidebar-section-label" style="margin-top:0.65rem;">التواصل المباشر والدعم</span>
+        <span class="sidebar-section-label">التواصل المباشر والدعم</span>
         <div class="sb-contact-grid">
-          <a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer" class="sb-contact-btn wa" title="واتساب">
-            <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+972 59-534-6617</span>
-          </a>
-          <a href="mailto:mnmaassddll@gmail.com" class="sb-contact-btn email" title="راسلني عبر الإيميل">
-            <i class="fa-solid fa-envelope"></i> <span>راسلني عبر الإيميل</span>
-          </a>
+          <a href="https://wa.me/972595346617" target="_blank" rel="noopener noreferrer" class="sb-contact-btn wa"><i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+972 59-534-6617</span></a>
+          <a href="mailto:mnmaassddll@gmail.com" class="sb-contact-btn email"><i class="fa-solid fa-envelope"></i> <span>راسلني عبر الإيميل</span></a>
         </div>
       </div>
     </div>
   </aside>
 
   <!-- Favorites Modal -->
-  <div id="favoritesModal" class="ce-modal-backdrop" style="display:none;" onclick="window.closeFavoritesModal()">
+  <div id="favoritesModal" class="ce-modal-backdrop" onclick="window.closeFavoritesModal()">
     <div class="ce-modal-card animate-fade-in" onclick="event.stopPropagation()">
       <div class="ce-modal-header">
-        <h3 class="ce-modal-title"><i class="fa-solid fa-star" style="color:var(--accent-amber);"></i> المواد المحفوظة في المفضلة</h3>
+        <h3 class="ce-modal-title"><i class="fa-solid fa-star"></i> المواد المحفوظة في المفضلة</h3>
         <button type="button" class="sidebar-close-btn" onclick="window.closeFavoritesModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="favoritesModalList" class="ce-modal-body"></div>
     </div>
   </div>
 
-  <!-- Pomodoro Focus Modal -->
-  <div id="pomodoroModal" class="ce-modal-backdrop" style="display:none;" onclick="window.closePomodoroModal()">
-    <div class="ce-modal-card animate-fade-in" style="max-width:440px; text-align:center;" onclick="event.stopPropagation()">
+  <!-- Pomodoro Modal -->
+  <div id="pomodoroModal" class="ce-modal-backdrop" onclick="window.closePomodoroModal()">
+    <div class="ce-modal-card animate-fade-in" onclick="event.stopPropagation()">
       <div class="ce-modal-header">
-        <h3 class="ce-modal-title"><i class="fa-solid fa-stopwatch" style="color:var(--accent-teal);"></i> مؤقت التركيز (بومودورو)</h3>
+        <h3 class="ce-modal-title"><i class="fa-solid fa-stopwatch"></i> مؤقت التركيز (بومودورو)</h3>
         <button type="button" class="sidebar-close-btn" onclick="window.closePomodoroModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="ce-modal-body" style="padding:2rem 1.5rem;">
-        <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
-          <button type="button" class="gpa-tab-btn pomo-mode-btn active" data-mode="focus" onclick="window.setPomoMode('focus')">جلسة تركيز (25 د)</button>
-          <button type="button" class="gpa-tab-btn pomo-mode-btn" data-mode="short" onclick="window.setPomoMode('short')">استراحة (5 د)</button>
-          <button type="button" class="gpa-tab-btn pomo-mode-btn" data-mode="long" onclick="window.setPomoMode('long')">استراحة (15 د)</button>
+      <div class="ce-modal-body sx-pomo">
+        <div class="sx-pomo__modes">
+          <button type="button" class="gpa-tab-btn pomo-mode-btn active" data-mode="focus" onclick="window.setPomoMode('focus')">تركيز 25 د</button>
+          <button type="button" class="gpa-tab-btn pomo-mode-btn" data-mode="short" onclick="window.setPomoMode('short')">استراحة 5 د</button>
+          <button type="button" class="gpa-tab-btn pomo-mode-btn" data-mode="long" onclick="window.setPomoMode('long')">استراحة 15 د</button>
         </div>
-        <div id="pomoModalDisplay" style="font-family:var(--font-mono); font-size:3.5rem; font-weight:900; color:var(--accent-amber); margin-bottom:1.5rem;">25:00</div>
-        <div style="display:flex; justify-content:center; gap:0.75rem;">
-          <button type="button" id="pomoToggleBtn" class="gpa-btn-solid" onclick="window.togglePomoTimer()" style="padding:0.75rem 1.75rem; font-size:1rem;">
-            <i class="fa-solid fa-play"></i> بدء المؤقت
-          </button>
-          <button type="button" class="gpa-btn-outline" onclick="window.resetPomoTimer()" style="padding:0.75rem 1.25rem;">
-            <i class="fa-solid fa-rotate-right"></i> إعادة ضبط
-          </button>
+        <div id="pomoModalDisplay" class="sx-pomo__time">25:00</div>
+        <div class="sx-pomo__actions">
+          <button type="button" id="pomoToggleBtn" class="gpa-btn-solid" onclick="window.togglePomoTimer()"><i class="fa-solid fa-play"></i> بدء المؤقت</button>
+          <button type="button" class="gpa-btn-outline" onclick="window.resetPomoTimer()"><i class="fa-solid fa-rotate-right"></i> إعادة ضبط</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Floating Pomodoro Pill -->
   <div id="floatingPomoPill" class="floating-pomodoro-pill" onclick="window.openPomodoroModal()" title="فتح مؤقت بومودورو">
-    <i class="fa-solid fa-stopwatch" style="color:var(--accent-amber);"></i>
+    <i class="fa-solid fa-stopwatch"></i>
     <span id="floatingPomoTime" class="pomo-time-display">25:00</span>
   </div>
 
-  <!-- Floating Back to Top Button -->
-  <button type="button" id="floatingBackToTop" class="floating-back-to-top" title="العودة للأعلى" aria-label="العودة للأعلى">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
 
-  <!-- Scripts -->
+
+  <script id="ui-theme-default">try{if(!localStorage.getItem('ui-theme'))localStorage.setItem('ui-theme','palette-light')}catch(e){}</script>
   <script src="subjects-data.js"></script>
   <script src="main.js"></script>
-  <script src="entry-splash.js"></script>
+  <script src="assets/px-loader.js"></script>
   <script src="site-language.js"></script>
+  <script src="assets/sx.js?v3"></script>
 </body>
 </html>

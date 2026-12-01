@@ -1,0 +1,4 @@
+Image credits
+- assets/img/art/*  : Original illustrations made for this site (Code Nexus).
+- assets/img/fx/*   : Fluent Emoji by Microsoft, MIT License (https://github.com/microsoft/fluentui-emoji), via @iconify-json/fluent-emoji.
+- assets/img/logo/* : Technology logos from @iconify-json/logos (gilbarbara/logos), CC0-1.0. Trademarks belong to their owners.
