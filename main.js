@@ -207,11 +207,7 @@
     <div class="sidebar-inner">
       <div class="sidebar-header">
         <div style="display:flex; align-items:center; gap:0.65rem;">
-          <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#1B2A4A"/>
-            <rect x="11" y="11" width="18" height="18" rx="4" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-            <circle cx="20" cy="20" r="4" fill="#F59E0B"/>
-          </svg>
+          <img src="engineering-logo.png" alt="شعار كلية الهندسة" class="brand-emblem-img brand-emblem-sm" width="32" height="32" />
           <div>
             <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:-.035em; font-weight:900; color:var(--text-main); display:block;">COMPUTER ENGINEERING</span>
             <span style="font-size:0.7rem; color:var(--text-subtle);">IUG القائمة الأكاديمية الشاملة</span>
@@ -948,26 +944,83 @@
 
     setTimeout(() => {
       if (tabIndex === 0) {
-        imgEl.src = 'engineer_ai_male.jpg';
-        imgEl.alt = 'مهندس حاسوب وشبكات الذكاء الاصطناعي الهولوغرافية';
-        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-microchip" style="color:#00D2FF;"></i> <span>AI Neural Interface</span>';
-        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-bolt" style="color:#FFB800;"></i> <span>Real-Time Quantum Bus</span>';
+        imgEl.src = 'iug-engineering.png';
+        imgEl.alt = 'مبنى كلية الهندسة بالجامعة الإسلامية بغزة';
+        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-microchip" style="color:#00D2FF;"></i> <span>Faculty of Engineering • IUG</span>';
+        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-bolt" style="color:#FFB800;"></i> <span>AI & Embedded Systems Lab</span>';
       } else if (tabIndex === 1) {
-        imgEl.src = 'engineer_hardware_male.jpg';
-        imgEl.alt = 'مهندس أنظمة مدمجة وعتاد FPGA وروبوتات';
-        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-robot" style="color:#00FF9D;"></i> <span>Robotics & FPGA Matrix</span>';
-        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-gauge-high" style="color:#FF1E56;"></i> <span>Oscilloscope 100MHz</span>';
+        imgEl.src = 'iug-main-building.jpg';
+        imgEl.alt = 'المبنى الرئيسي للجامعة الإسلامية بغزة';
+        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-building-columns" style="color:#00FF9D;"></i> <span>Islamic University of Gaza</span>';
+        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-gauge-high" style="color:#FF1E56;"></i> <span>Hardware & FPGA Track</span>';
       } else if (tabIndex === 2) {
-        imgEl.src = 'future_engineer_chip.jpg';
-        imgEl.alt = 'معمارية المعالجات واللوحات الأم الكمية';
-        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-microchip" style="color:#FFB800;"></i> <span>Quantum Processor Die</span>';
-        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-shield-halved" style="color:#00D2FF;"></i> <span>Hardware Security Active</span>';
+        imgEl.src = 'iug-gate.jpg';
+        imgEl.alt = 'البوابة الرئيسية للجامعة الإسلامية بغزة';
+        if (badgeTop) badgeTop.innerHTML = '<i class="fa-solid fa-compass-drafting" style="color:#FFB800;"></i> <span>Computer Engineering • CE</span>';
+        if (badgeBottom) badgeBottom.innerHTML = '<i class="fa-solid fa-shield-halved" style="color:#00D2FF;"></i> <span>Architecture & Systems</span>';
       }
 
       imgEl.style.opacity = '1';
       imgEl.style.transform = 'scale(1)';
     }, 200);
   };
+
+  // ==========================================
+  // KINETIC WORD MORPH & 3D FANNED DECK PHYSICS
+  // ==========================================
+  function initKineticWordMorph() {
+    const el = document.getElementById('ceKineticWord');
+    if (!el || el.dataset.kineticReady === 'true') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.dataset.kineticReady = 'true';
+
+    let index = 0;
+    window.setInterval(() => {
+      const isEn = document.documentElement.classList.contains('site-language-en');
+      const raw = isEn ? el.dataset.wordsEn : el.dataset.wordsAr;
+      if (!raw) return;
+      const words = raw.split('|').map((w) => w.trim()).filter(Boolean);
+      if (words.length < 2) return;
+      index = (index + 1) % words.length;
+      el.classList.add('is-morphing');
+      window.setTimeout(() => {
+        el.textContent = words[index];
+        el.classList.remove('is-morphing');
+      }, 220);
+    }, 2900);
+  }
+
+  function initFannedCardDeck() {
+    const deck = document.getElementById('ceFannedDeck');
+    if (!deck) return;
+    const cards = Array.from(deck.querySelectorAll('.ce-fan-card'));
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        cards.forEach((c) => c.classList.remove('is-focused'));
+        card.classList.add('is-focused');
+      });
+      card.addEventListener('focus', () => {
+        cards.forEach((c) => c.classList.remove('is-focused'));
+        card.classList.add('is-focused');
+      });
+    });
+
+    deck.addEventListener('mouseleave', () => {
+      cards.forEach((c, idx) => c.classList.toggle('is-focused', idx === 2));
+      deck.style.transform = '';
+    });
+
+    if (window.matchMedia && !window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      deck.addEventListener('mousemove', (e) => {
+        const rect = deck.getBoundingClientRect();
+        const xp = (e.clientX - rect.left) / rect.width - 0.5;
+        const yp = (e.clientY - rect.top) / rect.height - 0.5;
+        deck.style.transform = `rotateX(${(-yp * 5).toFixed(2)}deg) rotateY(${(xp * 7).toFixed(2)}deg)`;
+      });
+    }
+  }
 
   function initBackToTop() {
     let btn = document.getElementById('backToTopBtn');
@@ -1043,6 +1096,8 @@
     updatePomoUI();
     initScrollObserver();
     init3DParallaxTilt();
+    initKineticWordMorph();
+    initFannedCardDeck();
     initBackToTop();
 
     // Keep already-open pages on the same palette and study plan when it changes in another tab.

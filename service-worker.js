@@ -3,7 +3,7 @@
  * Offline Cache & High-Speed Asset Acceleration
  */
 
-const CACHE_NAME = 'ce-iug-pwa-v27';
+const CACHE_NAME = 'ce-iug-pwa-v28';
 
 const PRECACHE_ASSETS = [
   './',
@@ -17,6 +17,11 @@ const PRECACHE_ASSETS = [
   './site-language.js',
   './entry-splash.js',
   './manifest.json',
+  './engineering-logo.png',
+  './iug-engineering.png',
+  './iug-main-building.jpg',
+  './iug-courtyard.jpg',
+  './iug-gate.jpg',
   './favicon.png',
   './icon-180.png',
   './icon-192.png',

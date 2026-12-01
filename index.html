@@ -173,7 +173,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="هندسة الحاسوب">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-  <link rel="apple-touch-startup-image" href="iug_campus_splash.jpg">
+  <link rel="apple-touch-startup-image" href="iug-gate.jpg">
 </head>
 <body class="home-page">
   <div id="ceEntrySplash" class="ce-entry-splash" role="dialog" aria-modal="true" aria-label="مرحباً بك في منصتك الأكاديمية" aria-hidden="true">
@@ -213,18 +213,7 @@
           <i class="fa-solid fa-bars-staggered"></i>
         </button>
         <a href="index.html" class="brand-logo-link">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="url(#logo_grad_home)"/>
-            <rect x="11" y="11" width="18" height="18" rx="4" fill="#0A0F1D" stroke="#FFB800" stroke-width="2"/>
-            <circle cx="20" cy="20" r="4" fill="#FF1E56"/>
-            <path d="M7 16H11M7 24H11M29 16H33M29 24H33M16 7V11M24 7V11M16 29V33M24 29V33" stroke="#00D2FF" stroke-width="2" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="logo_grad_home" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#0C1322"/>
-                <stop offset="1" stop-color="#050811"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="brand-emblem-img" width="38" height="38" />
           <div class="brand-text-group">
             <span class="brand-title">COMPUTER ENGINEERING</span>
             <span class="brand-sub">IUG <span class="brand-dot"></span> الجامعة الإسلامية</span>
@@ -314,19 +303,122 @@
       <div class="portal-feature-panel">
         <div class="portal-feature-grid" aria-hidden="true"></div>
         <div class="portal-identity-row">
-          <div class="portal-mark"><i class="fa-solid fa-microchip"></i></div>
+          <div class="portal-mark">
+            <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="portal-crest-img" />
+          </div>
           <div>
             <strong>COMPUTER ENGINEERING</strong>
-            <span>COMPUTER ENGINEERING · IUG</span>
+            <span>FACULTY OF ENGINEERING · IUG</span>
           </div>
-          <span class="portal-platform-tag"><i class="fa-solid fa-wave-square"></i> منصة هندسة الحاسوب</span>
+          <span class="portal-platform-tag">
+            <span class="portal-cluster-badges" aria-hidden="true">
+              <i class="fa-solid fa-microchip"></i>
+              <i class="fa-solid fa-code"></i>
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <span>منصة هندسة الحاسوب</span>
+          </span>
         </div>
+
         <div class="portal-feature-copy">
-          <span class="portal-eyebrow"><i class="fa-solid fa-circle-nodes"></i> الجامعة الإسلامية بغزة</span>
-          <h1 id="portalWelcomeTitle">كل مساقات وأدوات هندسة الحاسوب <em>في مساحة واحدة</em></h1>
+          <span class="portal-eyebrow"><i class="fa-solid fa-building-columns"></i> كلية الهندسة · الجامعة الإسلامية بغزة</span>
+          <h1 id="portalWelcomeTitle">
+            كل <span class="kinetic-word-stage" id="ceKineticWord" data-words-ar="المحاضرات|المختبرات|السلايدات|الامتحانات|أدوات الخطة" data-words-en="Lectures|Labs|Slides|Exams|Plan Tools">المحاضرات</span> وهندسة الحاسوب <em>في مساحة واحدة</em>
+          </h1>
           <p>من المحاضرات والمختبرات إلى الأدوات الأكاديمية وخطة التخرج — مواردك الدراسية مرتبة لتصل إليها بسهولة.</p>
           <div class="portal-open-status"><span class="portal-status-dot"></span> المنصة مفتوحة للطلبة · لا تحتاج إلى تسجيل دخول</div>
         </div>
+
+        <!-- Interactive 3D Fanned Campus & Portal Card Deck -->
+        <div class="ce-fanned-stage" aria-label="جولة مصورة في مرافق المنصة والجامعة">
+          <div class="ce-fanned-deck" id="ceFannedDeck">
+            <a href="firstYear.html" class="ce-fan-card">
+              <img src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+              <div class="ce-fan-scrim" aria-hidden="true"></div>
+              <div class="ce-fan-top">
+                <span class="ce-fan-cluster" aria-hidden="true">
+                  <span><i class="fa-solid fa-cubes"></i></span>
+                  <span><i class="fa-solid fa-microchip"></i></span>
+                </span>
+                <span class="ce-fan-tag">Y1–Y5</span>
+              </div>
+              <div class="ce-fan-body">
+                <strong>السنوات الدراسية</strong>
+                <small>المساقات والمختبرات</small>
+                <span class="ce-fan-action">تصفح المواد <i class="fa-solid fa-arrow-left"></i></span>
+              </div>
+            </a>
+
+            <a href="degree-tracker.html" class="ce-fan-card">
+              <img src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+              <div class="ce-fan-scrim" aria-hidden="true"></div>
+              <div class="ce-fan-top">
+                <span class="ce-fan-cluster" aria-hidden="true">
+                  <span><i class="fa-solid fa-diagram-project"></i></span>
+                  <span><i class="fa-solid fa-check"></i></span>
+                </span>
+                <span class="ce-fan-tag">167 / 136</span>
+              </div>
+              <div class="ce-fan-body">
+                <strong>شجرة الخطة</strong>
+                <small>متابعة الساعات والتخرج</small>
+                <span class="ce-fan-action">عرض الشجرة <i class="fa-solid fa-arrow-left"></i></span>
+              </div>
+            </a>
+
+            <a href="search.html" class="ce-fan-card is-focused">
+              <img src="iug-gate.jpg" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+              <div class="ce-fan-scrim" aria-hidden="true"></div>
+              <div class="ce-fan-top">
+                <span class="ce-fan-cluster" aria-hidden="true">
+                  <img src="engineering-logo.png" alt="" />
+                  <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                </span>
+                <span class="ce-fan-tag">IUG · CE</span>
+              </div>
+              <div class="ce-fan-body">
+                <strong>البحث الشامل</strong>
+                <small>سلايدات، كتب، واختبارات</small>
+                <span class="ce-fan-action">ابحث الآن <i class="fa-solid fa-arrow-left"></i></span>
+              </div>
+            </a>
+
+            <a href="university-requirements.html" class="ce-fan-card">
+              <img src="iug-courtyard.jpg" alt="ساحات ومباني الجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+              <div class="ce-fan-scrim" aria-hidden="true"></div>
+              <div class="ce-fan-top">
+                <span class="ce-fan-cluster" aria-hidden="true">
+                  <span><i class="fa-solid fa-graduation-cap"></i></span>
+                  <span><i class="fa-solid fa-book"></i></span>
+                </span>
+                <span class="ce-fan-tag">UNIV</span>
+              </div>
+              <div class="ce-fan-body">
+                <strong>متطلبات الجامعة</strong>
+                <small>الإجبارية والاختيارية</small>
+                <span class="ce-fan-action">استكشف <i class="fa-solid fa-arrow-left"></i></span>
+              </div>
+            </a>
+
+            <a href="study-tools.html" class="ce-fan-card">
+              <img src="iug-main-building.jpg" alt="كلية الهندسة والعمل الطلابي" loading="eager" decoding="async" />
+              <div class="ce-fan-scrim" aria-hidden="true"></div>
+              <div class="ce-fan-top">
+                <span class="ce-fan-cluster" aria-hidden="true">
+                  <span><i class="fa-solid fa-brain"></i></span>
+                  <span><i class="fa-solid fa-stopwatch"></i></span>
+                </span>
+                <span class="ce-fan-tag">TOOLS</span>
+              </div>
+              <div class="ce-fan-body">
+                <strong>أدوات الدراسة</strong>
+                <small>بومودورو، سبورة، وملاحظات</small>
+                <span class="ce-fan-action">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+
         <nav class="portal-destination-grid" aria-label="أقسام المنصة">
           <a class="portal-destination-card" href="firstYear.html"><i class="fa-solid fa-cubes"></i><span><b>السنوات الدراسية</b><small>المساقات من الأولى إلى الخامسة</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
           <a class="portal-destination-card" href="search.html"><i class="fa-solid fa-magnifying-glass"></i><span><b>البحث عن المواد</b><small>اعثر على المحاضرات والملفات</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
@@ -340,7 +432,7 @@
       </div>
 
       <aside class="portal-welcome-card" aria-label="ابدأ باستخدام المنصة">
-        <div class="portal-welcome-art"><img src="engineer_hardware_male.jpg" alt="مهندس حاسوب يعمل على لوحة إلكترونية وحاسوب محمول داخل مختبر" loading="eager" decoding="async"><div class="portal-image-wash"></div><span class="portal-image-chip"><i class="fa-solid fa-laptop-code"></i> هندسة الحاسوب</span></div>
+        <div class="portal-welcome-art"><img src="iug-gate.jpg" alt="بوابة الجامعة الإسلامية بغزة — كلية الهندسة" loading="eager" decoding="async"><div class="portal-image-wash"></div><span class="portal-image-chip"><i class="fa-solid fa-building-columns"></i> الجامعة الإسلامية بغزة</span></div>
         <span class="portal-welcome-kicker"><span class="portal-status-dot"></span> أهلاً بك في هندسة الحاسوب</span>
         <h2>مسيرتك الهندسية تبدأ من هنا</h2>
         <p>تصفّح المنصة مباشرة واختر القسم الذي تحتاجه. كل الموارد الأكاديمية متاحة دون حساب.</p>
@@ -438,8 +530,8 @@
           <span>Real-Time I/O: 1.2 TB/s</span>
         </div>
 
-        <!-- Computer engineering lab photo, softly blended into the hero background -->
-        <img class="hero-engineer-photo" src="engineer_hardware_male.jpg" alt="مهندس حاسوب يعمل على حاسوب محمول ولوحة إلكترونية داخل مختبر" fetchpriority="high" decoding="async" />
+        <!-- Authentic IUG main building visual frame -->
+        <img class="hero-engineer-photo" src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
@@ -508,7 +600,7 @@
         <!-- Visual Interactive Image Showcase Frame with 3D Parallax Tilt -->
         <div class="reveal-on-scroll" style="position:relative;">
           <div class="engineer-showcase-visual-frame" id="showcaseVisualContainer">
-            <img id="showcaseMainImg" src="engineer_ai_male.jpg" alt="مهندس حاسوب وشبكات الذكاء الاصطناعي الهولوغرافية" class="engineer-showcase-img" />
+            <img id="showcaseMainImg" src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" class="engineer-showcase-img" />
             
             <!-- Floating Holographic Overlay Badges -->
             <div id="showcaseHudTop" class="floating-hud-badge" style="top:14px; left:14px; border-color:rgba(0, 210, 255, 0.45);">
@@ -1098,11 +1190,7 @@
     <div class="sidebar-inner">
       <div class="sidebar-header">
         <div style="display:flex; align-items:center; gap:0.65rem;">
-          <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#0C1322"/>
-            <rect x="11" y="11" width="18" height="18" rx="4" fill="#050811" stroke="#FFB800" stroke-width="2"/>
-            <circle cx="20" cy="20" r="4" fill="#FF1E56"/>
-          </svg>
+          <img src="engineering-logo.png" alt="شعار كلية الهندسة" class="brand-emblem-img brand-emblem-sm" width="32" height="32" />
           <div>
             <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:-.035em; font-weight:900; color:var(--text-main); display:block;">COMPUTER ENGINEERING</span>
             <span style="font-size:0.7rem; color:var(--text-subtle);">IUG القائمة الأكاديمية الشاملة</span>
