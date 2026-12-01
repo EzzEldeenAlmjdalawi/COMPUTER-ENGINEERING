@@ -911,8 +911,8 @@ body.palette-dark,body.palette-aurora,body.palette-nebula,body.palette-olive,bod
   --text-main:#f3f7fc; --text-muted:#b2c2d3; --text-subtle:#8799ad; --text-inverse:#08101c;
   --border-default:rgba(153,190,217,.2); --border-subtle:rgba(255,255,255,.08); --border-strong:rgba(159,204,232,.36);
 }
-body.palette-dark { --bg-body:#08101c; --bg-surface:#13203a; --bg-surface-glass:rgba(19,32,58,.93); --bg-surface-subtle:#172640; --bg-surface-hover:#203451; --ce-ink:#f3f7fc; --ce-ink-soft:#c2d2e0; --ce-teal:#3aa8e0; --ce-teal-soft:rgba(58,168,224,.14); --ce-gold:#2fc4a4; --ce-paper:#08101c; --ce-line:#263a53; --theme-highlight:#3aa8e0; }
-body.palette-light { --bg-body:#eef3f9; --bg-surface:#fff; --bg-surface-glass:rgba(255,255,255,.95); --bg-surface-subtle:#e3ebf3; --bg-surface-hover:#d9e5ef; --text-main:#172b40; --text-muted:#536b80; --text-subtle:#71879b; --text-inverse:#fff; --border-default:#d2deea; --border-subtle:#e1e9f0; --border-strong:#b8cad9; --ce-ink:#172b40; --ce-ink-soft:#334f67; --ce-teal:#0068a9; --ce-teal-soft:#dfedf7; --ce-gold:#0e9384; --ce-paper:#eef3f9; --ce-line:#d2deea; --theme-highlight:#0068a9; }
+body.palette-dark { --bg-body:#070b12; --bg-surface:#0e1522; --bg-surface-glass:rgba(12,19,32,.9); --bg-surface-subtle:#141e30; --bg-surface-hover:#1c2940; --text-main:#f1f5f9; --text-muted:#94a3b8; --text-subtle:#64748b; --border-default:rgba(148,163,184,.16); --border-subtle:rgba(255,255,255,.06); --border-strong:rgba(148,163,184,.3); --ce-ink:#f1f5f9; --ce-ink-soft:#cbd5e1; --ce-teal:#3b82f6; --ce-teal-soft:rgba(59,130,246,.14); --ce-gold:#d99b43; --ce-paper:#070b12; --ce-line:rgba(148,163,184,.16); --theme-highlight:#3b82f6; }
+body.palette-light { --bg-body:#f3f3ee; --bg-surface:#ffffff; --bg-surface-glass:rgba(255,255,255,.92); --bg-surface-subtle:#e9eae3; --bg-surface-hover:#dfe2d8; --text-main:#11161f; --text-muted:#475569; --text-subtle:#64748b; --text-inverse:#fff; --border-default:#dcded6; --border-subtle:#e9ebe4; --border-strong:#c4c8bc; --ce-ink:#11161f; --ce-ink-soft:#334155; --ce-teal:#1d5ee6; --ce-teal-soft:#e8effd; --ce-gold:#b45309; --ce-paper:#f3f3ee; --ce-line:#dcded6; --theme-highlight:#1d5ee6; }
 body.palette-aurora { --bg-body:#0a0620; --bg-surface:#24165a; --bg-surface-glass:rgba(36,22,90,.93); --bg-surface-subtle:#2e2065; --bg-surface-hover:#3b2b78; --ce-ink:#f8f5ff; --ce-ink-soft:#d3c6f4; --ce-teal:#b18cff; --ce-teal-soft:rgba(177,140,255,.15); --ce-gold:#3cf2c8; --ce-paper:#0a0620; --ce-line:#493777; --theme-highlight:#b18cff; }
 body.palette-pearl { --bg-body:#f7f1ed; --bg-surface:#fffaf7; --bg-surface-glass:rgba(255,250,247,.95); --bg-surface-subtle:#f1e5df; --bg-surface-hover:#eadbd5; --text-main:#392a2c; --text-muted:#70585c; --text-subtle:#927b7e; --text-inverse:#fff; --border-default:#e7d7d2; --border-subtle:#f0e6e1; --border-strong:#d6b8b4; --ce-ink:#392a2c; --ce-ink-soft:#61464b; --ce-teal:#b4536b; --ce-teal-soft:#f5e4e7; --ce-gold:#c9965f; --ce-paper:#f7f1ed; --ce-line:#e7d7d2; --theme-highlight:#b4536b; }
 body.palette-nebula { --bg-body:#120a1e; --bg-surface:#241634; --bg-surface-glass:rgba(36,22,52,.94); --bg-surface-subtle:#30203f; --bg-surface-hover:#402751; --ce-ink:#fbf3ff; --ce-ink-soft:#ddc6eb; --ce-teal:#d77bff; --ce-teal-soft:rgba(215,123,255,.14); --ce-gold:#ff8fa8; --ce-paper:#120a1e; --ce-line:#523962; --theme-highlight:#d77bff; }
@@ -2228,9 +2228,183 @@ a.subject-card:hover .fa-arrow-left,
 
 /* GPA Highlight Banner refinement (non-AI clean architectural gradient) */
 .gpa-index-banner {
-  background: linear-gradient(125deg, #0d2137 0%, #10324c 58%, #0e4a5e 100%) !important;
-  border: 1px solid color-mix(in srgb, var(--ce-teal, #38bdf8) 38%, transparent) !important;
-  box-shadow: 0 22px 48px rgba(8, 22, 38, 0.24) !important;
+  background: linear-gradient(125deg, #0b1322 0%, #111d32 58%, #162947 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--ce-teal, #3b82f6) 35%, transparent) !important;
+  box-shadow: 0 22px 48px rgba(4, 10, 22, 0.28) !important;
+}
+
+/* Precision Navbar Scroll Progress Line */
+.ce-scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ce-teal, #1d5ee6), var(--ce-gold, #d99b43));
+  transform-origin: right center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.site-language-en .ce-scroll-progress {
+  transform-origin: left center;
+}
+
+/* Full-Site Section Atmospheric Cohesion (matches Hero Obsidian / Architectural Ivory) */
+body.dark-mode .hero-epic-section,
+body.palette-dark .hero-epic-section {
+  background:
+    radial-gradient(ellipse 65% 50% at 80% 15%, color-mix(in srgb, var(--ce-teal, #3b82f6) 12%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--bg-body, #070b12) 0%, color-mix(in srgb, var(--bg-surface, #0e1522) 85%, var(--bg-body, #070b12)) 100%) !important;
+  border-color: var(--border-default) !important;
+}
+
+body.dark-mode .stats-section,
+body.dark-mode .academic-tools-section,
+body.dark-mode .engineering-domains-section,
+body.dark-mode .community-hub-section,
+body.palette-dark .stats-section,
+body.palette-dark .academic-tools-section,
+body.palette-dark .engineering-domains-section,
+body.palette-dark .community-hub-section {
+  background-color: var(--bg-body, #070b12) !important;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+  border-color: var(--border-default) !important;
+}
+
+body.palette-light .stats-section,
+body.palette-light .academic-tools-section,
+body.palette-light .engineering-domains-section,
+body.palette-light .community-hub-section {
+  background-color: var(--bg-body, #f3f3ee) !important;
+  background-image: radial-gradient(circle, rgba(17, 22, 31, 0.06) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+}
+
+body.dark-mode .engineering-footer,
+body.palette-dark .engineering-footer {
+  background: #060910 !important;
+  border-top: 1px solid var(--border-default) !important;
+}
+
+/* Cursor Radial Spotlight Overlay across ALL Bento / Year / Tool / Resource Cards */
+a.subject-card,
+.tool-suite-card,
+.domain-interactive-card,
+.community-card-item,
+.req-card,
+.search-result-card,
+.tracker-course-card {
+  overflow: hidden;
+}
+
+a.subject-card::after,
+.tool-suite-card::after,
+.domain-interactive-card::after,
+.community-card-item::after,
+.req-card::after,
+.search-result-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ce-teal, #3b82f6) 13%, transparent), transparent 65%);
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+
+a.subject-card:hover::after,
+.tool-suite-card:hover::after,
+.domain-interactive-card:hover::after,
+.community-card-item:hover::after,
+.req-card:hover::after,
+.search-result-card:hover::after {
+  opacity: 1;
+}
+
+a.subject-card > *,
+.tool-suite-card > *,
+.domain-interactive-card > *,
+.community-card-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Staggered Cascade Delays on Grid Children */
+.academic-years-grid > :nth-child(2),
+.engineering-domains-grid > :nth-child(2),
+.tools-suite-grid > :nth-child(2),
+.community-grid-container > :nth-child(2) { transition-delay: 60ms; }
+.academic-years-grid > :nth-child(3),
+.engineering-domains-grid > :nth-child(3),
+.tools-suite-grid > :nth-child(3),
+.community-grid-container > :nth-child(3) { transition-delay: 120ms; }
+.academic-years-grid > :nth-child(4),
+.engineering-domains-grid > :nth-child(4),
+.tools-suite-grid > :nth-child(4),
+.community-grid-container > :nth-child(4) { transition-delay: 180ms; }
+.academic-years-grid > :nth-child(5),
+.engineering-domains-grid > :nth-child(5),
+.tools-suite-grid > :nth-child(5) { transition-delay: 240ms; }
+.academic-years-grid > :nth-child(6),
+.engineering-domains-grid > :nth-child(6),
+.tools-suite-grid > :nth-child(6) { transition-delay: 300ms; }
+
+/* Year Pages & Subpages Unified Obsidian / Ivory Refinement */
+body.year-page,
+body.palette-dark.year-page {
+  background-color: var(--bg-body) !important;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-main) 8%, transparent) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+  background-attachment: scroll !important;
+}
+
+body.year-page .year-header-hero {
+  background:
+    radial-gradient(ellipse 65% 60% at 80% 15%, color-mix(in srgb, var(--ce-teal, #3b82f6) 20%, transparent), transparent 70%),
+    linear-gradient(145deg, #09111e 0%, #0f1b2e 100%) !important;
+  border-bottom: 1px solid var(--border-default) !important;
+}
+
+.semester-block {
+  border: 1px solid var(--border-default) !important;
+  border-radius: 20px !important;
+  background: var(--bg-surface) !important;
+  box-shadow: 0 12px 32px rgba(6, 14, 28, 0.08) !important;
+}
+
+.subjects-accordion-list .subject-card {
+  border: 1px solid var(--border-default) !important;
+  border-radius: 15px !important;
+  background: var(--bg-surface-subtle) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease !important;
+}
+
+.subjects-accordion-list .subject-card:hover {
+  border-color: var(--ce-teal, #3b82f6) !important;
+  box-shadow: 0 10px 26px rgba(6, 14, 28, 0.14) !important;
+  transform: translateY(-2px);
+}
+
+/* Subpage Link Cards (.containar .subject) Modern Motion */
+.containar .subject {
+  border: 1px solid var(--border-default) !important;
+  border-radius: 15px !important;
+  background: var(--bg-surface) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.28s ease !important;
+}
+
+.containar .subject:hover {
+  border-color: var(--ce-teal, #3b82f6) !important;
+  background: var(--bg-surface-subtle) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 28px rgba(8, 18, 34, 0.16) !important;
+}
+
+.containar .subject:hover a {
+  color: var(--ce-teal, #3b82f6) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2238,6 +2412,12 @@ a.subject-card:hover .fa-arrow-left,
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .academic-years-grid > *,
+  .engineering-domains-grid > *,
+  .tools-suite-grid > *,
+  .community-grid-container > * {
+    transition-delay: 0ms !important;
   }
   .brand-emblem-img,
   .resource-chip-link,

@@ -159,6 +159,7 @@
       splash.setAttribute('aria-hidden', 'true');
       root.classList.remove('ce-entry-pending');
       root.removeAttribute('aria-busy');
+      window.dispatchEvent(new CustomEvent('ce-splash-finished'));
       window.setTimeout(() => splash.remove(), 520);
     }, immediate ? 40 : (reducedMotion ? 90 : 240));
   }

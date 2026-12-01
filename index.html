@@ -297,149 +297,165 @@
     </nav>
   </header>
 
-  <!-- Public welcome dashboard: direct entry, no account or sign-in required. -->
-  <section class="portal-welcome-section" aria-labelledby="portalWelcomeTitle">
-    <div class="container portal-welcome-frame">
-      <div class="portal-feature-panel">
-        <div class="portal-feature-grid" aria-hidden="true"></div>
-        <div class="portal-identity-row">
-          <div class="portal-mark">
-            <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="portal-crest-img" />
-          </div>
-          <div>
-            <strong>COMPUTER ENGINEERING</strong>
-            <span>FACULTY OF ENGINEERING · IUG</span>
-          </div>
-          <span class="portal-platform-tag">
-            <span class="portal-cluster-badges" aria-hidden="true">
-              <i class="fa-solid fa-microchip"></i>
-              <i class="fa-solid fa-code"></i>
-              <i class="fa-solid fa-graduation-cap"></i>
-            </span>
-            <span>منصة هندسة الحاسوب</span>
+  <!-- Public Editorial Hero & 3D Fanned Card Deck (Inspired by Surmount & Melius) -->
+  <section class="portal-welcome-section ce-hero-stage" aria-labelledby="portalWelcomeTitle">
+    <div class="ce-hero-horizon-glow" aria-hidden="true"></div>
+    <div class="ce-hero-dot-grid" aria-hidden="true"></div>
+
+    <div class="container ce-hero-shell">
+      <!-- Top Identity & Overlapping Cluster Pill -->
+      <div class="ce-hero-pill-row">
+        <div class="ce-hero-badge">
+          <img src="engineering-logo.png" alt="شعار كلية الهندسة — الجامعة الإسلامية بغزة" class="ce-hero-badge-logo" />
+          <span class="ce-hero-badge-cluster" aria-hidden="true">
+            <i class="fa-solid fa-microchip"></i>
+            <i class="fa-solid fa-code"></i>
+            <i class="fa-solid fa-graduation-cap"></i>
           </span>
+          <span class="ce-hero-badge-text">كلية الهندسة · قسم هندسة الحاسوب · الجامعة الإسلامية بغزة</span>
+          <span class="portal-status-dot" aria-hidden="true"></span>
         </div>
-
-        <div class="portal-feature-copy">
-          <span class="portal-eyebrow"><i class="fa-solid fa-building-columns"></i> كلية الهندسة · الجامعة الإسلامية بغزة</span>
-          <h1 id="portalWelcomeTitle">
-            كل <span class="kinetic-word-stage" id="ceKineticWord" data-words-ar="المحاضرات|المختبرات|السلايدات|الامتحانات|أدوات الخطة" data-words-en="Lectures|Labs|Slides|Exams|Plan Tools">المحاضرات</span> وهندسة الحاسوب <em>في مساحة واحدة</em>
-          </h1>
-          <p>من المحاضرات والمختبرات إلى الأدوات الأكاديمية وخطة التخرج — مواردك الدراسية مرتبة لتصل إليها بسهولة.</p>
-          <div class="portal-open-status"><span class="portal-status-dot"></span> المنصة مفتوحة للطلبة · لا تحتاج إلى تسجيل دخول</div>
-        </div>
-
-        <!-- Interactive 3D Fanned Campus & Portal Card Deck -->
-        <div class="ce-fanned-stage" aria-label="جولة مصورة في مرافق المنصة والجامعة">
-          <div class="ce-fanned-deck" id="ceFannedDeck">
-            <a href="firstYear.html" class="ce-fan-card">
-              <img src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-              <div class="ce-fan-scrim" aria-hidden="true"></div>
-              <div class="ce-fan-top">
-                <span class="ce-fan-cluster" aria-hidden="true">
-                  <span><i class="fa-solid fa-cubes"></i></span>
-                  <span><i class="fa-solid fa-microchip"></i></span>
-                </span>
-                <span class="ce-fan-tag">Y1–Y5</span>
-              </div>
-              <div class="ce-fan-body">
-                <strong>السنوات الدراسية</strong>
-                <small>المساقات والمختبرات</small>
-                <span class="ce-fan-action">تصفح المواد <i class="fa-solid fa-arrow-left"></i></span>
-              </div>
-            </a>
-
-            <a href="degree-tracker.html" class="ce-fan-card">
-              <img src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-              <div class="ce-fan-scrim" aria-hidden="true"></div>
-              <div class="ce-fan-top">
-                <span class="ce-fan-cluster" aria-hidden="true">
-                  <span><i class="fa-solid fa-diagram-project"></i></span>
-                  <span><i class="fa-solid fa-check"></i></span>
-                </span>
-                <span class="ce-fan-tag">167 / 136</span>
-              </div>
-              <div class="ce-fan-body">
-                <strong>شجرة الخطة</strong>
-                <small>متابعة الساعات والتخرج</small>
-                <span class="ce-fan-action">عرض الشجرة <i class="fa-solid fa-arrow-left"></i></span>
-              </div>
-            </a>
-
-            <a href="search.html" class="ce-fan-card is-focused">
-              <img src="iug-gate.jpg" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-              <div class="ce-fan-scrim" aria-hidden="true"></div>
-              <div class="ce-fan-top">
-                <span class="ce-fan-cluster" aria-hidden="true">
-                  <img src="engineering-logo.png" alt="" />
-                  <span><i class="fa-solid fa-magnifying-glass"></i></span>
-                </span>
-                <span class="ce-fan-tag">IUG · CE</span>
-              </div>
-              <div class="ce-fan-body">
-                <strong>البحث الشامل</strong>
-                <small>سلايدات، كتب، واختبارات</small>
-                <span class="ce-fan-action">ابحث الآن <i class="fa-solid fa-arrow-left"></i></span>
-              </div>
-            </a>
-
-            <a href="university-requirements.html" class="ce-fan-card">
-              <img src="iug-courtyard.jpg" alt="ساحات ومباني الجامعة الإسلامية بغزة" loading="eager" decoding="async" />
-              <div class="ce-fan-scrim" aria-hidden="true"></div>
-              <div class="ce-fan-top">
-                <span class="ce-fan-cluster" aria-hidden="true">
-                  <span><i class="fa-solid fa-graduation-cap"></i></span>
-                  <span><i class="fa-solid fa-book"></i></span>
-                </span>
-                <span class="ce-fan-tag">UNIV</span>
-              </div>
-              <div class="ce-fan-body">
-                <strong>متطلبات الجامعة</strong>
-                <small>الإجبارية والاختيارية</small>
-                <span class="ce-fan-action">استكشف <i class="fa-solid fa-arrow-left"></i></span>
-              </div>
-            </a>
-
-            <a href="study-tools.html" class="ce-fan-card">
-              <img src="iug-main-building.jpg" alt="كلية الهندسة والعمل الطلابي" loading="eager" decoding="async" />
-              <div class="ce-fan-scrim" aria-hidden="true"></div>
-              <div class="ce-fan-top">
-                <span class="ce-fan-cluster" aria-hidden="true">
-                  <span><i class="fa-solid fa-brain"></i></span>
-                  <span><i class="fa-solid fa-stopwatch"></i></span>
-                </span>
-                <span class="ce-fan-tag">TOOLS</span>
-              </div>
-              <div class="ce-fan-body">
-                <strong>أدوات الدراسة</strong>
-                <small>بومودورو، سبورة، وملاحظات</small>
-                <span class="ce-fan-action">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <nav class="portal-destination-grid" aria-label="أقسام المنصة">
-          <a class="portal-destination-card" href="firstYear.html"><i class="fa-solid fa-cubes"></i><span><b>السنوات الدراسية</b><small>المساقات من الأولى إلى الخامسة</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-          <a class="portal-destination-card" href="search.html"><i class="fa-solid fa-magnifying-glass"></i><span><b>البحث عن المواد</b><small>اعثر على المحاضرات والملفات</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-          <a class="portal-destination-card" href="degree-tracker.html"><i class="fa-solid fa-diagram-project"></i><span><b>الخطة الدراسية</b><small>تابع المتطلبات والتخرج</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-          <a class="portal-destination-card" href="study-tools.html"><i class="fa-solid fa-brain"></i><span><b>أدوات الدراسة</b><small>ملاحظات وتركيز وتنظيم</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-          <a class="portal-destination-card" href="schedule-builder.html"><i class="fa-solid fa-calendar-days"></i><span><b>صانع الجدول</b><small>نظّم محاضراتك ومختبراتك</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-          <a class="portal-destination-card" href="quran-wird.html"><i class="fa-solid fa-book-quran"></i><span><b>الورد القرآني</b><small>قراءة يومية وتدبر</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
-        </nav>
-        <div class="portal-pulse-line" aria-hidden="true"><svg viewBox="0 0 760 34" preserveAspectRatio="none"><path d="M0 18h86l26-1 22-9 21 15 26-6h52l16-1 18-19 17 30 17-10 18 1h133l20-6 22 7h63l19-1 18-12 17 24 18-10h81l25-1h74"/></svg></div>
-        <div class="portal-stats-row"><span><b class="plan-hours-val-5year">5</b><b class="plan-hours-val-4year">4</b> سنوات دراسية</span><span><b class="plan-hours-val-5year">167</b><b class="plan-hours-val-4year">136</b> ساعة معتمدة</span><span><b>50+</b> مساق ومختبر</span><a href="#platform-home-hero">استكشف المنصة <i class="fa-solid fa-arrow-down"></i></a></div>
       </div>
 
-      <aside class="portal-welcome-card" aria-label="ابدأ باستخدام المنصة">
-        <div class="portal-welcome-art"><img src="iug-gate.jpg" alt="بوابة الجامعة الإسلامية بغزة — كلية الهندسة" loading="eager" decoding="async"><div class="portal-image-wash"></div><span class="portal-image-chip"><i class="fa-solid fa-building-columns"></i> الجامعة الإسلامية بغزة</span></div>
-        <span class="portal-welcome-kicker"><span class="portal-status-dot"></span> أهلاً بك في هندسة الحاسوب</span>
-        <h2>مسيرتك الهندسية تبدأ من هنا</h2>
-        <p>تصفّح المنصة مباشرة واختر القسم الذي تحتاجه. كل الموارد الأكاديمية متاحة دون حساب.</p>
-        <a class="portal-enter-button" href="firstYear.html"><span>ابدأ تصفّح المساقات</span><i class="fa-solid fa-arrow-left"></i></a>
-        <a class="portal-secondary-link" href="search.html"><i class="fa-solid fa-magnifying-glass"></i> أو ابحث عن مادة محددة</a>
-        <div class="portal-preferences">
-          <span>تخصيص العرض</span>
+      <!-- Giant Centered Kinetic Display Headline -->
+      <header class="ce-hero-header">
+        <h1 id="portalWelcomeTitle" class="ce-hero-title">
+          <span class="ce-hero-title-kicker">منصة هندسة الحاسوب الشاملة</span>
+          <span class="ce-hero-title-main">
+            كل <span class="ce-matrix-word" id="ceKineticWord" data-words-ar="المحاضرات|المختبرات|السلايدات|الامتحانات|أدوات الخطة" data-words-en="Lectures|Labs|Slides|Exams|Plan Tools">المحاضرات</span> والمصادر في مساحة واحدة
+          </span>
+        </h1>
+        <p class="ce-hero-subtitle">
+          من المحاضرات والمختبرات إلى حاسبة المعدل وشجرة الخطة والورد اليومي — مواردك الأكاديمية مفتوحة للطلبة دون تسجيل دخول.
+        </p>
+
+        <!-- Centered Dual Hero CTAs (Video 2 Composition) -->
+        <div class="ce-hero-cta-row">
+          <a class="ce-btn-primary" href="firstYear.html">
+            <span>ابدأ تصفّح المساقات</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <a class="ce-btn-glass" href="search.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>البحث الشامل في المواد</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Full-Width 3D Fanned Campus & Academic Card Deck (Aperture + Deal Fan + Scroll 3D) -->
+      <div class="ce-fanned-stage" aria-label="جولة تفاعلية في مرافق المنصة والجامعة">
+        <div class="ce-fanned-deck is-dealing" id="ceFannedDeck">
+          <a href="firstYear.html" class="ce-fan-card">
+            <img src="iug-engineering.png" alt="مبنى كلية الهندسة بالجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+            <div class="ce-fan-scrim" aria-hidden="true"></div>
+            <div class="ce-fan-top">
+              <span class="ce-fan-cluster" aria-hidden="true">
+                <span><i class="fa-solid fa-cubes"></i></span>
+                <span><i class="fa-solid fa-microchip"></i></span>
+                <span><i class="fa-solid fa-laptop-code"></i></span>
+              </span>
+              <span class="ce-fan-tag">Y1–Y5</span>
+            </div>
+            <div class="ce-fan-body">
+              <strong>السنوات الدراسية</strong>
+              <small>المساقات من الأولى للخامسة</small>
+              <span class="ce-fan-action">تصفح المواد <i class="fa-solid fa-arrow-left"></i></span>
+            </div>
+          </a>
+
+          <a href="degree-tracker.html" class="ce-fan-card">
+            <img src="iug-main-building.jpg" alt="المبنى الرئيسي للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+            <div class="ce-fan-scrim" aria-hidden="true"></div>
+            <div class="ce-fan-top">
+              <span class="ce-fan-cluster" aria-hidden="true">
+                <span><i class="fa-solid fa-diagram-project"></i></span>
+                <span><i class="fa-solid fa-check"></i></span>
+              </span>
+              <span class="ce-fan-tag">167 / 136</span>
+            </div>
+            <div class="ce-fan-body">
+              <strong>شجرة الخطة</strong>
+              <small>متابعة الساعات والتخرج</small>
+              <span class="ce-fan-action">عرض الشجرة <i class="fa-solid fa-arrow-left"></i></span>
+            </div>
+          </a>
+
+          <a href="search.html" class="ce-fan-card is-focused">
+            <img src="iug-gate.jpg" alt="البوابة الرئيسية للجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+            <div class="ce-fan-scrim" aria-hidden="true"></div>
+            <div class="ce-fan-top">
+              <span class="ce-fan-cluster" aria-hidden="true">
+                <img src="engineering-logo.png" alt="" />
+                <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span><i class="fa-solid fa-bolt"></i></span>
+              </span>
+              <span class="ce-fan-tag">IUG · CE</span>
+            </div>
+            <div class="ce-fan-body">
+              <strong>البحث الشامل</strong>
+              <small>سلايدات، كتب، واختبارات</small>
+              <span class="ce-fan-action">ابحث الآن <i class="fa-solid fa-arrow-left"></i></span>
+            </div>
+          </a>
+
+          <a href="university-requirements.html" class="ce-fan-card">
+            <img src="iug-courtyard.jpg" alt="ساحات ومباني الجامعة الإسلامية بغزة" loading="eager" decoding="async" />
+            <div class="ce-fan-scrim" aria-hidden="true"></div>
+            <div class="ce-fan-top">
+              <span class="ce-fan-cluster" aria-hidden="true">
+                <span><i class="fa-solid fa-graduation-cap"></i></span>
+                <span><i class="fa-solid fa-book"></i></span>
+              </span>
+              <span class="ce-fan-tag">UNIV</span>
+            </div>
+            <div class="ce-fan-body">
+              <strong>متطلبات الجامعة</strong>
+              <small>الإجبارية والاختيارية</small>
+              <span class="ce-fan-action">استكشف <i class="fa-solid fa-arrow-left"></i></span>
+            </div>
+          </a>
+
+          <a href="study-tools.html" class="ce-fan-card">
+            <img src="iug-main-building.jpg" alt="كلية الهندسة والعمل الطلابي" loading="eager" decoding="async" />
+            <div class="ce-fan-scrim" aria-hidden="true"></div>
+            <div class="ce-fan-top">
+              <span class="ce-fan-cluster" aria-hidden="true">
+                <span><i class="fa-solid fa-brain"></i></span>
+                <span><i class="fa-solid fa-stopwatch"></i></span>
+                <span><i class="fa-solid fa-book-quran"></i></span>
+              </span>
+              <span class="ce-fan-tag">TOOLS</span>
+            </div>
+            <div class="ce-fan-body">
+              <strong>أدوات الدراسة</strong>
+              <small>بومودورو، سبورة، وملاحظات</small>
+              <span class="ce-fan-action">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural 3D Perspective Quick-Access Strip -->
+      <nav class="portal-destination-grid ce-perspective-dock" aria-label="أقسام المنصة">
+        <a class="portal-destination-card" href="firstYear.html"><i class="fa-solid fa-cubes"></i><span><b>السنوات الدراسية</b><small>المساقات من الأولى إلى الخامسة</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+        <a class="portal-destination-card" href="search.html"><i class="fa-solid fa-magnifying-glass"></i><span><b>البحث عن المواد</b><small>اعثر على المحاضرات والملفات</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+        <a class="portal-destination-card" href="degree-tracker.html"><i class="fa-solid fa-diagram-project"></i><span><b>الخطة الدراسية</b><small>تابع المتطلبات والتخرج</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+        <a class="portal-destination-card" href="study-tools.html"><i class="fa-solid fa-brain"></i><span><b>أدوات الدراسة</b><small>ملاحظات وتركيز وتنظيم</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+        <a class="portal-destination-card" href="schedule-builder.html"><i class="fa-solid fa-calendar-days"></i><span><b>صانع الجدول</b><small>نظّم محاضراتك ومختبراتك</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+        <a class="portal-destination-card" href="quran-wird.html"><i class="fa-solid fa-book-quran"></i><span><b>الورد القرآني</b><small>قراءة يومية وتدبر</small></span><i class="fa-solid fa-arrow-up-left-from-circle portal-card-arrow"></i></a>
+      </nav>
+
+      <!-- Bottom Telemetry Strip + Compact 10-Theme Studio Bar -->
+      <div class="ce-hero-bottom-bar">
+        <div class="portal-stats-row">
+          <span><b class="plan-hours-val-5year">5</b><b class="plan-hours-val-4year">4</b> سنوات دراسية</span>
+          <span><b class="plan-hours-val-5year">167</b><b class="plan-hours-val-4year">136</b> ساعة معتمدة</span>
+          <span><b>50+</b> مساق ومختبر</span>
+          <a href="#platform-home-hero">استكشف المنصة <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+
+        <div class="ce-theme-bar" aria-label="تخصيص العرض وألوان الواجهة">
+          <span class="ce-theme-bar-label"><i class="fa-solid fa-palette"></i> تخصيص العرض:</span>
           <div class="portal-swatches" aria-label="ألوان الواجهة">
             <button type="button" class="portal-theme-btn" data-theme="palette-dark" onclick="window.applyColorTheme('palette-dark')" aria-label="داكن" title="داكن"><span class="theme-preview-dots"><i style="background:#08101c"></i><i style="background:#3aa8e0"></i><i style="background:#2fc4a4"></i></span><small>داكن</small></button>
             <button type="button" class="portal-theme-btn" data-theme="palette-light" onclick="window.applyColorTheme('palette-light')" aria-label="فاتح" title="فاتح"><span class="theme-preview-dots"><i style="background:#eef3f9"></i><i style="background:#0068a9"></i><i style="background:#0e9384"></i></span><small>فاتح</small></button>
@@ -453,8 +469,7 @@
             <button type="button" class="portal-theme-btn" data-theme="palette-ocean" onclick="window.applyColorTheme('palette-ocean')" aria-label="المحيط" title="المحيط"><span class="theme-preview-dots"><i style="background:#031a1f"></i><i style="background:#2dd4bf"></i><i style="background:#7dd3fc"></i></span><small>المحيط</small></button>
           </div>
         </div>
-        <div class="portal-safe-note"><i class="fa-solid fa-shield-halved"></i> وصول مباشر وآمن للمحتوى الدراسي</div>
-      </aside>
+      </div>
     </div>
   </section>
 

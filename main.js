@@ -966,7 +966,7 @@
   };
 
   // ==========================================
-  // KINETIC WORD MORPH & 3D FANNED DECK PHYSICS
+  // KINETIC MATRIX WORD MORPH & 3D FANNED DECK PHYSICS
   // ==========================================
   function initKineticWordMorph() {
     const el = document.getElementById('ceKineticWord');
@@ -974,7 +974,39 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.dataset.kineticReady = 'true';
 
+    const glyphsAr = 'أبجدهوزحطيكلمنسعفصقرشتثخذضظغ01';
+    const glyphsEn = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ01#%';
     let index = 0;
+
+    function scrambleTo(targetWord, isEn) {
+      const pool = isEn ? glyphsEn : glyphsAr;
+      const len = targetWord.length;
+      const totalSteps = 10;
+      let step = 0;
+      el.classList.add('is-scrambling');
+
+      const timer = window.setInterval(() => {
+        step++;
+        const resolvedCount = Math.floor((step / totalSteps) * len);
+        let output = '';
+        for (let i = 0; i < len; i++) {
+          if (targetWord[i] === ' ') {
+            output += ' ';
+          } else if (i < resolvedCount || step >= totalSteps) {
+            output += targetWord[i];
+          } else {
+            output += pool[Math.floor(Math.random() * pool.length)];
+          }
+        }
+        el.textContent = output;
+        if (step >= totalSteps) {
+          window.clearInterval(timer);
+          el.textContent = targetWord;
+          el.classList.remove('is-scrambling');
+        }
+      }, 36);
+    }
+
     window.setInterval(() => {
       const isEn = document.documentElement.classList.contains('site-language-en');
       const raw = isEn ? el.dataset.wordsEn : el.dataset.wordsAr;
@@ -982,12 +1014,8 @@
       const words = raw.split('|').map((w) => w.trim()).filter(Boolean);
       if (words.length < 2) return;
       index = (index + 1) % words.length;
-      el.classList.add('is-morphing');
-      window.setTimeout(() => {
-        el.textContent = words[index];
-        el.classList.remove('is-morphing');
-      }, 220);
-    }, 2900);
+      scrambleTo(words[index], isEn);
+    }, 2800);
   }
 
   function initFannedCardDeck() {
@@ -995,6 +1023,22 @@
     if (!deck) return;
     const cards = Array.from(deck.querySelectorAll('.ce-fan-card'));
     if (!cards.length) return;
+
+    function triggerDealAnimation() {
+      deck.classList.add('is-aperture-open');
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          deck.classList.remove('is-dealing');
+        }, 70);
+      });
+    }
+
+    if (document.documentElement.classList.contains('ce-entry-pending')) {
+      window.addEventListener('ce-splash-finished', triggerDealAnimation, { once: true });
+      window.setTimeout(triggerDealAnimation, 3000);
+    } else {
+      triggerDealAnimation();
+    }
 
     cards.forEach((card) => {
       card.addEventListener('mouseenter', () => {
@@ -1009,17 +1053,53 @@
 
     deck.addEventListener('mouseleave', () => {
       cards.forEach((c, idx) => c.classList.toggle('is-focused', idx === 2));
-      deck.style.transform = '';
+      deck.style.setProperty('--tilt-x', '0deg');
+      deck.style.setProperty('--tilt-y', '0deg');
     });
 
-    if (window.matchMedia && !window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+    if (!isCoarse && !reducedMotion) {
       deck.addEventListener('mousemove', (e) => {
         const rect = deck.getBoundingClientRect();
         const xp = (e.clientX - rect.left) / rect.width - 0.5;
         const yp = (e.clientY - rect.top) / rect.height - 0.5;
-        deck.style.transform = `rotateX(${(-yp * 5).toFixed(2)}deg) rotateY(${(xp * 7).toFixed(2)}deg)`;
+        deck.style.setProperty('--tilt-x', `${(-yp * 6).toFixed(2)}deg`);
+        deck.style.setProperty('--tilt-y', `${(xp * 8).toFixed(2)}deg`);
       });
+
+      window.addEventListener('scroll', () => {
+        const ratio = Math.min(1.5, Math.max(0, window.scrollY / 420));
+        deck.style.setProperty('--scroll-spread', ratio.toFixed(3));
+      }, { passive: true });
     }
+  }
+
+  function initCursorSpotlightsAndProgress() {
+    const nav = document.querySelector('.unified-navbar');
+    if (nav && !nav.querySelector('.ce-scroll-progress')) {
+      const bar = document.createElement('span');
+      bar.className = 'ce-scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      nav.appendChild(bar);
+      const updateBar = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+      };
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+    }
+
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target.closest?.('a.subject-card, .tool-suite-card, .domain-interactive-card, .community-card-item, .req-card, .search-result-card, .tracker-course-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
   }
 
   function initBackToTop() {
@@ -1098,6 +1178,7 @@
     init3DParallaxTilt();
     initKineticWordMorph();
     initFannedCardDeck();
+    initCursorSpotlightsAndProgress();
     initBackToTop();
 
     // Keep already-open pages on the same palette and study plan when it changes in another tab.
