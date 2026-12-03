@@ -33,36 +33,80 @@
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: .06 });
   function scan(root) {
-    (root || document).querySelectorAll(SEL).forEach(function (el) {
-      if (el.classList.contains('px-rv')) return;
-      var r = el.getBoundingClientRect();
+    if (!root || root.nodeType !== 1) return;
+    var els = root.matches && root.matches(SEL) ? [root] : [];
+    if (root.querySelectorAll) {
+      var found = root.querySelectorAll(SEL);
+      for (var i = 0; i < found.length; i++) els.push(found[i]);
+    }
+    var toReveal = [];
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (el.classList.contains('px-rv')) continue;
       el.classList.add('px-rv');
-      if (r.top < innerHeight && r.bottom > 0) { el.classList.add('px-in'); return; }
-      io.observe(el);
-    });
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) toReveal.push(el);
+      else io.observe(el);
+    }
+    for (var k = 0; k < toReveal.length; k++) toReveal[k].classList.add('px-in');
   }
   function boot() {
-    scan();
-    var pend = false;
-    new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; scan(); }, 120); }).observe(document.body, { childList: true, subtree: true });
+    scan(document.body);
+    var queue = [], raf = 0;
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1) queue.push(added[j]);
+        }
+      }
+      if (queue.length && !raf) {
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var batch = queue.splice(0);
+          for (var k = 0; k < batch.length; k++) scan(batch[k]);
+        });
+      }
+    }).observe(document.body, { childList: true, subtree: true });
   }
   /* v8: in English mode, right-aligned text (authored for RTL) becomes left-aligned */
-  var KEEP = '.mushaf-text-content,.tafseer-verses-list,.tadabbur-intro-text,.benefits-list,.tafseer-points-list,.purpose-text,.subject-name-ar,.basmalah-container,.surah-title-text,.header-ayah-text,.pxh__mk,script,style';
-  function fixAlign() {
+  var KEEP = '.mushaf-text-content,.tafseer-verses-list,.tadabbur-intro-text,.benefits-list,.tafseer-points-list,.purpose-text,.subject-name-ar,.basmalah-container,.surah-title-text,.header-ayah-text,.pxh__mk';
+  var TX_SEL = 'p,li,h1,h2,h3,h4,span,a,div,td,th,label,small,b,strong';
+  function fixAlign(root) {
     var en = document.body.classList.contains('site-language-en');
-    var marked = document.querySelectorAll('.px-ta-l');
-    if (!en) { for (var i = 0; i < marked.length; i++) marked[i].classList.remove('px-ta-l'); return; }
-    var all = document.body.getElementsByTagName('*');
-    for (var j = 0; j < all.length; j++) {
-      var e = all[j]; if (e.classList.contains('px-ta-l')) continue;
-      var ta = getComputedStyle(e).textAlign;
-      if ((ta === 'right' || ta === '-webkit-right') && !e.closest(KEEP)) e.classList.add('px-ta-l');
+    if (!en) {
+      var marked = document.querySelectorAll('.px-ta-l');
+      for (var i = 0; i < marked.length; i++) marked[i].classList.remove('px-ta-l');
+      return;
     }
+    var scope = (root && root.querySelectorAll) ? root : document.body;
+    var els = scope.querySelectorAll(TX_SEL);
+    var hits = [];
+    for (var j = 0; j < els.length; j++) {
+      var e = els[j];
+      if (e.classList.contains('px-ta-l') || e.closest(KEEP)) continue;
+      var ta = getComputedStyle(e).textAlign;
+      if (ta === 'right' || ta === '-webkit-right') hits.push(e);
+    }
+    for (var k = 0; k < hits.length; k++) hits[k].classList.add('px-ta-l');
   }
   function bootAlign() {
-    var t = null; var run = function () { clearTimeout(t); t = setTimeout(fixAlign, 160); };
-    new MutationObserver(run).observe(document.body, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
-    run();
+    var t = null, childObs = null;
+    function syncChildObs() {
+      var en = document.body.classList.contains('site-language-en');
+      if (en && !childObs) {
+        childObs = new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { fixAlign(document.body); }, 180); });
+        childObs.observe(document.body, { childList: true, subtree: true });
+      } else if (!en && childObs) {
+        childObs.disconnect(); childObs = null;
+      }
+    }
+    new MutationObserver(function () {
+      syncChildObs();
+      clearTimeout(t); t = setTimeout(function () { fixAlign(document.body); }, 80);
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    syncChildObs();
+    if (document.body.classList.contains('site-language-en')) fixAlign(document.body);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); bootAlign(); }); else { boot(); bootAlign(); }
 })();

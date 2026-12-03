@@ -180,19 +180,37 @@
     }
   }
 
-  function run(root) { try { emblems(root); emoji(root); } catch (e) { /* never break the page */ } }
+  var selfMutating = false;
+  function run(root) {
+    if (!root || root.nodeType !== 1) return;
+    selfMutating = true;
+    try { emblems(root); emoji(root); } catch (e) { /* never break the page */ }
+    selfMutating = false;
+  }
   function boot() {
     try { heroes(); } catch (e) {}
     run(document.body);
-    var pending = false;
+    var queue = [], pending = false;
     new MutationObserver(function (muts) {
-      if (pending) return;
+      if (selfMutating) return;
       for (var i = 0; i < muts.length; i++) {
         var t = muts[i].target;
         if (t.nodeType === 1 && (t.closest && (t.closest('#app') || t.closest('.pxl')))) continue;
-        if (muts[i].addedNodes.length) { pending = true; break; }
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1 && !added[j].classList.contains('px-emo') && !added[j].classList.contains('px-emb')) {
+            queue.push(added[j]);
+          }
+        }
       }
-      if (pending) requestAnimationFrame(function () { pending = false; run(document.body); });
+      if (queue.length && !pending) {
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          var batch = queue.splice(0);
+          for (var k = 0; k < batch.length; k++) run(batch[k]);
+        });
+      }
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

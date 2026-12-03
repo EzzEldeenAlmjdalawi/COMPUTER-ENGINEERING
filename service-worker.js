@@ -3,12 +3,30 @@
  * Offline Cache & High-Speed Asset Acceleration
  */
 
-const CACHE_NAME = 'ce-iug-pwa-v33';
+const CACHE_NAME = 'ce-iug-pwa-v34';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './assets/px.css',
+  './assets/px-theme.css',
+  './assets/px-chrome.css',
+  './assets/px-chrome.js',
+  './assets/px-motion.js',
+  './assets/px-loader.css',
+  './assets/px-loader.js',
+  './assets/px-media.js',
+  './assets/sx.js',
+  './assets/fonts.css',
+  './assets/fa/css/all.min.css',
+  './assets/fa/webfonts/fa-solid-900.woff2',
+  './assets/fa/webfonts/fa-brands-400.woff2',
+  './assets/fonts/Vazirmatn-300-800-arabic.woff2',
+  './assets/fonts/Zain-800-arabic.woff2',
+  './assets/fonts/Zain-700-arabic.woff2',
   './assets/brand/iug-eng-logo.png',
+  './assets/brand/code-nexus-mark.png',
+  './assets/img/art/hero.webp',
   './index.css',
   './main.js',
   './subjects-data.js',
@@ -85,30 +103,42 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch Strategy: Network First, Fallback to Cache
+// Fetch Strategy: Stale-While-Revalidate for static assets, Network-First for HTML navigations
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  if (isHtml) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Static CSS, JS, fonts, SVG, WebP, PNG: serve instantly from cache and refresh in background
   event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(req).then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.status === 200) cache.put(req, res.clone());
+            return res;
+          })
+          .catch(() => cached);
+        return cached || net;
       })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
-            return caches.match('/index.html');
-          }
-        });
-      })
+    )
   );
 });

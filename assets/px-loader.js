@@ -1,7 +1,15 @@
-/* Boot loader — plays on every page load (v4). Design by Code Nexus */
+/* Boot loader — fast first/reload intro, instant navigation (v4). Design by Code Nexus */
 (function () {
   'use strict';
   var root = document.documentElement;
+  var isReload = false;
+  try {
+    var nav = performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    isReload = !!(nav && nav.type === 'reload');
+    if (sessionStorage.getItem('px_loader_done') === '1' && !isReload) {
+      root.classList.remove('ce-entry-pending');
+    }
+  } catch (_) {}
   if (!root.classList.contains('ce-entry-pending')) { var old = document.getElementById('pxLoader'); if (old) old.remove(); return; }
   var me = document.currentScript || document.querySelector('script[src*="px-loader.js"]');
   var base = me ? me.getAttribute('src').replace(/assets\/px-loader\.js.*$/, '') : '';
@@ -13,7 +21,7 @@
     document.body.insertBefore(el, document.body.firstChild);
   }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DUR = reduce ? 900 : 3200;
+  var DUR = reduce ? 450 : 1450;
   var pct = el.querySelector('#pxlPct'), bar = el.querySelector('#pxlBar'), arc = el.querySelector('#pxlArc');
   var steps = Array.prototype.slice.call(el.querySelectorAll('#pxlSteps li'));
   var date = el.querySelector('#pxlDate');
@@ -22,6 +30,7 @@
   var marks = [0, 24, 52, 80];
   var t0 = null, done = false;
   function frame(now) {
+    if (done) return;
     if (t0 === null) t0 = now;
     var r = Math.min(1, (now - t0) / DUR);
     var v = Math.round((r < .5 ? 2 * r * r : 1 - Math.pow(-2 * r + 2, 2) / 2) * 100);
@@ -31,16 +40,18 @@
       li.classList.toggle('is-active', v >= marks[i] && v < next);
       li.classList.toggle('is-done', v >= next || (i === steps.length - 1 && v >= 100));
     });
-    if (r < 1) requestAnimationFrame(frame); else finish();
+    if (r < 1) requestAnimationFrame(frame); else finish(false);
   }
-  function finish() {
+  function finish(instant) {
     if (done) return; done = true;
+    try { sessionStorage.setItem('px_loader_done', '1'); } catch (_) {}
     setTimeout(function () {
       el.classList.add('is-leaving');
       root.classList.remove('ce-entry-pending'); root.removeAttribute('aria-busy');
-      setTimeout(function () { el.remove(); }, 900);
-    }, reduce ? 50 : 350);
+      setTimeout(function () { el.remove(); }, 750);
+    }, instant ? 0 : (reduce ? 30 : 120));
   }
+  el.addEventListener('click', function () { finish(true); });
   requestAnimationFrame(frame);
-  setTimeout(finish, DUR + 2500);
+  setTimeout(function () { finish(false); }, DUR + 1200);
 })();

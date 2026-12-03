@@ -4,9 +4,11 @@
   <script>
     (function () {
       try {
-        if (location.search.indexOf('nosplash') === -1) {
+        var nav = performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var seen = sessionStorage.getItem('px_loader_done') === '1';
+        if (location.search.indexOf('nosplash') === -1 && (!seen || (nav && nav.type === 'reload'))) {
           document.documentElement.classList.add('ce-entry-pending');
-          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 9000);
+          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 5000);
         }
       } catch (_) {}
     })();
@@ -14,8 +16,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Study Tools – IUG Computer Engineering</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <style>
     :root {

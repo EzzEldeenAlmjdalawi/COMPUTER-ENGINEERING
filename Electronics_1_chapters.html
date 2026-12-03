@@ -5,9 +5,11 @@
     (function () {
       try {
         if (!localStorage.getItem('ui-theme')) localStorage.setItem('ui-theme', 'palette-light');
-        if (location.search.indexOf('nosplash') === -1) {
+        var nav = performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var seen = sessionStorage.getItem('px_loader_done') === '1';
+        if (location.search.indexOf('nosplash') === -1 && (!seen || (nav && nav.type === 'reload'))) {
           document.documentElement.classList.add('ce-entry-pending');
-          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 9000);
+          setTimeout(function () { document.documentElement.classList.remove('ce-entry-pending'); }, 5000);
         }
       } catch (_) {}
     })();
