@@ -335,9 +335,9 @@
       .subject-sidebar { max-height: 220px; }
       .note-editor { min-height: 50vh; }
 
-      /* Whiteboard full height on mobile — container clips, scroll-wrapper scrolls */
-      .wb-container { height: calc(100vh - 120px); min-height: 400px; border-radius: 10px; }
-      /* canvas area slightly narrower tall target on small screens */
+      /* Whiteboard compact on mobile so user can scroll both canvas and outer page */
+      .wb-container { height: min(62vh, 460px); min-height: 330px; border-radius: 10px; }
+      /* canvas area tall scrollable target */
       .wb-canvas-area { min-height: 1600px; }
 
       /* Toolbar scrollable on mobile */
@@ -515,6 +515,7 @@
       <div class="wb-toolbar">
         <div class="wb-toolbar-group">
           <span class="wb-label">الأداة</span>
+          <button class="wb-tool-btn" :class="{active: wbTool===null}"       @click="wbTool = null" title="تمرير وتحريك الصفحة">✋ تمرير</button>
           <button class="wb-tool-btn" :class="{active: wbTool==='pen'}"    @click="wbTool = wbTool==='pen' ? null : 'pen'">✏️ قلم</button>
           <button class="wb-tool-btn" :class="{active: wbTool==='eraser'}" @click="wbTool = wbTool==='eraser' ? null : 'eraser'">🧹 ممحاة</button>
           <button class="wb-tool-btn" :class="{active: wbTool==='line'}"   @click="wbTool = wbTool==='line' ? null : 'line'">╱ خط</button>
@@ -557,8 +558,8 @@
           :class="['tool-'+wbTool, isDragging ? 'dragging' : '']"
           ref="canvasArea"
           @mousedown="startDraw" @mousemove="onMove" @mouseup="endDraw" @mouseleave="endDraw"
-          @touchstart.prevent="onTouchStart" @touchmove="onTouchMove" @touchend.prevent="onTouchEnd"
-          @wheel.prevent="onWheel">
+          @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd"
+          @wheel="onWheel">
           <!-- Overlay image (positioned via CSS transform) -->
           <img v-if="hasImage" ref="overlayImg" class="wb-overlay-img"
             :src="imgSrc"
@@ -740,13 +741,14 @@ createApp({
 
     const CANVAS_HEIGHT = 1600; // tall scrollable canvas
 
-    // When a tool is active → block scroll on canvas so touch draws
-    // When no tool → allow scroll freely
-    watch(wbTool, (tool) => {
-      if (wbCanvas.value) {
-        wbCanvas.value.style.touchAction = tool ? 'none' : 'auto';
-      }
-    });
+    // When a drawing tool is active → block single-touch scroll on canvas so touch draws
+    // When scroll mode (wbTool === null) → allow vertical/horizontal scrolling freely
+    function syncTouchAction(tool) {
+      const mode = tool ? 'none' : 'pan-x pan-y';
+      if (wbCanvas.value) wbCanvas.value.style.touchAction = mode;
+      if (canvasArea.value) canvasArea.value.style.touchAction = mode;
+    }
+    watch(wbTool, syncTouchAction);
 
     function initCanvas() {
       nextTick(() => {
@@ -755,6 +757,7 @@ createApp({
         ctx = canvas.getContext('2d');
         canvas.width  = area.clientWidth  || 900;
         canvas.height = CANVAS_HEIGHT;
+        syncTouchAction(wbTool.value);
         undoStack.length = 0;
         loadPageOnCanvas();
       });
@@ -855,38 +858,50 @@ createApp({
     // ── Wheel zoom for image ──
     function onWheel(e) {
       if (!hasImage.value || wbTool.value!=='moveImg') return;
+      e.preventDefault();
       const delta = e.deltaY > 0 ? 0.9 : 1.1;
       imgScale.value = Math.min(8, Math.max(0.1, imgScale.value * delta));
     }
 
-    // ── Touch events (draw + pinch zoom) ──
+    // ── Touch events (draw + pinch zoom + native scroll when unlocked) ──
     let touch1=null, touch2=null, initPinchDist=0, initScale=1;
 
     function onTouchStart(e) {
+      if (!wbTool.value) return;
       if (e.touches.length===2) {
-        // Pinch start
-        touch1=e.touches[0]; touch2=e.touches[1];
-        initPinchDist = Math.hypot(touch2.clientX-touch1.clientX, touch2.clientY-touch1.clientY);
-        initScale = imgScale.value;
+        if (wbTool.value==='moveImg' && hasImage.value) {
+          e.preventDefault();
+          touch1=e.touches[0]; touch2=e.touches[1];
+          initPinchDist = Math.hypot(touch2.clientX-touch1.clientX, touch2.clientY-touch1.clientY);
+          initScale = imgScale.value;
+        } else {
+          // Two-finger gesture with pen/shape tool cancels stroke so user can scroll cleanly
+          drawing = false;
+        }
         return;
       }
-      const t=e.touches[0];
-      startDraw({clientX:t.clientX, clientY:t.clientY});
+      if (e.touches.length===1) {
+        e.preventDefault();
+        const t=e.touches[0];
+        startDraw({clientX:t.clientX, clientY:t.clientY});
+      }
     }
     function onTouchMove(e) {
-      if (wbTool.value) e.preventDefault();
-      if (e.touches.length===2 && hasImage.value) {
-        // Pinch zoom
-        const t1=e.touches[0], t2=e.touches[1];
-        const dist = Math.hypot(t2.clientX-t1.clientX, t2.clientY-t1.clientY);
-        imgScale.value = Math.min(8, Math.max(0.1, initScale*(dist/initPinchDist)));
-        // Pan: midpoint delta
-        const mx=(t1.clientX+t2.clientX)/2, my=(t1.clientY+t2.clientY)/2;
-        const om=(touch1.clientX+touch2.clientX)/2, omy=(touch1.clientY+touch2.clientY)/2;
-        imgX.value += mx-om; imgY.value += my-omy;
-        touch1=t1; touch2=t2;
+      if (!wbTool.value) return;
+      if (e.touches.length===2) {
+        if (wbTool.value==='moveImg' && hasImage.value && touch1 && touch2) {
+          e.preventDefault();
+          const t1=e.touches[0], t2=e.touches[1];
+          const dist = Math.hypot(t2.clientX-t1.clientX, t2.clientY-t1.clientY);
+          imgScale.value = Math.min(8, Math.max(0.1, initScale*(dist/initPinchDist)));
+          const mx=(t1.clientX+t2.clientX)/2, my=(t1.clientY+t2.clientY)/2;
+          const om=(touch1.clientX+touch2.clientX)/2, omy=(touch1.clientY+touch2.clientY)/2;
+          imgX.value += mx-om; imgY.value += my-omy;
+          touch1=t1; touch2=t2;
+        }
         return;
       }
+      e.preventDefault();
       const t=e.touches[0];
       if (wbTool.value==='moveImg' && isDragging.value) {
         imgX.value += t.clientX - lastX; imgY.value += t.clientY - lastY;
@@ -898,7 +913,7 @@ createApp({
     }
     function onTouchEnd(e) {
       touch2=null;
-      if (e.touches.length===0) { endDraw(); syncImgToPage(); savePagesToStorage(); }
+      if (e.touches.length===0 && wbTool.value) { endDraw(); syncImgToPage(); savePagesToStorage(); }
     }
 
     // ── Image actions ──

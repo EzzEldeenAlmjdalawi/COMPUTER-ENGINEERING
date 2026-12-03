@@ -10,6 +10,9 @@
     'كويزات وأسئلة تدريبية (مهمة جداً)': 'Interactive Quizzes (Very Important)',
 
     'Dr. Mohammed Al-Hanjouri (محاضرات جديدة بايثون)': 'Dr. Mohammed Al-Hanjouri (New lectures - Python)',
+    'Dr. Ayman Maliha (محاضرات التعلم العميق - يوتيوب)': 'Dr. Ayman Maliha (Deep Learning Lectures - YouTube)',
+    '✋ تمرير': '✋ Scroll',
+    'تمرير وتحريك الصفحة': 'Scroll and pan page',
     'Dr. Mohammed Al-Hanjouri (المحاضرات الجديدة)': 'Dr. Mohammed Al-Hanjouri (New lectures)',
     'Programming Fundamentals Lectures': 'Programming Fundamentals Lectures',
     'محاضرات أساسيات البرمجة': 'Programming Fundamentals Lectures',
