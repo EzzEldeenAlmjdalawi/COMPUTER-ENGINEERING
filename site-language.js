@@ -222,30 +222,36 @@
     }
     let preferred = 'ar';
     try { preferred = localStorage.getItem('site-language') || 'ar'; } catch (_) {}
-    apply(preferred);
     const observer = new MutationObserver(records => {
-      if (updating) return;
+      if (updating || language !== 'en') return;
       records.forEach(record => {
         if (record.type === 'characterData') {
           const changed = record.target;
           if (changed.nodeType === Node.TEXT_NODE && /[\u0600-\u06ff]/.test(changed.nodeValue || '')) {
             savedText.set(changed, changed.nodeValue);
-            if (language === 'en') toggleText(changed);
+            toggleText(changed);
           }
           return;
         }
         record.addedNodes.forEach(added => {
-        if (added.nodeType === Node.TEXT_NODE) { if (language === 'en') toggleText(added); }
+        if (added.nodeType === Node.TEXT_NODE) { toggleText(added); }
         else if (added.nodeType === Node.ELEMENT_NODE) {
           const walk = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
           let text;
-          while ((text = walk.nextNode())) if (language === 'en') toggleText(text);
-          if (language === 'en') translateAttributes();
+          while ((text = walk.nextNode())) toggleText(text);
+          translateAttributes();
         }
         });
       });
     });
-    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    function syncObserver(lang) {
+      observer.disconnect();
+      if (lang === 'en') observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    }
+    const toggleBtn = document.querySelector('.site-language-toggle');
+    if (toggleBtn) toggleBtn.addEventListener('click', () => syncObserver(language));
+    apply(preferred);
+    syncObserver(preferred);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();

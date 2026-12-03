@@ -248,7 +248,57 @@
   function closePal() { ps.classList.remove('is-open'); ps.setAttribute('aria-hidden', 'true'); root.classList.remove('pxm-lock'); }
   window.pxOpenSearch = openPal;
 
+  function updatePrintHeader() {
+    var head = document.getElementById('pxPrintHead');
+    if (!head) return;
+    var isEn = document.body.classList.contains('site-language-en');
+    var uniEl = head.querySelector('.px-print-head__uni');
+    var deptEl = head.querySelector('.px-print-head__dept');
+    var titleEl = document.getElementById('pxPrintTitle');
+    var dateEl = document.getElementById('pxPrintDate');
+    if (uniEl) uniEl.textContent = isEn ? 'Islamic University of Gaza · Faculty of Engineering' : 'الجامعة الإسلامية بغزة · كلية الهندسة';
+    if (deptEl) deptEl.textContent = isEn ? 'Computer Engineering Department' : 'قسم هندسة الحاسوب';
+    if (titleEl) {
+      var activeTab = document.querySelector('.gpa-tab-btn.active');
+      var h1 = document.querySelector('.gpa-hero-title, .final-hero-title, .schedule-hero-title, .tracker-hero-title, main h1, h1');
+      var raw = activeTab ? activeTab.textContent : (h1 ? h1.textContent : document.title.split('—')[0].split('|')[0]);
+      raw = raw.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim();
+      titleEl.textContent = raw;
+    }
+    if (dateEl) {
+      try {
+        dateEl.textContent = (isEn ? 'Printed: ' : 'تاريخ الطباعة: ') + new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        dateEl.textContent = new Date().toLocaleDateString();
+      }
+    }
+  }
+
   function boot() {
+    var chromeScript = document.querySelector('script[src*="px-chrome.js"]');
+    var assetBase = chromeScript ? chromeScript.getAttribute('src').replace(/px-chrome\.js.*$/, '') : 'assets/';
+    var printHead =
+      '<header class="px-print-head" id="pxPrintHead" aria-hidden="true">' +
+        '<div class="px-print-head__brand">' +
+          '<img class="px-print-head__logo" src="' + assetBase + 'brand/iug-eng-logo.png" alt="كلية الهندسة - الجامعة الإسلامية بغزة">' +
+          '<div class="px-print-head__titles">' +
+            '<div class="px-print-head__uni">الجامعة الإسلامية بغزة · كلية الهندسة</div>' +
+            '<div class="px-print-head__dept">قسم هندسة الحاسوب</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="px-print-head__meta">' +
+          '<div class="px-print-head__doc" id="pxPrintTitle"></div>' +
+          '<div class="px-print-head__date" id="pxPrintDate"></div>' +
+        '</div>' +
+      '</header>';
+    var mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.insertAdjacentHTML('afterbegin', printHead);
+    } else {
+      document.body.insertAdjacentHTML('afterbegin', printHead);
+    }
+    updatePrintHeader();
+    window.addEventListener('beforeprint', updatePrintHeader);
     document.body.insertAdjacentHTML('beforeend', foot + menu + pal);
     top = document.getElementById('pxtop'); pm = document.getElementById('pxm'); ps = document.getElementById('pxs');
     pm.querySelector('.pxm__fab').addEventListener('click', function () { pm.classList.contains('is-open') ? closeMenu() : openMenu(); });
@@ -283,6 +333,27 @@
       hero.addEventListener('input', function () { var v = hero.value; hero.value = ''; openPal(v); });
     }
     window.addEventListener('resize', function () { if (pm.classList.contains('is-open')) placeBurst(); });
+
+    // Speculative instant prefetch on hover/touchstart for internal .html links
+    var prefetched = Object.create(null), prefetchCount = 0;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    function prefetchLink(e) {
+      if (saveData || prefetchCount >= 18) return;
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(?:mailto:|javascript:|tel:|https?:)/i.test(href)) {
+        if (!href || href.indexOf(location.origin) !== 0) return;
+      }
+      var clean = href.split('#')[0];
+      if (!clean || prefetched[clean] || clean === file) return;
+      prefetched[clean] = 1; prefetchCount++;
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.as = 'document'; l.href = clean;
+      document.head.appendChild(l);
+    }
+    document.addEventListener('pointerenter', prefetchLink, { capture: true, passive: true });
+    document.addEventListener('touchstart', prefetchLink, { capture: true, passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

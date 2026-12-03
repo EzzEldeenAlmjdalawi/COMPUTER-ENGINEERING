@@ -400,33 +400,113 @@
 
 /* Print Styles */
 @media print {
-  .unified-navbar,
-  .desktop-subnav,
+  .final-hero-box,
   .final-btn-row,
-  .footer-full,
-  .floating-pomodoro-pill,
+  .final-card-header > div,
+  .final-card-header > span,
+  .final-card > p,
+  .calc-mode-switch,
   .mode-switch-btn,
+  .final-preset-chips,
   .saved-course-del,
-  .final-form-group {
+  .final-form-group,
+  button {
     display: none !important;
   }
 
   body {
     background: #FFFFFF !important;
-    color: #000000 !important;
+    color: #1C1F1B !important;
   }
 
-  .final-card,
-  .final-result-box,
+  .final-calc-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .final-calc-grid {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* When saved semester courses exist, print only the clean course goals table */
+  .final-calc-grid:has(.saved-course-card) > section:first-child {
+    display: none !important;
+  }
+
+  /* When printing a quick single-course calculation without saved rows, hide empty form title */
+  .final-calc-grid > section:first-child .final-card-header {
+    display: none !important;
+  }
+
+  .final-card {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .final-card-header {
+    border-bottom: 1.5px solid #1F4D3A !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .final-card-title {
+    color: #1F4D3A !important;
+    font-size: 12pt !important;
+  }
+
+  .final-result-box {
+    border: 1.5px solid #1F4D3A !important;
+    border-radius: 8px !important;
+    background: #F6F9F7 !important;
+    box-shadow: none !important;
+    color: #1C1F1B !important;
+    padding: 14px !important;
+    break-inside: avoid;
+  }
+
+  .saved-courses-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    border: 1px solid #C8D2CB !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+
   .saved-course-card {
-    border: 1px solid #CCCCCC !important;
+    border: none !important;
+    border-bottom: 1px solid #D4DDD7 !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
-    color: #000000 !important;
+    color: #1C1F1B !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  .final-hero-title,
+  .saved-course-card:nth-child(even) {
+    background: #F8FAF9 !important;
+  }
+
+  .saved-course-card:last-child {
+    border-bottom: none !important;
+  }
+
   .saved-course-name {
-    color: #000000 !important;
+    color: #1C1F1B !important;
+    font-size: 10.5pt !important;
+  }
+
+  .saved-course-meta {
+    color: #4A5448 !important;
+    font-size: 8.5pt !important;
   }
 }

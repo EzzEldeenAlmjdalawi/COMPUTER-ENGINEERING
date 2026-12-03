@@ -482,3 +482,110 @@ html body.site-language-en:not(#x) .pxh__yt:hover, html body.site-language-en:no
 .pxh__name{min-width:0;overflow:hidden}
 .pxh__name b, .pxh__name small{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){body.site-language-en .pxh__name b{font-size:.98rem} body.site-language-en .pxh__name small{display:none}}
+
+/* Official Print Letterhead & Global Print Cleanup */
+.px-print-head{display:none}
+
+@media print {
+  @page { margin: 1.2cm; }
+
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #1C1F1B !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body::before, body::after,
+  #pxh, #pxf, #pxm, #pxtop, #pxs, #pxLoader,
+  .px-tban, .px-yart, .px-sart,
+  .unified-navbar, .desktop-subnav, .engineering-footer, .footer-full,
+  .collapsible-sidebar, #globalSidebar, #sidebarBackdrop, .sidebar-backdrop,
+  .ce-modal-backdrop, .floating-pomodoro-pill, .floating-back-to-top,
+  #pwaInstallBanner, .mobile-bottom-nav, .px-toast {
+    display: none !important;
+  }
+
+  body.pxc-inner, body.pxc-home {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  main, .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .px-print-head {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 0 12px 0;
+    margin: 0 0 16px 0;
+    border-bottom: 2.5px solid #1F4D3A;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .px-print-head__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .px-print-head__logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .px-print-head__uni {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #1F4D3A;
+    line-height: 1.25;
+  }
+  .px-print-head__dept {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #4A5448;
+    margin-top: 2px;
+  }
+  .px-print-head__meta {
+    text-align: left;
+    flex-shrink: 0;
+  }
+  body.site-language-en .px-print-head__meta {
+    text-align: right;
+  }
+  .px-print-head__doc {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #1C1F1B;
+  }
+  .px-print-head__date {
+    font-size: 8.5pt;
+    color: #5C635A;
+    margin-top: 3px;
+  }
+
+  .px-rv {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .subject-card {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+    break-inside: avoid;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    border: 1px solid #D4D8D2 !important;
+  }
+}

@@ -524,95 +524,166 @@
 
 @media print {
   @page {
-    margin: 1cm;
+    margin: 1.1cm;
     size: A4 portrait;
   }
 
   body {
     background: #FFFFFF !important;
-    color: #000000 !important;
-    font-size: 10pt !important;
+    color: #1C1F1B !important;
+    font-size: 9.5pt !important;
   }
 
-  .unified-navbar,
-  .desktop-subnav,
   .gpa-hero-header,
   .gpa-mode-tabs,
   .actions-col,
   .sem-fill-btn,
+  .sem-calc-header .fa-chevron-down,
   .quick-btn-group,
-  .engineering-footer,
-  .sidebar-backdrop,
-  .collapsible-sidebar,
-  .modal-overlay,
-  .theme-toggle-btn,
   .gpa-btn-solid,
   .gpa-btn-outline,
   .gpa-instructions-note,
+  .whatif-prev-box,
+  .whatif-courses-header > div p,
+  .cw-table-header > div p,
+  .gpa-summary-card > div:last-child,
   button {
     display: none !important;
   }
 
-  .gpa-content-area {
+  .gpa-main-content {
     width: 100% !important;
     max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  .gpa-summary-card {
+  .gpa-summary-card,
+  .whatif-result-banner,
+  .cw-summary-banner {
     position: static !important;
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: nowrap !important;
     justify-content: space-around !important;
-    border: 2px solid #000000 !important;
-    border-radius: 8px !important;
-    background: #FFFFFF !important;
+    align-items: center !important;
+    border: 1.5px solid #1F4D3A !important;
+    border-radius: 6px !important;
+    background: #F6F9F7 !important;
     box-shadow: none !important;
-    margin-bottom: 20px !important;
-    padding: 12px !important;
+    margin-bottom: 14px !important;
+    padding: 10px 14px !important;
     page-break-inside: avoid;
+    break-inside: avoid;
   }
 
-  .gpa-summary-card * {
-    color: #000000 !important;
+  .gpa-summary-card *,
+  .whatif-result-banner *,
+  .cw-summary-banner * {
+    color: #1C1F1B !important;
   }
 
-  .gpa-table-scroll-wrap {
+  .sum-big-number,
+  .w-number,
+  .cw-big-stat {
+    color: #1F4D3A !important;
+    font-size: 18pt !important;
+  }
+
+  .whatif-courses-box,
+  .cw-table-card,
+  .sem-calc-box {
+    border: 1px solid #C8D2CB !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    margin-bottom: 12px !important;
+    padding: 0 !important;
     overflow: visible !important;
-    width: 100% !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
-  .gpa-table {
+  .whatif-courses-box,
+  .cw-table-card {
+    padding: 10px 12px !important;
+  }
+
+  .sem-calc-header {
+    background: #F1F6F3 !important;
+    border-bottom: 1px solid #C8D2CB !important;
+    padding: 7px 12px !important;
+    min-height: auto !important;
+  }
+
+  .sem-num-badge {
+    background: #1F4D3A !important;
+    color: #FFFFFF !important;
+  }
+
+  .sem-live-gpa strong {
+    color: #1F4D3A !important;
+  }
+
+  .sem-calc-body {
+    display: block !important;
+    overflow: visible !important;
+    padding: 6px 10px 10px !important;
+  }
+
+  .courses-table {
     width: 100% !important;
+    min-width: 0 !important;
     border-collapse: collapse !important;
     page-break-inside: auto;
   }
 
-  .gpa-table th,
-  .gpa-table td {
-    padding: 4px 6px !important;
-    border: 1px solid #94A3B8 !important;
-    color: #000000 !important;
-    font-size: 9pt !important;
+  .courses-table th,
+  .courses-table td {
+    padding: 4px 7px !important;
+    border: 1px solid #D4DDD7 !important;
+    color: #1C1F1B !important;
+    font-size: 8.5pt !important;
   }
 
-  .gpa-table tr {
+  .courses-table th {
+    background: #F6F9F7 !important;
+    color: #1F4D3A !important;
+    font-weight: 800 !important;
+  }
+
+  .courses-table th:last-child,
+  .courses-table td:last-child {
+    display: none !important;
+  }
+
+  .courses-table tr {
     page-break-inside: avoid;
+    break-inside: avoid;
   }
 
-  .grade-input {
+  .grade-input,
+  .prev-input,
+  .hypo-name-input {
     border: none !important;
     background: transparent !important;
-    color: #000000 !important;
-    font-weight: bold !important;
-    font-size: 9.5pt !important;
-    width: auto !important;
-    text-align: center !important;
+    box-shadow: none !important;
+    color: #1C1F1B !important;
+    font-weight: 700 !important;
+    font-size: 9pt !important;
+    width: 100% !important;
+    padding: 0 !important;
+    min-height: auto !important;
   }
 
-  .sem-accordion-body {
-    display: block !important;
+  .grade-input::placeholder {
+    color: transparent !important;
+  }
+
+  .weighted-value,
+  .equiv-grade-chip {
+    color: #1F4D3A !important;
+    background: transparent !important;
   }
 }
 

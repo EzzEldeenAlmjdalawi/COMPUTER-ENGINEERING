@@ -339,25 +339,61 @@
 
 /* Print Styles */
 @media print {
-  .unified-navbar,
-  .desktop-subnav,
+  .tracker-hero-box,
+  .degree-plan-switcher-wrap,
   .tracker-filter-bar,
-  .footer-full,
-  .floating-pomodoro-pill {
+  button {
     display: none !important;
   }
 
   body {
     background: #FFFFFF !important;
-    color: #000000 !important;
+    color: #1C1F1B !important;
   }
 
-  .tracker-stats-card,
-  .tracker-year-group,
-  .tracker-course-card {
-    border: 1px solid #CCCCCC !important;
+  .tracker-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .tracker-stats-card {
+    border: 1.5px solid #1F4D3A !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    background: #F6F9F7 !important;
+    color: #1C1F1B !important;
+    padding: 10px 14px !important;
+    margin-bottom: 14px !important;
+    break-inside: avoid;
+  }
+
+  .tracker-year-group {
+    border: 1px solid #C8D2CB !important;
+    border-radius: 6px !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
-    color: #000000 !important;
+    padding: 10px 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .tracker-courses-grid {
+    gap: 6px !important;
+  }
+
+  .tracker-course-card {
+    border: 1px solid #D4DDD7 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #1C1F1B !important;
+    padding: 7px 9px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tracker-course-card.is-passed {
+    background: #F1F8F4 !important;
+    border-color: #1F4D3A !important;
   }
 }

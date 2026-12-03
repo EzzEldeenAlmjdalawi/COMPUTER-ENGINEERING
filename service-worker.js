@@ -3,7 +3,7 @@
  * Offline Cache & High-Speed Asset Acceleration
  */
 
-const CACHE_NAME = 'ce-iug-pwa-v34';
+const CACHE_NAME = 'ce-iug-pwa-v36';
 
 const PRECACHE_ASSETS = [
   './',
@@ -34,18 +34,10 @@ const PRECACHE_ASSETS = [
   './years.css',
   './welcome.css',
   './site-language.js',
-  './entry-splash.js',
   './manifest.json',
   './favicon.png',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png',
-  './icon-maskable.png',
-  './app-icon.png',
-  './ce_luxury_app_icon.png',
-  './iug_campus_splash.jpg',
-  './Com.png',
-  './engineer_hardware_male.jpg',
   './firstYear.html',
   './secndYear.html',
   './thirdYear.html',
@@ -67,11 +59,12 @@ const PRECACHE_ASSETS = [
   './quran-wird.html',
   './quran-wird.css',
   './quran-wird.js',
-  './quran-data.js',
   './study-tools.html',
   './search.html',
   './search.css',
   './search.js',
+  './years.js',
+  './subjeces.css',
   './Programming_Fundamentals_lec.html'
 ];
 
