@@ -31,6 +31,11 @@
       "Checkpoint Solutions": "https://liveexample.pearsoncmg.com/liang/cpp3e/solution.html",
       "Interactive Quizzes & Practice": "https://liveexample.pearsoncmg.com/liang/cpp3e/quiz.html"
     },
+    "Computer Programming 1 Lab (C++)": {
+      "Lab Files (Drive)": "https://drive.google.com/drive/folders/1DH4JLZMqpVlnmAG4MjhfreR7d89frh7T",
+      "Lectures (Eng. Raghad Hillis)": "https://youtube.com/playlist?list=PLaKyCkmQlV38&si=TRKel7eg_Z_Kk6_h",
+      "Lectures (Eng. Heba Ashour)": "https://youtube.com/playlist?list=PLIaJbuSQl7ZI&si=GAiSmMmKpKpSGEjJ"
+    },
     "Computer Programming 2 (C++)": {
       "Slides": "https://drive.google.com/drive/folders/1QTPQf9F3FUTjIRsO1NrYMEyjJIlDLfR-",
       "Book & Solutions": "https://drive.google.com/drive/folders/1DnIxm219TEIUXrR9WHuRh8LoK9szuK19",
@@ -155,7 +160,8 @@
       "Lab 1 (Combinational)": "https://drive.google.com/drive/folders/14XctxF6tgfWrXY_NNsPRqYBvmSSoTuAu",
       "Lab 1 Videos": "Digital Design Lab 1_lec.html",
       "Lab 2 (Sequential)": "https://drive.google.com/drive/folders/161SnL_AbfF3GzUk9Niv0v4yKVvnPKMSl",
-      "Lab 2 Videos": "Digital Design Lab 2_lec.html"
+      "Lab 2 Videos": "Digital Design Lab 2_lec.html",
+      "Lectures (Eng. Heba Ashour)": "https://youtube.com/playlist?list=PLD8h6PfBHw-M&si=ClKoFsQCQABR5oe5"
     },
     "Computer Programming Lab 1": {
       "Lab": "https://drive.google.com/drive/folders/1422IcXWjGPLR5QnLxshuLWXY0ZEbyHcX",
@@ -630,7 +636,7 @@
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Data Communication', code: 'ECOM 4411', category: 'تخصص', altName: 'ECOM 4411 الاتصالات البيانات اتصالات بيانات السنة الرابعة سنة رابعة فصل اول الفصل الاول', isLab: false },
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Data Communication Lab', code: 'ECOM 4411', category: 'تخصص', altName: 'ECOM 4411 مختبر الاتصالات البيانات لاب الاب اتصالات السنة الرابعة سنة رابعة فصل اول الفصل الاول', isLab: true },
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Assembly Language', code: 'ECOM 4412', category: 'تخصص', altName: 'ECOM 4412 لغة التجميع تجميع امل محفوظ السنة الرابعة سنة رابعة فصل اول الفصل الاول اسيمبلي', isLab: false },
-    { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Assembly Language Lab', code: 'ECOM 4412', category: 'تخصص', altName: 'ECOM 4412 مختبر لغة التجميع لاب الاب السنة الرابعة سنة رابعة فصل اول الفصل الاول اسيمبلي', isLab: true },
+    { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Assembly Language Lab', code: 'ECOM 4412', category: 'تخصص', altName: 'ECOM 4412 مختبر لغة التجميع لاب الاب رغد حلس امل صفاء البنا السنة الرابعة سنة رابعة فصل اول الفصل الاول اسيمبلي', isLab: true },
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Practical Training 250h', code: 'ECOM 5000', category: 'تخصص', altName: 'ECOM 5000 تدريب 250 ساعة ميدان ميداني السنة الرابعة سنة رابعة فصل اول الفصل الاول', isLab: true },
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Digital System Design with SystemVerilog (An alternative course to field training)', altName: 'تصميم الأنظمة الرقمية مع SystemVerilog مساق بديل للتدريب الميداني فهدل سيستم فيريلوج', isLab: true },
     { year: 'fourthYear', yearTitleAr: 'السنة الرابعة', semester: 'Second Semester', semesterTitleAr: 'الفصل الثاني', name: 'Computer Networks', code: 'ECOM 4421', category: 'تخصص', altName: 'ECOM 4421 شبكات الحاسوب الشبكات شبكة السنة الرابعة سنة رابعة الفصل الثاني فصل ثاني', isLab: false },
@@ -680,6 +686,8 @@
 
     // مساقات الخطة الرباعية الحديثة (4-Year Plan Courses)
     { year: 'firstYear', yearTitleAr: 'السنة الأولى (خطة 4 سنين)', semester: 'Second Semester', semesterTitleAr: 'الفصل الثاني', name: 'Computer Programming 1 (C++)', code: 'ECOM 1401', category: 'تخصص', altName: 'ECOM 1401 برمجة حاسوب 1 سي بلس بلس cpp c++ برمجة 1 ربا سلامة احمد عادل سنة اولى الفصل الثاني خطة 4 سنين', isLab: false },
+    { year: 'firstYear', yearTitleAr: 'السنة الأولى (خطة 4 سنين)', semester: 'Second Semester', semesterTitleAr: 'الفصل الثاني', name: 'Computer Programming 1 Lab (C++)', code: 'ECOM 1401', category: 'تخصص', altName: 'ECOM 1401 برمجة حاسوب 1 عملي مختبر برمجة حاسوب 1 سي بلس بلس cpp c++ لاب رغد حلس هبة عاشور سنة اولى الفصل الثاني خطة 4 سنين', isLab: true },
+    { year: 'firstYear', yearTitleAr: 'السنة الأولى (خطة 4 سنين)', semester: 'Second Semester', semesterTitleAr: 'الفصل الثاني', name: 'Digital Design Lab (1+2)', code: 'ECOM 1101', category: 'تخصص', altName: 'ECOM 1101 مختبر تصميم رقمي عملي التصميم الرقمي هبة عاشور نور ابو حصيرة هاشم حجازي سنة اولى الفصل الثاني خطة 4 سنين', isLab: true },
     { year: 'secndYear', yearTitleAr: 'السنة الثانية (خطة 4 سنين)', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Computer Programming 2 (C++)', code: 'ECOM 2402', category: 'تخصص', altName: 'ECOM 2402 برمجة حاسوب 2 سي بلس بلس cpp c++ برمجة 2 احمد عادل سنة ثانية الفصل الاول خطة 4 سنين كائنية OOP', isLab: false },
     { year: 'firstYear', yearTitleAr: 'السنة الأولى (خطة 4 سنين)', semester: 'First Semester', semesterTitleAr: 'الفصل الأول', name: 'Programming Fundamentals', code: 'ENGG 1301', category: 'متطلب كلية', altName: 'ENGG 1301 اساسيات البرمجة أساسيات البرمجة بايثون محمد الحنجوري سنة اولى الفصل الاول خطة 4 سنين', isLab: false }
   ];

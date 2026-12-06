@@ -3,7 +3,7 @@
  * Offline Cache & High-Speed Asset Acceleration
  */
 
-const CACHE_NAME = 'ce-iug-pwa-v36';
+const CACHE_NAME = 'ce-iug-pwa-v37';
 
 const PRECACHE_ASSETS = [
   './',

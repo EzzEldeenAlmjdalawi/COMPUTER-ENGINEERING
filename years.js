@@ -626,7 +626,7 @@ const allSubjects = [
   { year: 'fourthYear', semester: 'First Semester', name: 'Data Communication', altName: 'الاتصالات البيانات اتصالات بيانات السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
   { year: 'fourthYear', semester: 'First Semester', name: 'Data Communication Lab', altName: 'مختبر الاتصالات البيانات لاب الاب اتصالات  السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
   { year: 'fourthYear', semester: 'First Semester', name: 'Assembly Language', altName: 'لغة التجميع تجميع امل محفوظ السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
-  { year: 'fourthYear', semester: 'First Semester', name: 'Assembly Language Lab', altName: 'مختبر لغة التجميع لاب الاب السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
+  { year: 'fourthYear', semester: 'First Semester', name: 'Assembly Language Lab', altName: 'مختبر لغة التجميع لاب الاب رغد حلس اسيمبلي السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
   { year: 'fourthYear', semester: 'First Semester', name: 'Practical Training 250h', altName: 'تدريب 250 ساعة ميدان ميداني السنة الرابعة سنة رابعة فصل اول الفصل الاو' },
    { year: 'fourthYear', semester: 'First Semester', name: 'Digital System Design with SystemVerilog (An alternative course to field training)', altName: 'تصميم الأنظمة الرقمية مع SystemVerilog (م-course بديل للتدريب الميداني)' },
   { year: 'fourthYear', semester: 'Second Semester', name: 'Computer Networks', altName: 'شبكات الحاسوب الشبكات شبكة السنة الرابعة سنة رابعة الفصل الثاني فصل ثاني' },
