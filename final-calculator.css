@@ -416,7 +416,7 @@
 
   body {
     background: #FFFFFF !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
   }
 
   .final-calc-container {
@@ -450,22 +450,22 @@
   }
 
   .final-card-header {
-    border-bottom: 1.5px solid #1F4D3A !important;
+    border-bottom: 1.5px solid #20304C !important;
     padding-bottom: 6px !important;
     margin-bottom: 10px !important;
   }
 
   .final-card-title {
-    color: #1F4D3A !important;
+    color: #20304C !important;
     font-size: 12pt !important;
   }
 
   .final-result-box {
-    border: 1.5px solid #1F4D3A !important;
+    border: 1.5px solid #20304C !important;
     border-radius: 8px !important;
-    background: #F6F9F7 !important;
+    background: #F6F7F9 !important;
     box-shadow: none !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
     padding: 14px !important;
     break-inside: avoid;
   }
@@ -474,18 +474,18 @@
     display: flex !important;
     flex-direction: column !important;
     gap: 0 !important;
-    border: 1px solid #C8D2CB !important;
+    border: 1px solid #C8CCD2 !important;
     border-radius: 6px !important;
     overflow: hidden !important;
   }
 
   .saved-course-card {
     border: none !important;
-    border-bottom: 1px solid #D4DDD7 !important;
+    border-bottom: 1px solid #D4D7DD !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
     padding: 10px 14px !important;
     margin: 0 !important;
     break-inside: avoid;
@@ -493,7 +493,7 @@
   }
 
   .saved-course-card:nth-child(even) {
-    background: #F8FAF9 !important;
+    background: #F8F9FA !important;
   }
 
   .saved-course-card:last-child {
@@ -501,12 +501,12 @@
   }
 
   .saved-course-name {
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
     font-size: 10.5pt !important;
   }
 
   .saved-course-meta {
-    color: #4A5448 !important;
+    color: #484C54 !important;
     font-size: 8.5pt !important;
   }
 }

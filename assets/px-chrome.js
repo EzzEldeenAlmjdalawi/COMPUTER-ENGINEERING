@@ -48,7 +48,7 @@
   var active = isHome ? 'home' : /year\.html$/.test(file) ? 'years' : file === 'university-requirements.html' ? 'req' : TOOLS.some(function (x) { return x[0] === file; }) || file === 'search.html' ? 'tools' : '';
 
   /* ---------- header ---------- */
-  var logo = '<img src="assets/brand/iug-eng-logo.png" alt="كلية الهندسة - الجامعة الإسلامية بغزة" onerror="this.parentNode.classList.add(\'is-mark\');this.remove()"><span class="pxh__mk" aria-hidden="true" data-language-ignore><b>IUG</b><small>هندسة</small></span>';
+  var logo = '<img src="assets/brand/ce-mark.svg" alt="هندسة الحاسوب - الجامعة الإسلامية بغزة" onerror="this.parentNode.classList.add(\'is-mark\');this.remove()"><span class="pxh__mk" aria-hidden="true" data-language-ignore><b>IUG</b><small>هندسة</small></span>';
   var header =
     '<header class="pxh" id="pxh"><div class="pxh__bar">' +
       '<a class="pxh__brand" href="index.html" aria-label="الرئيسية"><span class="pxh__logo">' + logo + '</span><span class="pxh__name"><b>هندسة الحاسوب</b><small>كلية الهندسة · الجامعة الإسلامية بغزة</small></span></a>' +
@@ -89,7 +89,7 @@
     var openDd = nav.querySelector('.pxh__dd.is-open > button');
     moveInd(openDd || activeEl());
   });
-  var act = activeEl(); if (act) act.classList.add('is-active');
+  var actEl = activeEl(); if (actEl) actEl.classList.add('is-active'); /* v9: renamed — 'act' shadowed the launcher's act() so search/fav/pomodoro/pwa did nothing */
   window.addEventListener('load', function () { moveInd(activeEl()); });
   window.addEventListener('resize', function () { moveInd(activeEl()); });
   setTimeout(function () { moveInd(activeEl()); }, 300);
@@ -97,7 +97,7 @@
   pxh.querySelectorAll('.pxh__dd').forEach(function (dd) {
     var b = dd.querySelector('button'), tm;
     function open(v) { dd.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v); }
-    dd.addEventListener('mouseenter', function () { clearTimeout(tm); open(true); moveInd(b); });
+    dd.addEventListener('mouseenter', function () { clearTimeout(tm); pxh.querySelectorAll('.pxh__dd.is-open').forEach(function (o) { if (o !== dd) { o.classList.remove('is-open'); var ob = o.querySelector('button'); if (ob) ob.setAttribute('aria-expanded', 'false'); } }); open(true); moveInd(b); });
     dd.addEventListener('mouseleave', function () { tm = setTimeout(function () { open(false); if (!nav.matches(':hover')) moveInd(activeEl()); }, 160); });
     b.addEventListener('click', function () { var next = !dd.classList.contains('is-open'); open(next); if (next) moveInd(b); });
   });
@@ -267,7 +267,7 @@
     }
     if (dateEl) {
       try {
-        dateEl.textContent = (isEn ? 'Printed: ' : 'تاريخ الطباعة: ') + new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        dateEl.textContent = (isEn ? 'Printed: ' : 'تاريخ الطباعة: ') + new Intl.DateTimeFormat(isEn ? 'en-GB' : 'ar-EG-u-nu-latn', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       } catch (e) {
         dateEl.textContent = new Date().toLocaleDateString();
       }
@@ -337,8 +337,16 @@
     // Speculative instant prefetch on hover/touchstart for internal .html links
     var prefetched = Object.create(null), prefetchCount = 0;
     var saveData = navigator.connection && navigator.connection.saveData;
+    /* v11: where Speculation Rules exist, let the browser prefetch internal links on hover —
+       a <link rel=prefetch> document cancels the cross-page view transition in Chrome. */
+    var specOK = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'));
+    if (specOK && !saveData) {
+      var sr = document.createElement('script'); sr.type = 'speculationrules';
+      sr.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }] }, eagerness: 'moderate' }] });
+      document.head.appendChild(sr);
+    }
     function prefetchLink(e) {
-      if (saveData || prefetchCount >= 18) return;
+      if (specOK || saveData || prefetchCount >= 18) return;
       var a = e.target && e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var href = a.getAttribute('href');
@@ -356,4 +364,56 @@
     document.addEventListener('touchstart', prefetchLink, { capture: true, passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* v12: year pager — at the end of a year page: previous year (right), next year (left),
+   university requirements under them; neighbours are prefetched when the browser is idle. */
+(function () {
+  'use strict';
+  var PAGES = [
+    ['firstYear.html', 'السنة الأولى', 'First Year'],
+    ['secndYear.html', 'السنة الثانية', 'Second Year'],
+    ['thirdYear.html', 'السنة الثالثة', 'Third Year'],
+    ['fourthYear.html', 'السنة الرابعة', 'Fourth Year'],
+    ['fifthYear.html', 'السنة الخامسة', 'Fifth Year'],
+    ['university-requirements.html', 'متطلبات الجامعة', 'University requirements']
+  ];
+  function key(h) { return String(h || '').split(/[?#]/)[0].split('/').pop().replace(/\.html$/i, '').toLowerCase(); }
+  var here = key(location.pathname), idx = -1;
+  for (var i = 0; i < 5; i++) if (key(PAGES[i][0]) === here) idx = i;
+  if (idx < 0) return;
+  var LANDMARK = '<svg class="ce-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>';
+  function card(i, dir) {
+    if (i < 0 || i > 4) return '<span class="ce-pager__gap" aria-hidden="true"></span>';
+    var p = PAGES[i];
+    var arrow = '<svg class="ce-pager__arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'next' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>';
+    return '<a class="ce-pager__card ce-pager__card--' + dir + '" href="' + p[0] + '" rel="' + dir + '">' +
+      '<span class="ce-pager__txt"><small><span class="ce-ar">' + (dir === 'next' ? 'السنة التالية' : 'السنة السابقة') + '</span><span class="ce-en">' + (dir === 'next' ? 'Next year' : 'Previous year') + '</span></small>' +
+      '<b><span class="ce-ar">' + p[1] + '</span><span class="ce-en">' + p[2] + '</span></b></span>' +
+      '<span class="ce-pager__num" aria-hidden="true">0' + (i + 1) + '</span>' + arrow + '</a>';
+  }
+  function build() {
+    if (document.querySelector('.ce-pager')) return;
+    var main = document.querySelector('main.year-main-content') || document.querySelector('main'); if (!main) return;
+    var nav = document.createElement('nav');
+    nav.className = 'ce-pager'; nav.setAttribute('aria-label', 'التنقل بين السنوات'); nav.setAttribute('data-language-ignore', '');
+    nav.innerHTML = '<div class="ce-pager__row">' + card(idx - 1, 'prev') + card(idx + 1, 'next') + '</div>' +
+      '<a class="ce-pager__req" href="' + PAGES[5][0] + '">' + LANDMARK +
+      '<span class="ce-ar">' + PAGES[5][1] + '</span><span class="ce-en">' + PAGES[5][2] + '</span></a>';
+    main.appendChild(nav);
+  }
+  function prefetch() {
+    var c = navigator.connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    var urls = [idx - 1, idx + 1, 5].filter(function (i) { return i >= 0 && i < PAGES.length && i !== idx; }).map(function (i) { return PAGES[i][0]; });
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      var sr = document.createElement('script'); sr.type = 'speculationrules';
+      sr.textContent = JSON.stringify({ prefetch: [{ urls: urls }] });
+      document.head.appendChild(sr);
+    } else {
+      urls.forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(prefetch); });
 })();

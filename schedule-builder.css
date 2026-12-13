@@ -384,7 +384,7 @@
 
   body {
     background: #FFFFFF !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
   }
 
   .schedule-container {
@@ -396,7 +396,7 @@
 
   .timetable-wrapper {
     box-shadow: none !important;
-    border: 1.5px solid #1F4D3A !important;
+    border: 1.5px solid #20304C !important;
     border-radius: 6px !important;
     padding: 0 !important;
     overflow: visible !important;
@@ -408,33 +408,33 @@
   }
 
   .tt-header-cell {
-    background: #1F4D3A !important;
+    background: #20304C !important;
     color: #FFFFFF !important;
-    border: 1px solid #173A2B !important;
+    border: 1px solid #182439 !important;
     padding: 7px 4px !important;
     font-size: 9.5pt !important;
   }
 
   .tt-time-cell {
-    background: #F1F6F3 !important;
-    color: #1F4D3A !important;
+    background: #F1F3F6 !important;
+    color: #20304C !important;
     font-weight: 800 !important;
-    border: 1px solid #C8D2CB !important;
+    border: 1px solid #C8CCD2 !important;
     font-size: 8.5pt !important;
     padding: 6px 4px !important;
   }
 
   .tt-slot-cell {
-    border: 1px solid #D4DDD7 !important;
+    border: 1px solid #D4D7DD !important;
     background: #FFFFFF !important;
     min-height: 44px !important;
     padding: 3px !important;
   }
 
   .tt-course-block {
-    background: #EDF4F0 !important;
-    color: #1C1F1B !important;
-    border: 1px solid #1F4D3A !important;
+    background: #EDF0F4 !important;
+    color: #1B1C1F !important;
+    border: 1px solid #20304C !important;
     border-radius: 4px !important;
     box-shadow: none !important;
     padding: 4px 6px !important;
@@ -442,12 +442,12 @@
   }
 
   .tt-cb-name {
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
     font-size: 8.5pt !important;
   }
 
   .tt-cb-meta {
-    color: #4A5448 !important;
+    color: #484C54 !important;
     font-size: 7.5pt !important;
   }
 }

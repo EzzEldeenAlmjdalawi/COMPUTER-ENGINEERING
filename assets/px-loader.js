@@ -1,12 +1,21 @@
-/* Boot loader — fast first/reload intro, instant navigation (v4). Design by Code Nexus */
+/* Boot loader — short first-visit intro, instant navigation (v5, perf). Design by Code Nexus */
 (function () {
   'use strict';
   var root = document.documentElement;
+  /* perf: the intro splash hid the whole page for ~2s on every first visit.
+     Set SPLASH = true to bring it back exactly as designed. */
+  var SPLASH = false;
+  if (!SPLASH) {
+    root.classList.remove('ce-entry-pending'); root.removeAttribute('aria-busy');
+    try { sessionStorage.setItem('px_loader_done', '1'); } catch (_) {}
+    var gone = document.getElementById('pxLoader'); if (gone) gone.remove();
+    return;
+  }
   var isReload = false;
   try {
     var nav = performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     isReload = !!(nav && nav.type === 'reload');
-    if (sessionStorage.getItem('px_loader_done') === '1' && !isReload) {
+    if (sessionStorage.getItem('px_loader_done') === '1') { /* perf: no replay on reload */
       root.classList.remove('ce-entry-pending');
     }
   } catch (_) {}
@@ -21,7 +30,7 @@
     document.body.insertBefore(el, document.body.firstChild);
   }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DUR = reduce ? 450 : 1450;
+  var DUR = reduce ? 250 : 650; /* perf: was 1450ms */
   var pct = el.querySelector('#pxlPct'), bar = el.querySelector('#pxlBar'), arc = el.querySelector('#pxlArc');
   var steps = Array.prototype.slice.call(el.querySelectorAll('#pxlSteps li'));
   var date = el.querySelector('#pxlDate');

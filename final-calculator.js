@@ -138,7 +138,7 @@
       // Already achieved
       resultDisplayNumberEl.textContent = '0.0';
       resultStatusBadgeEl.className = 'result-status-badge status-easy';
-      resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-trophy"></i> مبروك! الهدف محقق مسبقاً 🎉';
+      resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-trophy"></i> مبروك! الهدف محقق مسبقاً';
       resultAdviceTextEl.textContent = `أعمالك الفصلية (${currentWorkScore.toFixed(1)}) كافية لتحقيق هدفك (${targetScore}) دون الحاجة لأي علامة في الفاينل!`;
     } else if (neededPoints > finalWeight) {
       // Impossible
@@ -153,19 +153,19 @@
 
       if (percentOfFinal <= 55) {
         resultStatusBadgeEl.className = 'result-status-badge status-easy';
-        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> سهلة وفي المتناول بإذن الله 🟢';
+        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> سهلة وفي المتناول بإذن الله';
         resultAdviceTextEl.textContent = `تحتاج فقط إلى ${neededPoints.toFixed(1)} من ${finalWeight} (${percentOfFinal.toFixed(0)}% من الفاينل). مراجعة سريعة تضمن لك الهدف!`;
       } else if (percentOfFinal <= 75) {
         resultStatusBadgeEl.className = 'result-status-badge status-medium';
-        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> ممتازة مع دراسة منظمة 🔵';
+        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> ممتازة مع دراسة منظمة';
         resultAdviceTextEl.textContent = `تحتاج إلى ${neededPoints.toFixed(1)} من ${finalWeight} (${percentOfFinal.toFixed(0)}% من الفاينل). جهز سلايداتك وامتحانات السنوات السابقة!`;
       } else if (percentOfFinal <= 90) {
         resultStatusBadgeEl.className = 'result-status-badge status-hard';
-        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-fire"></i> تتطلب تركيزاً ومجهوداً مضاعفاً 🟡';
+        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-fire"></i> تتطلب تركيزاً ومجهوداً مضاعفاً';
         resultAdviceTextEl.textContent = `تحتاج إلى ${neededPoints.toFixed(1)} من ${finalWeight} (${percentOfFinal.toFixed(0)}% من الفاينل). ركز على أسئلة الفاينل والمسائل الشاملة!`;
       } else {
         resultStatusBadgeEl.className = 'result-status-badge status-critical';
-        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-bolt"></i> تحدٍ قوي - تتطلب أداءً استثنائياً 🔴';
+        resultStatusBadgeEl.innerHTML = '<i class="fa-solid fa-bolt"></i> تحدٍ قوي - تتطلب أداءً استثنائياً';
         resultAdviceTextEl.textContent = `تحتاج إلى ${neededPoints.toFixed(1)} من ${finalWeight} (${percentOfFinal.toFixed(0)}% من الفاينل). لا تترك أي تفصيلة في المادة وادرس بجد!`;
       }
     }
@@ -246,13 +246,13 @@
         let statusClass = 'color: #10B981;';
         let statusText = 'متاح';
         if (c.neededFinal <= 0) {
-          statusText = 'محقق مسبقاً 🏆';
+          statusText = 'محقق مسبقاً';
         } else if (c.neededFinal > c.finalWeight) {
           statusClass = 'color: #EF4444;';
-          statusText = 'غير متاح ⚠️';
+          statusText = 'غير متاح';
         } else if (c.neededFinal / c.finalWeight > 0.8) {
           statusClass = 'color: #F59E0B;';
-          statusText = 'يحتاج مجهود 🔥';
+          statusText = 'يحتاج مجهود';
         }
 
         return `

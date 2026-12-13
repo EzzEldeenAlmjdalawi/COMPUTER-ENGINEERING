@@ -48,19 +48,23 @@
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
       shot.style.setProperty('--tilt', (1 - p).toFixed(3));
     }
+    /* v9 perf: geometry is cached (measured on load/resize, not every frame); the dimming is a
+       GPU-cheap overlay in ce-refine.css driven by --sc instead of a per-frame filter() repaint. */
     if (!reduce) cards.forEach((c, i) => {
-      const next = cards[i + 1]; if (!next || next.offsetParent === null) { c.style.setProperty('--sc', 1); return; }
-      const top = parseFloat(getComputedStyle(c).top);
-      const d = next.getBoundingClientRect().top - top;
-      const h = c.offsetHeight;
-      const p = Math.min(1, Math.max(0, 1 - d / h));
-      c.style.setProperty('--sc', (1 - p * 0.06).toFixed(4));
-      c.style.filter = p > 0.02 ? `brightness(${(1 - p * 0.35).toFixed(3)})` : '';
+      const next = cards[i + 1]; if (!next || next.offsetParent === null) { if (c._sc !== 1) { c._sc = 1; c.style.setProperty('--sc', 1); } return; }
+      const g = geo[i]; if (!g) return;
+      const d = next.getBoundingClientRect().top - g.top;
+      const p = Math.min(1, Math.max(0, 1 - d / g.h));
+      const sc = +(1 - p * 0.06).toFixed(3);
+      if (c._sc !== sc) { c._sc = sc; c.style.setProperty('--sc', sc); }
     });
   }
+  let geo = [];
+  function measure() { geo = cards.map((c) => ({ top: parseFloat(getComputedStyle(c).top) || 0, h: c.offsetHeight || 1 })); }
+  measure(); window.addEventListener('load', measure); if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => measure()); cards.forEach((c) => ro.observe(c)); }
   let ticking = false;
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
-  window.addEventListener('resize', onScroll); onScroll();
+  window.addEventListener('resize', () => { measure(); onScroll(); }); onScroll();
 
   /* nav hover pill */
   const nav = $('.sx-nav'), pill = $('.sx-nav__pill');

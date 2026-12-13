@@ -146,12 +146,12 @@
   const TOTAL_PLAN_HOURS = 167;
 
   function getGpaEvaluation(gpa) {
-    if (gpa >= 90) return { label: 'ممتاز مع مرتبة الشرف 🏆', color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)' };
-    if (gpa >= 85) return { label: 'ممتاز ⭐', color: '#10B981', bg: 'rgba(16, 185, 129, 0.12)' };
-    if (gpa >= 75) return { label: 'جيد جداً 👍', color: '#0EA5E9', bg: 'rgba(14, 165, 233, 0.12)' };
-    if (gpa >= 65) return { label: 'جيد 📘', color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.12)' };
-    if (gpa >= 60) return { label: 'مقبول ⚠️', color: '#F97316', bg: 'rgba(249, 115, 22, 0.12)' };
-    return { label: 'ضعيف / تحذير أكاديمي ❌', color: '#EF4444', bg: 'rgba(239, 68, 68, 0.12)' };
+    if (gpa >= 90) return { label: 'ممتاز مع مرتبة الشرف', color: '#10B981', bg: 'rgba(16, 185, 129, 0.15)' };
+    if (gpa >= 85) return { label: 'ممتاز', color: '#10B981', bg: 'rgba(16, 185, 129, 0.12)' };
+    if (gpa >= 75) return { label: 'جيد جداً', color: '#0EA5E9', bg: 'rgba(14, 165, 233, 0.12)' };
+    if (gpa >= 65) return { label: 'جيد', color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.12)' };
+    if (gpa >= 60) return { label: 'مقبول', color: '#F97316', bg: 'rgba(249, 115, 22, 0.12)' };
+    return { label: 'ضعيف / تحذير أكاديمي', color: '#EF4444', bg: 'rgba(239, 68, 68, 0.12)' };
   }
 
   window.CE_GPA_DATA = {

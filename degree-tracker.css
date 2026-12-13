@@ -348,7 +348,7 @@
 
   body {
     background: #FFFFFF !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
   }
 
   .tracker-container {
@@ -359,18 +359,18 @@
   }
 
   .tracker-stats-card {
-    border: 1.5px solid #1F4D3A !important;
+    border: 1.5px solid #20304C !important;
     border-radius: 6px !important;
     box-shadow: none !important;
-    background: #F6F9F7 !important;
-    color: #1C1F1B !important;
+    background: #F6F7F9 !important;
+    color: #1B1C1F !important;
     padding: 10px 14px !important;
     margin-bottom: 14px !important;
     break-inside: avoid;
   }
 
   .tracker-year-group {
-    border: 1px solid #C8D2CB !important;
+    border: 1px solid #C8CCD2 !important;
     border-radius: 6px !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
@@ -383,17 +383,17 @@
   }
 
   .tracker-course-card {
-    border: 1px solid #D4DDD7 !important;
+    border: 1px solid #D4D7DD !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
-    color: #1C1F1B !important;
+    color: #1B1C1F !important;
     padding: 7px 9px !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .tracker-course-card.is-passed {
-    background: #F1F8F4 !important;
-    border-color: #1F4D3A !important;
+    background: #F1F4F8 !important;
+    border-color: #20304C !important;
   }
 }

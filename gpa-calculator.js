@@ -367,7 +367,7 @@
       if (diff !== null) {
         const isUp = diff >= 0;
         diffBadge.className = `w-diff-badge ${isUp ? 'diff-up' : 'diff-down'}`;
-        diffBadge.textContent = `${isUp ? '+' : ''}${diff.toFixed(2)}% ${isUp ? '📈 ارتفاع' : '📉 انخفاض'}`;
+        diffBadge.textContent = `${isUp ? '+' : ''}${diff.toFixed(2)}% ${isUp ? ' ارتفاع' : ' انخفاض'}`;
         diffBadge.style.display = 'inline-block';
       } else {
         diffBadge.style.display = 'none';

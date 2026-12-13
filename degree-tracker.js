@@ -317,7 +317,7 @@
           statusTag = '<span class="tc-status-tag tag-passed"><i class="fa-solid fa-check"></i> منجزة</span>';
         } else if (isEligible) {
           cardClass = 'is-eligible';
-          statusTag = '<span class="tc-status-tag tag-open"><i class="fa-solid fa-unlock"></i> متاحة للتسجيل 🟢</span>';
+          statusTag = '<span class="tc-status-tag tag-open"><i class="fa-solid fa-unlock"></i> متاحة للتسجيل</span>';
         } else {
           cardClass = 'is-locked';
           statusTag = '<span class="tc-status-tag tag-locked"><i class="fa-solid fa-lock"></i> تتطلب متطلب سابق</span>';

@@ -3,7 +3,7 @@
  * Offline Cache & High-Speed Asset Acceleration
  */
 
-const CACHE_NAME = 'ce-iug-pwa-v37';
+const CACHE_NAME = 'ce-iug-pwa-v54';
 
 const PRECACHE_ASSETS = [
   './',
@@ -11,6 +11,9 @@ const PRECACHE_ASSETS = [
   './assets/px.css',
   './assets/px-theme.css',
   './assets/px-chrome.css',
+  './assets/ce-refine.css?v=1',
+  './assets/ce-home.js',
+  './assets/img/campus/campus-main.webp',
   './assets/px-chrome.js',
   './assets/px-motion.js',
   './assets/px-loader.css',
