@@ -168,7 +168,7 @@
             '<div class="pxf__soc"><a href="' + LINKS.tg + '" target="_blank" rel="noopener" aria-label="تيليجرام">' + ic('send') + '</a><a href="' + LINKS.wa + '" target="_blank" rel="noopener" aria-label="واتساب">' + ic('phone') + '</a><a href="' + LINKS.mail + '" aria-label="البريد">' + ic('mail') + '</a><a href="' + LINKS.bot + '" target="_blank" rel="noopener" aria-label="بوت الملفات">' + ic('bot') + '</a></div></div>' +
           '<div class="pxf__col"><h4>السنوات</h4>' + YEARS.map(function (y) { return '<a href="' + y[0] + '"><i>' + y[2] + '</i>' + y[1] + '</a>'; }).join('') + '</div>' +
           '<div class="pxf__col"><h4>الأدوات</h4>' + TOOLS.slice(0, 4).map(function (y) { return '<a href="' + y[0] + '"><span class="pxg pxg--s">' + fx(y[2]) + '</span>' + y[1] + '</a>'; }).join('') + '<a href="university-requirements.html"><span class="pxg pxg--s">' + fx('classical-building') + '</span>متطلبات الجامعة</a></div>' +
-          '<div class="pxf__col"><h4>تواصل معنا</h4><a href="' + LINKS.wa + '" target="_blank" rel="noopener" dir="ltr" class="pxf__ltr">' + ic('phone') + '+972 59-534-6617</a><a href="' + LINKS.mail + '">' + ic('mail') + 'راسلنا عبر الإيميل</a><a href="' + LINKS.tg + '" target="_blank" rel="noopener">' + ic('send') + 'قناة هندسة الحاسوب</a><a href="javascript:void(0)" data-act="pwa">' + ic('smartphone') + 'ثبّت الموقع كتطبيق</a></div>' +
+          '<div class="pxf__col"><h4>تواصل معنا</h4><a href="' + LINKS.wa + '" target="_blank" rel="noopener">' + ic('phone') + 'تواصل عبر واتساب</a><a href="' + LINKS.mail + '">' + ic('mail') + 'راسلنا عبر الإيميل</a><a href="' + LINKS.tg + '" target="_blank" rel="noopener">' + ic('send') + 'قناة هندسة الحاسوب</a><a href="javascript:void(0)" data-act="pwa">' + ic('smartphone') + 'ثبّت الموقع كتطبيق</a></div>' +
         '</div>' +
         '<div class="pxf__word" aria-hidden="true">COMPUTER ENGINEERING</div>' +
         '<div class="pxf__bottom"><span>© 2026 كلية الهندسة · الجامعة الإسلامية بغزة</span><span>تطوير وبرمجة: <b>م. مصعب موسى الأسود</b> و <b>م. عز الدين بسام المجدلاوي</b></span></div>' +
@@ -463,6 +463,20 @@
     document.addEventListener('keydown', onKey, true);
     requestAnimationFrame(function () { sheet.classList.add('is-open'); var bx = sheet.querySelector('.ce-wa__box'); bx.setAttribute('tabindex', '-1'); bx.focus(); });
   }
+  /* show a label instead of the raw number wherever the page prints it */
+  var NUM = /^\s*(واتساب:\s*)?\+972 59-534-6617\s*$/;
+  function relabel(root) {
+    var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null), n, hits = [];
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('59-534-6617') > -1 && NUM.test(n.nodeValue)) hits.push(n);
+    hits.forEach(function (t) {
+      var en = isEn(), el = t.parentNode;
+      t.nodeValue = (/^\s/.test(t.nodeValue) ? ' ' : '') + (en ? 'Contact us on WhatsApp' : 'تواصل عبر واتساب');
+      if (el && el.getAttribute && el.getAttribute('dir') === 'ltr') { el.removeAttribute('dir'); el.style.fontFamily = 'inherit'; }
+    });
+  }
+  function relabelAll() { if (document.body) relabel(document.body); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relabelAll); else relabelAll();
+  window.addEventListener('load', relabelAll);
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href*="wa.me/972595346617"]');
