@@ -40,18 +40,29 @@
       }
 
       const savedPage = localStorage.getItem('quran_last_page');
+      const savedSurah = localStorage.getItem('quran_last_surah');
       if (savedPage) {
         const pNum = parseInt(savedPage, 10);
         if (!isNaN(pNum)) {
-          // Check if page exists
+          // Check if page exists (preferring savedSurah if specified)
           let pageFound = false;
-          quranWirdData.surahs.forEach(s => {
-            if (s.pages.some(p => p.pageNumber === pNum)) {
-              currentSurahId = s.id;
+          if (savedSurah) {
+            const matchedSurah = quranWirdData.surahs.find(s => s.id === savedSurah && s.pages.some(p => p.pageNumber === pNum));
+            if (matchedSurah) {
+              currentSurahId = matchedSurah.id;
               currentPageNumber = pNum;
               pageFound = true;
             }
-          });
+          }
+          if (!pageFound) {
+            quranWirdData.surahs.forEach(s => {
+              if (!pageFound && s.pages.some(p => p.pageNumber === pNum)) {
+                currentSurahId = s.id;
+                currentPageNumber = pNum;
+                pageFound = true;
+              }
+            });
+          }
 
           // If filter is active and page doesn't belong to filter, adjust
           if (pageFound && selectedSurahFilter !== 'all' && selectedSurahFilter !== currentSurahId) {
@@ -65,6 +76,7 @@
   function saveProgress(pageNum) {
     try {
       localStorage.setItem('quran_last_page', pageNum.toString());
+      localStorage.setItem('quran_last_surah', currentSurahId);
       localStorage.setItem('quran_surah_filter', selectedSurahFilter);
     } catch (e) {}
   }
@@ -89,11 +101,14 @@
     const pages = getFilteredPages();
 
     pageSelect.innerHTML = pages.map(p => {
-      return `<option value="${p.pageNumber}" ${p.pageNumber === currentPageNumber ? 'selected' : ''}>صفحة ${toArabicNumerals(p.pageNumber)} — ${p.surahName} (آيات ${p.ayahRange})</option>`;
+      const val = `${p.surahId}:${p.pageNumber}`;
+      const isSelected = p.surahId === currentSurahId && p.pageNumber === currentPageNumber;
+      return `<option value="${val}" ${isSelected ? 'selected' : ''}>صفحة ${toArabicNumerals(p.pageNumber)} — ${p.surahName} (آيات ${p.ayahRange})</option>`;
     }).join('');
 
-    if (pageSelect.querySelector(`option[value="${currentPageNumber}"]`)) {
-      pageSelect.value = currentPageNumber;
+    const currentVal = `${currentSurahId}:${currentPageNumber}`;
+    if (pageSelect.querySelector(`option[value="${currentVal}"]`)) {
+      pageSelect.value = currentVal;
     }
   }
 
@@ -113,7 +128,7 @@
 
     const pageSelect = document.getElementById('pageSelect');
     if (pageSelect) {
-      pageSelect.value = page.pageNumber;
+      pageSelect.value = `${page.surahId}:${page.pageNumber}`;
     }
 
     // 1. Update Mushaf Section
@@ -204,6 +219,30 @@
       benefitsBox.style.display = 'none';
     }
 
+    // Surah Completion Summary (shown on the final page of the surah)
+    const summaryBox = document.getElementById('surahSummaryBox');
+    if (summaryBox) {
+      if (surah.completionSummary && page.pageNumber === surah.pageEnd) {
+        const cs = surah.completionSummary;
+        summaryBox.style.display = 'block';
+        document.getElementById('surahSummaryTitle').textContent = cs.title || `ختام ${surah.fullName}`;
+        const duaEl = document.getElementById('surahSummaryDua');
+        duaEl.textContent = cs.closingDua || '';
+        duaEl.style.display = cs.closingDua ? 'block' : 'none';
+        document.getElementById('surahSummarySections').innerHTML = (cs.sections || []).map(sec => `
+          <div class="surah-summary-section">
+            <h4 class="surah-summary-heading">${sec.heading}</h4>
+            ${sec.intro ? `<p class="surah-summary-intro">${sec.intro}</p>` : ''}
+            <ul class="surah-summary-items">
+              ${(sec.items || []).map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      } else {
+        summaryBox.style.display = 'none';
+      }
+    }
+
     // Navigation buttons state
     updateNavButtons(page.pageNumber);
   }
@@ -212,7 +251,7 @@
     const prevBtn = document.getElementById('prevPageBtn');
     const nextBtn = document.getElementById('nextPageBtn');
     const pages = getFilteredPages();
-    const currentIndex = pages.findIndex(p => p.pageNumber === pageNum);
+    const currentIndex = pages.findIndex(p => p.pageNumber === pageNum && p.surahId === currentSurahId);
 
     const prevBtnBottom = document.getElementById('prevPageBtnBottom');
     const nextBtnBottom = document.getElementById('nextPageBtnBottom');
@@ -237,7 +276,7 @@
 
   window.goToPrevPage = function () {
     const pages = getFilteredPages();
-    const currentIndex = pages.findIndex(p => p.pageNumber === currentPageNumber);
+    const currentIndex = pages.findIndex(p => p.pageNumber === currentPageNumber && p.surahId === currentSurahId);
     if (currentIndex > 0) {
       const prev = pages[currentIndex - 1];
       currentPageNumber = prev.pageNumber;
@@ -249,7 +288,7 @@
 
   window.goToNextPage = function () {
     const pages = getFilteredPages();
-    const currentIndex = pages.findIndex(p => p.pageNumber === currentPageNumber);
+    const currentIndex = pages.findIndex(p => p.pageNumber === currentPageNumber && p.surahId === currentSurahId);
     if (currentIndex >= 0 && currentIndex < pages.length - 1) {
       const next = pages[currentIndex + 1];
       currentPageNumber = next.pageNumber;
@@ -280,15 +319,26 @@
     }
   };
 
-  window.changePage = function (pageNum) {
-    const pNum = parseInt(pageNum, 10);
-    if (isNaN(pNum)) return;
-    currentPageNumber = pNum;
-    quranWirdData.surahs.forEach(s => {
-      if (s.pages.some(p => p.pageNumber === pNum)) {
-        currentSurahId = s.id;
-      }
-    });
+  window.changePage = function (pageVal) {
+    const strVal = String(pageVal);
+    if (strVal.includes(':')) {
+      const [sId, pStr] = strVal.split(':');
+      const pNum = parseInt(pStr, 10);
+      if (isNaN(pNum)) return;
+      currentSurahId = sId;
+      currentPageNumber = pNum;
+    } else {
+      const pNum = parseInt(strVal, 10);
+      if (isNaN(pNum)) return;
+      currentPageNumber = pNum;
+      let matched = false;
+      quranWirdData.surahs.forEach(s => {
+        if (!matched && s.pages.some(p => p.pageNumber === pNum)) {
+          currentSurahId = s.id;
+          matched = true;
+        }
+      });
+    }
 
     if (selectedSurahFilter !== 'all' && selectedSurahFilter !== currentSurahId) {
       selectedSurahFilter = currentSurahId;

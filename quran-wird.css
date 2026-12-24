@@ -538,6 +538,93 @@ body.dark-mode .mushaf-outer-frame {
   font-size: 0.85rem;
 }
 
+/* Surah Completion Summary Card */
+.surah-summary-card {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(16, 185, 129, 0.06));
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.surah-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--gold-quran);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px dashed rgba(212, 175, 55, 0.35);
+}
+
+.surah-summary-dua {
+  background: var(--bg-surface);
+  border-right: 3.5px solid var(--gold-quran);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--text-main);
+  margin-bottom: 1.25rem;
+}
+
+.surah-summary-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.surah-summary-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+}
+
+.surah-summary-heading {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--accent-amber);
+  margin: 0 0 0.6rem 0;
+}
+
+.surah-summary-intro {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+  margin: 0 0 0.6rem 0;
+  line-height: 1.6;
+}
+
+.surah-summary-items {
+  list-style: none;
+  padding-right: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.surah-summary-items li {
+  position: relative;
+  padding-right: 1.35rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+.surah-summary-items li::before {
+  content: '◆';
+  position: absolute;
+  right: 0;
+  top: 0.05rem;
+  color: var(--gold-quran);
+  font-size: 0.75rem;
+}
+
 /* Next Page Teaser Banner */
 .next-page-card {
   background: var(--bg-surface);
